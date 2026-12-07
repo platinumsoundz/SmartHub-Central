@@ -1,0 +1,64 @@
+# Central catalogue, modules and releases
+
+## Current implementation status
+
+The browser frontend reads a versioned local bootstrap catalogue. This is presentation data only; it is explicitly non-authoritative and contains only the public Sanctuary entry. Developer-only project names and metadata are not shipped in the public static catalogue.
+
+No production SmartHub endpoints are currently configured. The integration review confirms that the identity-link and control-plane contracts are design-only, not verified deployed APIs. Central therefore does not invent sign-in, catalogue, entitlement, release or update URLs.
+
+## Catalogue ownership
+
+- SmartHub is the intended source of authenticated identity, project visibility and entitlements.
+- Each project remains authoritative for its own data and project-level authorization.
+- Central owns presentation, navigation, module hosting and update status display.
+- Static catalogue fields may provide public introductory copy only. They must not grant access.
+
+## Required trusted responses
+
+When SmartHub implements and documents the endpoints, Central can be configured with:
+
+- **Catalogue endpoint:** public project metadata plus projects available to the authenticated account.
+- **Entitlements endpoint:** server-derived visible project IDs and access capabilities for the current session.
+- **Releases endpoint:** approved Android release records with package ID, version, version code, HTTPS download URL, SHA-256, signing-certificate fingerprint, artifact size, minimum Android version and release notes.
+- **Updates endpoint:** approved release notes and project announcements.
+- **Sign-in URL:** the canonical SmartHub authentication entry point and its supported callback/session behavior.
+
+The endpoint URLs are intentionally null in assets/runtime-config.json until they are confirmed from implementation. The trustedOrigins array must contain exact HTTPS origins, not broad wildcards. Do not replace null endpoints with guessed routes.
+
+## Access policy
+
+The intended initial catalogue policy is:
+
+- Sanctuary: public catalogue entry.
+- SmartHub, Guild and Platinum Studio: developer-and-above catalogue entries after SmartHub confirms the user's access.
+- Other independent projects: added only after their visibility, owner approval and project boundaries are confirmed.
+
+The frontend defaults to anonymous access and displays only public catalogue entries. It must not accept a role or project allow-list from query parameters, local storage or browser-controlled JavaScript as proof of authorization. A trusted server response is required before developer entries are returned to the client.
+
+## Web modules
+
+A web project can update independently of the Central Android APK after its own website deployment. Central may launch it externally by default. In-app embedding is disabled until the project origin, redirect behavior, CSP frame-ancestors, cookies, navigation policy and native bridge requirements are reviewed.
+
+A future embedded module must use an exact origin allow-list, a restrictive iframe sandbox and a narrow message protocol. Never grant an arbitrary website access to the Central native bridge.
+
+## Android applications and updates
+
+An Android release may be advertised only after its artifact is built from an approved commit and verified for:
+
+- expected package ID and version;
+- APK signature and retained signing-certificate fingerprint;
+- SHA-256 and artifact size;
+- release audience and approval state;
+- HTTPS distribution URL and release notes.
+
+Central can download a compatible APK and hand it to Android's package installer. On ordinary Android devices, the user must confirm installation or update; Central cannot silently install arbitrary APKs. The same package ID and signing certificate are required for install-over-update compatibility.
+
+The public catalogue currently advertises no APK downloads. Debug-signed builds and temporary CI artifacts are not public releases.
+
+## Integrated modules
+
+Features implemented directly inside Central require a Central Android app update. Keep them separate from independently deployed web modules and separately installed native APKs in the catalogue.
+
+## Owner controls
+
+A future owner console may prepare catalogue visibility, release audience, draft/approved/withdrawn state and release notes. Changes must be submitted to SmartHub's trusted service. A browser-only toggle must never publish a release or grant access.

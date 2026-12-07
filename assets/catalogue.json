@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "sourceStatus": "bootstrap-only",
+  "authoritative": false,
+  "projects": [
+    {
+      "id": "sanctuary",
+      "name": "The Sanctuary",
+      "category": "Community",
+      "description": "The public community experience, focused on connection, participation and helping people feel safer.",
+      "intendedAudience": "public",
+      "web": {
+        "status": "pending-verification",
+        "url": null,
+        "launchMode": "external",
+        "embedAllowed": false
+      },
+      "android": {
+        "packageId": "com.guildsanctuary.app",
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null
+      }
+    }
+  ],
+  "releases": [],
+  "updates": [],
+  "developerCatalogue": {
+    "status": "not-connected",
+    "message": "Approved developer projects will appear after SmartHub's authenticated catalogue and entitlement service is connected."
+  }
+}
