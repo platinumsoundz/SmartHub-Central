@@ -19,30 +19,57 @@ for (const origin of runtime.trustedOrigins) {
 }
 
 const ids = new Set();
+const androidPackageIds = new Set();
+const validateTrustedHttps = (value, label) => {
+  const url = new URL(value);
+  assert.equal(url.protocol, "https:", label + " must use HTTPS");
+  assert.ok(runtime.trustedOrigins.includes(url.origin), label + " origin must be allow-listed");
+};
 for (const project of catalogue.projects) {
   assert.match(project.id, /^[a-z0-9][a-z0-9-]*$/, "project IDs must be stable URL-safe identifiers");
   assert.ok(!ids.has(project.id), "duplicate project ID: " + project.id);
   ids.add(project.id);
   assert.ok(project.name && project.category && project.description, project.id + " must have public display metadata");
+  assert.ok(project.web && project.android, project.id + " must declare its web and Android channel states");
   assert.equal(project.intendedAudience, "public", "the public static catalogue must not expose developer-only projects");
   assert.equal(project.web.embedAllowed, false, "embedding must remain disabled until each origin is reviewed");
   if (project.web.url !== null) {
-    const url = new URL(project.web.url);
     assert.equal(project.web.status, "verified", "web destinations must be verified before they become clickable");
-    assert.equal(url.protocol, "https:", "web destinations must use HTTPS");
-    assert.ok(runtime.trustedOrigins.includes(url.origin), "web destination origin must be allow-listed");
+    validateTrustedHttps(project.web.url, "web destination");
+  }
+  if (project.android.packageId) {
+    assert.match(project.android.packageId, /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/, "Android package IDs must be valid reverse-domain identifiers");
+    assert.ok(!androidPackageIds.has(project.android.packageId), "duplicate Android package ID: " + project.android.packageId);
+    androidPackageIds.add(project.android.packageId);
   }
   if (project.android.downloadUrl !== null) {
-    const url = new URL(project.android.downloadUrl);
     assert.equal(project.android.releaseStatus, "available", "an APK URL requires an available release");
     assert.ok(project.android.version && Number.isInteger(project.android.versionCode) && project.android.versionCode > 0);
     assert.match(project.android.sha256 ?? "", /^[a-f0-9]{64}$/i, "APK SHA-256 must be present");
     assert.match(project.android.signingCertificateSha256 ?? "", /^[a-f0-9]{64}$/i, "signing certificate fingerprint must be present");
-    assert.equal(url.protocol, "https:", "APK downloads must use HTTPS");
-    assert.ok(runtime.trustedOrigins.includes(url.origin), "APK download origin must be allow-listed");
+    validateTrustedHttps(project.android.downloadUrl, "APK download");
+  }
+  for (const [channel, statusKey, urlKey] of [["pwa", "status", "url"], ["ios", "status", "storeUrl"], ["desktop", "status", "downloadUrl"]]) {
+    const entry = project[channel];
+    if (entry?.[urlKey] !== null && entry?.[urlKey] !== undefined) {
+      const availableState = channel === "pwa" ? "verified" : "available";
+      assert.equal(entry[statusKey], availableState, channel + " URLs require a verified available state");
+      validateTrustedHttps(entry[urlKey], channel + " destination");
+      if (channel === "desktop") assert.match(entry.sha256 ?? "", /^[a-f0-9]{64}$/i, "desktop download SHA-256 must be present");
+    }
   }
 }
 assert.ok(catalogue.developerCatalogue, "developer catalogue state must be explicit");
+for (const release of catalogue.releases || []) {
+  assert.equal(release.status, "approved", "only approved releases may enter the public catalogue");
+  validateTrustedHttps(release.downloadUrl, "release download");
+  assert.match(release.sha256 ?? "", /^[a-f0-9]{64}$/i, "release SHA-256 must be present");
+  assert.match(release.signingCertificateSha256 ?? "", /^[a-f0-9]{64}$/i, "release signing certificate fingerprint must be present");
+  if ((release.platform || "android") === "android") {
+    assert.ok(androidPackageIds.has(release.packageId), "Android release package ID must belong to a listed project");
+    assert.ok(Number.isInteger(release.versionCode) && release.versionCode > 0, "Android release requires a positive version code");
+  }
+}
 
 for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl"]) {
   const value = runtime[key];

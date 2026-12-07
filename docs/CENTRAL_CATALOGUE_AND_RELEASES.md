@@ -62,3 +62,18 @@ Features implemented directly inside Central require a Central Android app updat
 ## Owner controls
 
 A future owner console may prepare catalogue visibility, release audience, draft/approved/withdrawn state and release notes. Changes must be submitted to SmartHub's trusted service. A browser-only toggle must never publish a release or grant access.
+
+
+## Multi-platform coexistence model
+
+A project may publish more than one independent delivery option without being folded into SmartHub Central:
+
+- **Web:** a verified HTTPS website opened externally by default.
+- **PWA:** a separately installable web app, shown only after its own installability and origin are verified.
+- **Android:** a standalone APK with its own stable package ID, version code and signing-certificate fingerprint. It can coexist with SmartHub, Guild and Studio when package IDs are distinct. Existing installations update in place only when the package ID and signing certificate match.
+- **iOS:** an App Store destination, once a real listing is published and verified.
+- **Desktop:** an independently signed platform build, listed only with verified download metadata and a SHA-256 hash.
+
+The Central card presents each channel separately. A website being available does not imply an APK, PWA, iOS or desktop build exists. Missing builds are labelled pending rather than linking to debug or stale artifacts. Projects remain independently owned and can be installed side by side; SmartHub identity is shared only through the approved account integration and does not merge project data.
+
+The current public bootstrap still exposes only Sanctuary. Its website is verified; no signed public APK, verified PWA installation, iOS listing or desktop package is currently registered. Developer projects must arrive from the authenticated SmartHub catalogue, not be copied into this public manifest.
