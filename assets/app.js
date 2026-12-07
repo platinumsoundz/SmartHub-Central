@@ -1,13 +1,16 @@
 (() => {
+  const byId = (id) => document.getElementById(id);
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".primary-nav");
+  const state = { config: {}, catalogue: null, projects: [] };
+
   if (toggle && nav) {
     toggle.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") !== "true";
       toggle.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("open", open);
     });
-    nav.addEventListener("click", event => {
+    nav.addEventListener("click", (event) => {
       if (event.target.closest("a")) {
         toggle.setAttribute("aria-expanded", "false");
         nav.classList.remove("open");
@@ -15,23 +18,243 @@
     });
   }
 
-  const year = document.getElementById("year");
+  const year = byId("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Integration boundary: replace these local anchors with SmartHub-provided
-  // sign-in URLs only after the trusted authentication contract is confirmed.
-  // Never put privileged credentials or authorization logic in this frontend.
-  document.querySelectorAll("[data-signin-link]").forEach(link => {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      const notice = document.getElementById("central-notice");
-      if (notice) notice.remove();
-      const message = document.createElement("p");
-      message.id = "central-notice";
-      message.className = "integration-note";
-      message.setAttribute("role", "status");
-      message.textContent = "SmartHub sign-in will be connected here. Authentication is not enabled in this initial frontend.";
-      link.closest("section, header")?.append(message);
+  function notice(message) {
+    const target = byId("central-notice");
+    if (!target) return;
+    target.textContent = message;
+    target.hidden = false;
+  }
+
+  async function readJson(url) {
+    const response = await fetch(url, { cache: "no-store", credentials: "include" });
+    if (!response.ok) throw new Error("Request failed: " + response.status);
+    return response.json();
+  }
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function safeHttpsUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && Array.isArray(state.config.trustedOrigins) && state.config.trustedOrigins.includes(url.origin) ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function trustedEndpoint(value) {
+    const url = safeHttpsUrl(value);
+    if (!url) throw new Error('Endpoint is not on the trusted HTTPS origin allow-list.');
+    return url;
+  }
+
+  function makeAction(label, href, className) {
+    const safeUrl = safeHttpsUrl(href);
+    if (!safeUrl) return element("span", "store-action is-disabled", label + " unavailable");
+    const link = element("a", className || "store-action", label);
+    link.href = safeUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  function renderProjects() {
+    const grid = byId("project-grid");
+    const count = byId("project-count");
+    const search = (byId("project-search")?.value ?? "").trim().toLowerCase();
+    const category = byId("project-category")?.value ?? "all";
+    if (!grid) return;
+
+    const filtered = state.projects.filter((project) => {
+      const matchesSearch = !search || [project.name, project.category, project.description].join(" ").toLowerCase().includes(search);
+      const matchesCategory = category === "all" || project.category === category;
+      return matchesSearch && matchesCategory;
     });
-  });
+
+    grid.replaceChildren();
+    if (count) count.textContent = filtered.length + " AVAILABLE";
+
+    if (filtered.length === 0) {
+      grid.append(element("p", "store-empty", "No public apps match that search."));
+      return;
+    }
+
+    for (const project of filtered) {
+      const card = element("article", "store-card");
+      const top = element("div", "store-card-top");
+      top.append(element("span", "store-category", project.category));
+      top.append(element("span", "store-audience", project.intendedAudience === "public" ? "Public" : "Developer access"));
+      card.append(top);
+      card.append(element("h3", "store-card-title", project.name));
+      card.append(element("p", "store-card-description", project.description));
+
+      const status = element("div", "store-status");
+      status.append(element("span", "", project.web?.status === "verified" ? "Website verified" : "Website link awaiting verification"));
+      status.append(element("span", "", project.android?.releaseStatus === "available" ? "Android release available" : "Android APK not published"));
+      card.append(status);
+
+      const actions = element("div", "store-card-actions");
+      if (project.web?.status === "verified" && project.web?.url) {
+        actions.append(makeAction("Open project", project.web.url, "store-action store-action-primary"));
+      } else {
+        actions.append(element("span", "store-action is-disabled", "Launch link pending verification"));
+      }
+
+      const android = project.android;
+      const releaseReady = android?.releaseStatus === "available" &&
+        safeHttpsUrl(android.downloadUrl) && /^[a-f0-9]{64}$/i.test(android.sha256) && /^[a-f0-9]{64}$/i.test(android.signingCertificateSha256) &&
+        Number.isInteger(android.versionCode) && android.versionCode > 0;
+      if (releaseReady) {
+        actions.append(makeAction("Download Android APK", android.downloadUrl, "store-action"));
+      } else {
+        actions.append(element("span", "store-action is-disabled", "Android download pending"));
+      }
+      card.append(actions);
+      card.append(element("p", "store-card-footnote", "Access to project features is enforced by the project service, not this card."));
+      grid.append(card);
+    }
+  }
+
+  function renderReleases(releases) {
+    const target = byId("release-grid");
+    if (!target) return;
+    target.replaceChildren();
+    const approved = Array.isArray(releases) ? releases.filter((release) =>
+      release.status === "approved" &&
+      safeHttpsUrl(release.downloadUrl) &&
+      /^[a-f0-9]{64}$/i.test(release.sha256) &&
+      /^[a-f0-9]{64}$/i.test(release.signingCertificateSha256) &&
+      Number.isInteger(release.versionCode) && release.versionCode > 0
+    ) : [];
+
+    if (approved.length === 0) {
+      target.append(element("div", "release-empty", "There are no approved public APK releases yet. Debug builds and temporary CI artifacts are not public downloads."));
+      return;
+    }
+
+    for (const release of approved) {
+      const card = element("article", "release-card");
+      const details = element("div", "release-card-details");
+      details.append(element("strong", "", release.projectName + " · v" + release.version));
+      details.append(element("small", "", "Verified release · " + (release.channel || "public")));
+      card.append(details);
+      card.append(makeAction("Download APK", release.downloadUrl, "store-action store-action-primary"));
+      target.append(card);
+    }
+  }
+
+  function renderUpdates(updates) {
+    const target = byId("updates-list");
+    if (!target) return;
+    target.replaceChildren();
+    if (!Array.isArray(updates) || updates.length === 0) {
+      const empty = element("div", "empty-update");
+      empty.append(element("span", "", "✧"));
+      const copy = element("div");
+      copy.append(element("strong", "", "Project updates are not connected yet"));
+      copy.append(element("p", "", "Release notes and announcements will appear here when trusted project feeds are available."));
+      empty.append(copy);
+      target.append(empty);
+      return;
+    }
+
+    for (const update of updates) {
+      const item = element("article", "update-card");
+      item.append(element("small", "store-category", update.projectName || "Ecosystem update"));
+      item.append(element("h3", "", update.title || "Project update"));
+      item.append(element("p", "", update.summary || ""));
+      if (update.publishedAt) item.append(element("time", "update-date", update.publishedAt));
+      target.append(item);
+    }
+  }
+
+  function populateCategoryFilter(projects) {
+    const select = byId("project-category");
+    if (!select) return;
+    const categories = [...new Set(projects.map((project) => project.category).filter(Boolean))].sort();
+    select.replaceChildren(new Option("All categories", "all"));
+    for (const category of categories) select.add(new Option(category, category));
+  }
+
+  async function bootstrap() {
+    try {
+      state.config = await readJson("assets/runtime-config.json");
+      const catalogueUrl = state.config.catalogueEndpoint ? trustedEndpoint(state.config.catalogueEndpoint) : "assets/catalogue.json";
+      state.catalogue = await readJson(catalogueUrl);
+
+      let visibleIds = null;
+      if (state.config.entitlementsEndpoint) {
+        try {
+          const access = await readJson(trustedEndpoint(state.config.entitlementsEndpoint));
+          if (Array.isArray(access.visibleProjectIds) && access.visibleProjectIds.every((id) => typeof id === "string")) {
+            visibleIds = new Set(access.visibleProjectIds);
+          } else {
+            throw new Error("The access response did not contain a valid project allow-list.");
+          }
+        } catch {
+          visibleIds = new Set();
+          notice("SmartHub access could not be verified. Central is showing no restricted projects.");
+        }
+      }
+
+      state.projects = (state.catalogue.projects || []).filter((project) => {
+        if (visibleIds) return visibleIds.has(project.id);
+        return project.intendedAudience === "public";
+      });
+
+      populateCategoryFilter(state.projects);
+      renderProjects();
+      renderReleases(state.config.releasesEndpoint
+        ? await readJson(trustedEndpoint(state.config.releasesEndpoint)).then((data) => data.releases || [])
+        : state.catalogue.releases || []);
+      renderUpdates(state.config.updatesEndpoint
+        ? await readJson(trustedEndpoint(state.config.updatesEndpoint)).then((data) => data.updates || [])
+        : state.catalogue.updates || []);
+
+      const developerNote = byId("developer-catalogue-note");
+      if (developerNote && state.catalogue.developerCatalogue?.status !== "connected") {
+        const paragraph = developerNote.querySelector("p");
+        if (paragraph && state.catalogue.developerCatalogue?.message) {
+          paragraph.textContent = state.catalogue.developerCatalogue.message;
+        }
+      }
+
+      for (const link of document.querySelectorAll("[data-signin-link]")) {
+        if (state.config.signInUrl && safeHttpsUrl(state.config.signInUrl)) {
+          link.href = safeHttpsUrl(state.config.signInUrl);
+          link.target = "_self";
+        } else {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            notice("SmartHub sign-in is not connected yet. Central will use the canonical SmartHub sign-in flow once its real session contract is confirmed.");
+          });
+        }
+      }
+
+      if (!state.config.entitlementsEndpoint || !state.config.catalogueEndpoint) {
+        notice("Central is running in public bootstrap mode. Restricted projects, sign-in and release feeds remain disabled until trusted SmartHub services are connected.");
+      }
+    } catch (error) {
+      const grid = byId("project-grid");
+      if (grid) {
+        grid.replaceChildren(element("p", "store-empty", "The public catalogue could not be loaded. Please try again later."));
+      }
+      renderReleases([]);
+      renderUpdates([]);
+      notice("Central could not load its catalogue. No project access or release availability has been assumed.");
+      console.error("Central catalogue load failed:", error);
+    }
+  }
+
+  byId("project-search")?.addEventListener("input", renderProjects);
+  byId("project-category")?.addEventListener("change", renderProjects);
+  bootstrap();
 })();

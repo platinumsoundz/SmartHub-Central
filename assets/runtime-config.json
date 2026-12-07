@@ -1,0 +1,9 @@
+{
+  "environment": "bootstrap-only",
+  "trustedOrigins": [],
+  "catalogueEndpoint": null,
+  "entitlementsEndpoint": null,
+  "releasesEndpoint": null,
+  "updatesEndpoint": null,
+  "signInUrl": null
+}
