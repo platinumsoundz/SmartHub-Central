@@ -2,7 +2,7 @@
 
 ## Current implementation status
 
-The browser frontend reads a versioned local bootstrap catalogue. This is presentation data only; it is explicitly non-authoritative and contains only the public Sanctuary entry. Developer-only project names and metadata are not shipped in the public static catalogue.
+The browser frontend reads a versioned local bootstrap catalogue. This is presentation data only; it is explicitly non-authoritative and contains only the public Sanctuary entry. The Sanctuary website destination `https://sanctuary-home.vercel.app` returned HTTP 200 on 7 December 2026 and is allow-listed for external launch; embedding remains disabled. Developer-only project names and metadata are not shipped in the public static catalogue.
 
 No production SmartHub endpoints are currently configured. The integration review confirms that the identity-link and control-plane contracts are design-only, not verified deployed APIs. Central therefore does not invent sign-in, catalogue, entitlement, release or update URLs.
 
