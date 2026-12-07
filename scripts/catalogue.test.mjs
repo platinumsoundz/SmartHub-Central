@@ -18,10 +18,10 @@ test("the Sanctuary APK is not advertised before an approved release exists", ()
   assert.equal(android.sha256, null);
 });
 
-test("unverified website destinations and embedding remain disabled", () => {
+test("verified Sanctuary website opens externally and embedding remains disabled", () => {
   const web = catalogue.projects[0].web;
-  assert.equal(web.status, "pending-verification");
-  assert.equal(web.url, null);
+  assert.equal(web.status, "verified");
+  assert.equal(web.url, "https://sanctuary-home.vercel.app");
   assert.equal(web.embedAllowed, false);
 });
 
@@ -34,5 +34,5 @@ test("no live auth, catalogue, release or update endpoint is guessed", () => {
   for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl"]) {
     assert.equal(runtime[key], null);
   }
-  assert.deepEqual(runtime.trustedOrigins, []);
+  assert.deepEqual(runtime.trustedOrigins, ["https://sanctuary-home.vercel.app"]);
 });

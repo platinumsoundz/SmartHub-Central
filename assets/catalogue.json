@@ -10,8 +10,8 @@
       "description": "The public community experience, focused on connection, participation and helping people feel safer.",
       "intendedAudience": "public",
       "web": {
-        "status": "pending-verification",
-        "url": null,
+        "status": "verified",
+        "url": "https://sanctuary-home.vercel.app",
         "launchMode": "external",
         "embedAllowed": false
       },
