@@ -97,25 +97,46 @@
       card.append(element("p", "store-card-description", project.description));
 
       const status = element("div", "store-status");
-      status.append(element("span", "", project.web?.status === "verified" ? "Website verified" : "Website link awaiting verification"));
-      status.append(element("span", "", project.android?.releaseStatus === "available" ? "Android release available" : "Android APK not published"));
+      const android = project.android;
+      const androidReady = android?.releaseStatus === "available" && safeHttpsUrl(android.downloadUrl) &&
+        /^[a-f0-9]{64}$/i.test(android.sha256 || "") && /^[a-f0-9]{64}$/i.test(android.signingCertificateSha256 || "") &&
+        Number.isInteger(android.versionCode) && android.versionCode > 0 && typeof android.packageId === "string" && android.packageId.includes(".");
+      const pwaReady = project.pwa?.status === "verified" && !!safeHttpsUrl(project.pwa.url);
+      const iosReady = project.ios?.status === "available" && !!safeHttpsUrl(project.ios.storeUrl);
+      const desktopReady = project.desktop?.status === "available" && !!safeHttpsUrl(project.desktop.downloadUrl) && /^[a-f0-9]{64}$/i.test(project.desktop.sha256 || "");
+      const platformStates = [
+        ["Web", project.web?.status === "verified" && !!safeHttpsUrl(project.web.url)],
+        ["PWA", pwaReady],
+        ["Android", androidReady],
+        ["iOS", iosReady],
+        ["Desktop", desktopReady],
+      ];
+      for (const [label, available] of platformStates) {
+        status.append(element("span", available ? "platform-available" : "platform-pending", label + (available ? " available" : " pending")));
+      }
       card.append(status);
 
       const actions = element("div", "store-card-actions");
       if (project.web?.status === "verified" && project.web?.url) {
-        actions.append(makeAction("Open project", project.web.url, "store-action store-action-primary"));
+        actions.append(makeAction("Open website", project.web.url, "store-action store-action-primary"));
       } else {
-        actions.append(element("span", "store-action is-disabled", "Launch link pending verification"));
+        actions.append(element("span", "store-action is-disabled", "Website pending"));
       }
 
-      const android = project.android;
-      const releaseReady = android?.releaseStatus === "available" &&
-        safeHttpsUrl(android.downloadUrl) && /^[a-f0-9]{64}$/i.test(android.sha256) && /^[a-f0-9]{64}$/i.test(android.signingCertificateSha256) &&
-        Number.isInteger(android.versionCode) && android.versionCode > 0;
-      if (releaseReady) {
-        actions.append(makeAction("Download Android APK", android.downloadUrl, "store-action"));
+      if (pwaReady) {
+        actions.append(makeAction("Open installable web app", project.pwa.url, "store-action"));
+      }
+      if (iosReady) {
+        actions.append(makeAction("App Store", project.ios.storeUrl, "store-action"));
+      }
+      if (desktopReady) {
+        actions.append(makeAction("Desktop download", project.desktop.downloadUrl, "store-action"));
+      }
+
+      if (androidReady) {
+        actions.append(makeAction("Download standalone Android APK", android.downloadUrl, "store-action"));
       } else {
-        actions.append(element("span", "store-action is-disabled", "Android download pending"));
+        actions.append(element("span", "store-action is-disabled", "Standalone Android APK pending verification"));
       }
       card.append(actions);
       card.append(element("p", "store-card-footnote", "Access to project features is enforced by the project service, not this card."));
@@ -127,13 +148,14 @@
     const target = byId("release-grid");
     if (!target) return;
     target.replaceChildren();
-    const approved = Array.isArray(releases) ? releases.filter((release) =>
-      release.status === "approved" &&
-      safeHttpsUrl(release.downloadUrl) &&
-      /^[a-f0-9]{64}$/i.test(release.sha256) &&
-      /^[a-f0-9]{64}$/i.test(release.signingCertificateSha256) &&
-      Number.isInteger(release.versionCode) && release.versionCode > 0
-    ) : [];
+    const approved = Array.isArray(releases) ? releases.filter((release) => {
+      const platform = String(release.platform || "android").toLowerCase();
+      const integrityVerified = /^[a-f0-9]{64}$/i.test(release.sha256 || "") && /^[a-f0-9]{64}$/i.test(release.signingCertificateSha256 || "");
+      const versionVerified = typeof release.version === "string" && release.version.length > 0 &&
+        (platform !== "android" || (Number.isInteger(release.versionCode) && release.versionCode > 0 && typeof release.packageId === "string" && release.packageId.includes(".")));
+      return release.status === "approved" && ["android", "windows", "macos", "linux"].includes(platform) &&
+        safeHttpsUrl(release.downloadUrl) && integrityVerified && versionVerified;
+    }) : [];
 
     if (approved.length === 0) {
       target.append(element("div", "release-empty", "There are no approved public APK releases yet. Debug builds and temporary CI artifacts are not public downloads."));
@@ -146,7 +168,7 @@
       details.append(element("strong", "", release.projectName + " · v" + release.version));
       details.append(element("small", "", "Verified release · " + (release.channel || "public")));
       card.append(details);
-      card.append(makeAction("Download APK", release.downloadUrl, "store-action store-action-primary"));
+      card.append(makeAction(release.platform === "android" || !release.platform ? "Download Android APK" : "Download " + String(release.platform).toUpperCase() + " build", release.downloadUrl, "store-action store-action-primary"));
       target.append(card);
     }
   }

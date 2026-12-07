@@ -23,6 +23,20 @@
         "downloadUrl": null,
         "sha256": null,
         "signingCertificateSha256": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
       }
     }
   ],
