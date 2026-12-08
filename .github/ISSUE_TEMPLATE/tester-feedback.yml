@@ -1,7 +1,6 @@
 name: Tester feedback
 description: Report a reproducible issue or share feedback about a public SmartHub ecosystem test build.
 title: "[Tester feedback] "
-labels: ["tester-feedback"]
 body:
   - type: markdown
     attributes:
