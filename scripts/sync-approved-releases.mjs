@@ -203,7 +203,7 @@ async function main() {
       console.log(`Verified ${verifiedReleases.length} new public Android release(s) across ${PROJECTS.size} project repositories. Dry run; catalogue unchanged.`);
       return;
     }
-    await writeFile(cataloguePath, JSON.stringify(catalogue, null, 2) + '\\n');
+    await writeFile(cataloguePath, JSON.stringify(catalogue, null, 2) + '\n');
     console.log(`Updated catalogue with ${verifiedReleases.length} newly verified public Android release(s).`);
   } finally {
     await rm(workdir, { recursive: true, force: true });
