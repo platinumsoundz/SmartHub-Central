@@ -132,10 +132,27 @@ async function main() {
     }
 
     const previous = Array.isArray(catalogue.releases) ? catalogue.releases : [];
-    const nextById = new Map(previous.filter((item) => item.status === 'approved').map((item) => [item.id, item]));
-    for (const release of releases) nextById.set(release.id, release);
-    catalogue.releases = [...nextById.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
-    catalogue.updates = releases.map((release) => ({
+    const nextByProject = new Map(previous.filter((item) => item.status === 'approved').map((item) => [item.projectId, item]));
+    for (const release of releases) nextByProject.set(release.projectId, release);
+    catalogue.releases = [...nextByProject.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+
+    for (const project of catalogue.projects || []) {
+      const release = catalogue.releases.find((item) => item.projectId === project.id && item.platform === 'android');
+      if (release) {
+        project.android = {
+          packageId: release.packageId,
+          releaseStatus: 'available',
+          version: release.version,
+          versionCode: release.versionCode,
+          downloadUrl: release.downloadUrl,
+          sha256: release.sha256,
+          signingCertificateSha256: release.signingCertificateSha256,
+          minimumAndroidVersion: release.minimumAndroidVersion,
+        };
+      }
+    }
+
+    catalogue.updates = catalogue.releases.slice(0, 20).map((release) => ({
       projectName: release.projectName,
       title: `Android release v${release.version}`,
       summary: release.releaseNotes || 'A verified public Android release is now available.',
