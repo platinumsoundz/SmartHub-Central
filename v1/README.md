@@ -28,3 +28,6 @@ This is a lightweight, static ecosystem link directory intended for immediate in
 - Deployment state reflects provider metadata at the time of the check, not end-to-end app verification.
 
 Update this page only after confirming the exact deployment URL, branch/commit, APK package identity, signing status and artifact availability.
+
+
+Initial Cloudflare Pages deployment trigger: 8 December 2026.
