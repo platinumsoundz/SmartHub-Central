@@ -1,7 +1,8 @@
 {
   "environment": "bootstrap-only",
   "trustedOrigins": [
-    "https://sanctuary-home.vercel.app"
+    "https://sanctuary-home.vercel.app",
+    "https://github.com"
   ],
   "catalogueEndpoint": null,
   "entitlementsEndpoint": null,
