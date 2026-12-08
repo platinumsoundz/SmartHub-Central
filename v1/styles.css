@@ -86,3 +86,19 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#b9d9ff;ba
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
 .more-builds{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:#0c1a2a;padding:15px 18px}.more-builds summary{cursor:pointer;color:#cce5f6;font-size:.8rem;font-weight:850}.more-builds summary:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}.more-builds-note{color:var(--muted);font-size:.7rem;margin:10px 0 14px}.more-builds .apk-list{margin-top:12px}
+
+
+.verified-release-panel{margin:0 0 22px;padding:22px;border:1px solid #7ee3df55;border-radius:16px;background:linear-gradient(145deg,#10263a,#0b1929)}
+.verified-release-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:16px}
+.verified-release-heading h3{font-size:1.18rem;letter-spacing:-.035em;margin:0 0 5px}
+.verified-release-heading p:not(.eyebrow){max-width:700px;color:var(--muted);font-size:.82rem;margin:0}
+.verified-release-checked{flex:0 0 auto;color:#9db3c9;font-size:.68rem}
+.verified-release-list{display:grid;gap:10px}
+.verified-release-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px;border:1px solid #5b779255;border-radius:12px;background:#07152299}
+.verified-release-copy{min-width:0}
+.verified-release-copy strong,.verified-release-copy small{display:block}
+.verified-release-copy strong{font-size:.9rem}
+.verified-release-copy small{color:#9db3c9;font-size:.7rem;margin-top:4px;overflow-wrap:anywhere}
+.verified-release-copy p{color:#b7c6d8;font-size:.78rem;margin:8px 0 0;white-space:pre-wrap}
+.release-empty{padding:16px;border:1px dashed #64809d66;border-radius:10px;color:var(--muted);font-size:.8rem}
+@media(max-width:680px){.verified-release-heading,.verified-release-card{align-items:flex-start;flex-direction:column}.verified-release-checked{white-space:normal}}
