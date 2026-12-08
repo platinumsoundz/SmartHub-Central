@@ -24,7 +24,7 @@ This is a lightweight, static ecosystem link directory intended for immediate in
 - Vercel preview links and GitHub artifact downloads may require an authorised account.
 - The APK links open GitHub Actions ZIP artifacts. Download and extract the ZIP to obtain the APK. Private-repository artifacts require an authorised GitHub account.
 - A repository-wide scan on 8 December 2026 found 78 current Android-named artifacts in Sanctuary and 33 in SmartHub; the page selects the latest useful primary build and a small set of recent branch previews rather than flooding the directory with duplicate commit builds.
-- No Android APK artifacts or GitHub release assets were found for Guild, Platinum Studio, the 2D/3D/Fighting Game projects, Cipher Scanner or CardsnPuzzles. The 2D/3D repositories contain build metadata artifacts, not APKs.
+- No Android APK artifacts or GitHub release assets were found for Guild, Platinum Studio, PlatinumBridge, Roblox, Platinum Assets, the 2D/3D/Fighting Game projects, Cipher Scanner or CardsnPuzzles. The 2D/3D repositories contain build metadata artifacts, not APKs.
 - The Guild's current Capacitor config still declares app name `The Sanctuary` and app ID `com.guildsanctuary.app`; a Guild APK is intentionally withheld until its native identity is corrected and the correct build is verified.
 - All linked Android artifacts were recorded with an expiry of 20 December 2026.
 - This page is a convenience directory, not the final authenticated SmartHub Central portal.
