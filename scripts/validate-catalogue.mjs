@@ -61,7 +61,7 @@ for (const project of catalogue.projects) {
 }
 assert.ok(catalogue.developerCatalogue, "developer catalogue state must be explicit");
 for (const release of catalogue.releases || []) {
-  assert.equal(release.status, "approved", "only approved releases may enter the public catalogue");
+  assert.ok(release.status === "approved" || (release.status === "tester" && release.channel === "owner-tester" && release.debugSigned === true), "release must be approved production or explicitly labelled owner tester build");
   validateTrustedHttps(release.downloadUrl, "release download");
   assert.match(release.sha256 ?? "", /^[a-f0-9]{64}$/i, "release SHA-256 must be present");
   assert.match(release.signingCertificateSha256 ?? "", /^[a-f0-9]{64}$/i, "release signing certificate fingerprint must be present");

@@ -134,12 +134,12 @@
       }
 
       if (androidReady) {
-        actions.append(makeAction("Download standalone Android APK", android.downloadUrl, "store-action"));
+        actions.append(makeAction(android.distributionChannel === "owner-tester" ? "Download Sanctuary tester APK" : "Download standalone Android APK", android.downloadUrl, "store-action"));
       } else {
         actions.append(element("span", "store-action is-disabled", "Standalone Android APK pending verification"));
       }
       card.append(actions);
-      card.append(element("p", "store-card-footnote", "Access to project features is enforced by the project service, not this card."));
+      card.append(element("p", android.distributionChannel === "owner-tester" ? "store-card-footnote store-tester-warning" : "store-card-footnote", android.distributionChannel === "owner-tester" ? "TESTER BUILD ONLY — debug-signed and intended for owner testing, not public production use. Android may ask you to confirm installation." : "Access to project features is enforced by the project service, not this card."));
       grid.append(card);
     }
   }
@@ -153,7 +153,7 @@
       const integrityVerified = /^[a-f0-9]{64}$/i.test(release.sha256 || "") && /^[a-f0-9]{64}$/i.test(release.signingCertificateSha256 || "");
       const versionVerified = typeof release.version === "string" && release.version.length > 0 &&
         (platform !== "android" || (Number.isInteger(release.versionCode) && release.versionCode > 0 && typeof release.packageId === "string" && release.packageId.includes(".")));
-      return release.status === "approved" && ["android", "windows", "macos", "linux"].includes(platform) &&
+      return (release.status === "approved" || (release.status === "tester" && release.channel === "owner-tester" && release.debugSigned === true)) && ["android", "windows", "macos", "linux"].includes(platform) &&
         safeHttpsUrl(release.downloadUrl) && integrityVerified && versionVerified;
     }) : [];
 
@@ -166,9 +166,9 @@
       const card = element("article", "release-card");
       const details = element("div", "release-card-details");
       details.append(element("strong", "", release.projectName + " · v" + release.version));
-      details.append(element("small", "", "Verified release · " + (release.channel || "public")));
+      details.append(element("small", "", release.status === "tester" ? "TESTER BUILD · Debug-signed · not a production release" : "Verified release · " + (release.channel || "public")));
       card.append(details);
-      card.append(makeAction(release.platform === "android" || !release.platform ? "Download Android APK" : "Download " + String(release.platform).toUpperCase() + " build", release.downloadUrl, "store-action store-action-primary"));
+      card.append(makeAction(release.status === "tester" ? "Download tester APK" : (release.platform === "android" || !release.platform ? "Download Android APK" : "Download " + String(release.platform).toUpperCase() + " build"), release.downloadUrl, "store-action store-action-primary"));
       target.append(card);
     }
   }
