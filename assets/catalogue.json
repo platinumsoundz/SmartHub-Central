@@ -45,5 +45,6 @@
   "developerCatalogue": {
     "status": "not-connected",
     "message": "Approved developer projects will appear after SmartHub's authenticated catalogue and entitlement service is connected."
-  }
+  },
+  "checkedAt": "2026-12-08T13:10:11.890Z"
 }
