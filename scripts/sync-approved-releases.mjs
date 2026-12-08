@@ -6,10 +6,10 @@ import { execFileSync } from 'node:child_process';
 
 const REPOSITORY = process.env.GITHUB_REPOSITORY || 'platinumsoundz/SmartHub-Central';
 const PROJECTS = new Map([
-  ['sanctuary', { name: 'The Sanctuary', packageId: 'com.guildsanctuary.app' }],
-  ['smarthub', { name: 'SmartHub', packageId: 'org.eu.smartecohub.app' }],
-  ['guild', { name: 'The Guild', packageId: 'com.platinumsoundz.guild' }],
-  ['platinum-studio', { name: 'Platinum Studio', packageId: 'com.platinumsoundz.platinumstudio' }],
+  ['sanctuary', { name: 'The Sanctuary', repository: 'platinumsoundz/The-Sanctuary', packageId: 'com.guildsanctuary.app' }],
+  ['smarthub', { name: 'SmartHub', repository: 'platinumsoundz/SmartHub', packageId: 'org.eu.smartecohub.app' }],
+  ['guild', { name: 'The Guild', repository: 'platinumsoundz/The-Guild', packageId: 'com.platinumsoundz.guild' }],
+  ['platinum-studio', { name: 'Platinum Studio', repository: 'platinumsoundz/Platinum-Studio', packageId: 'com.platinumsoundz.platinumstudio' }],
 ]);
 const apiHeaders = {
   Accept: 'application/vnd.github+json',
@@ -112,34 +112,68 @@ async function main() {
   const workdir = await mkdtemp(join(tmpdir(), 'central-releases-'));
 
   try {
-    const releases = await githubJson(`https://api.github.com/repos/${REPOSITORY}/releases?per_page=100`);
-    const seenProjects = new Set();
     const verifiedReleases = [];
+    const sourceChecks = [];
 
-    for (const release of releases.sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))) {
-      if (release.draft || release.prerelease) continue;
-      const manifestAsset = release.assets?.find((asset) => asset.name === 'central-release.json');
-      if (!manifestAsset) continue;
-
+    // Each project is checked at its own repository. Central only publishes
+    // release assets that are already public, explicitly approved, and verified.
+    // A 404 from GitHub is treated as unavailable (including private repos),
+    // never as permission to expose a build or infer that no release exists.
+    for (const [projectId, project] of PROJECTS) {
+      let foundVerifiedRelease = false;
       try {
-        const manifestPath = join(workdir, `manifest-${release.id}.json`);
-        await download(manifestAsset.browser_download_url, manifestPath);
-        const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
-        if (!PROJECTS.has(manifest.projectId) || seenProjects.has(manifest.projectId)) continue;
-        seenProjects.add(manifest.projectId);
-        const verified = await verifyRelease(release, manifest, workdir);
-        if (verified) verifiedReleases.push(verified);
-        else console.log(`SKIP ${manifest.projectId}: latest public release is not approved and fully verifiable.`);
+        const releases = await githubJson(
+          `https://api.github.com/repos/${project.repository}/releases?per_page=100`,
+        );
+
+        for (const release of releases.sort((a, b) =>
+          String(b.published_at || '').localeCompare(String(a.published_at || '')),
+        )) {
+          if (release.draft || release.prerelease) continue;
+          const manifestAsset = release.assets?.find((asset) => asset.name === 'central-release.json');
+          if (!manifestAsset) continue;
+
+          try {
+            const manifestPath = join(workdir, `manifest-${projectId}-${release.id}.json`);
+            await download(manifestAsset.browser_download_url, manifestPath);
+            const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+            if (manifest.projectId !== projectId) continue;
+
+            const verified = await verifyRelease(release, manifest, workdir);
+            if (!verified) {
+              console.log(`SKIP ${projectId} ${release.tag_name}: release is not approved and fully verifiable.`);
+              continue;
+            }
+
+            verifiedReleases.push(verified);
+            foundVerifiedRelease = true;
+            break;
+          } catch (error) {
+            console.error(`SKIP ${projectId} release ${release.tag_name}: ${error.message}`);
+          }
+        }
+
+        sourceChecks.push({
+          projectId,
+          status: foundVerifiedRelease ? 'verified-public-release' : 'no-verified-public-release',
+        });
       } catch (error) {
-        console.error(`SKIP release ${release.tag_name}: ${error.message}`);
+        console.log(`UNAVAILABLE ${projectId}: source repository cannot be read by this workflow.`);
+        sourceChecks.push({ projectId, status: 'source-unavailable' });
       }
     }
 
+    // Preserve previously verified public releases when a project repository
+    // is temporarily inaccessible. Never replace them with an unverified build.
     const previous = Array.isArray(catalogue.releases) ? catalogue.releases : [];
-    const nextByProject = new Map(previous.filter((item) => item.status === 'approved').map((item) => [item.projectId, item]));
-    for (const projectId of seenProjects) nextByProject.delete(projectId);
+    const nextByProject = new Map(previous
+      .filter((item) => item.status === 'approved' && item.audience === 'public')
+      .map((item) => [item.projectId, item]));
     for (const release of verifiedReleases) nextByProject.set(release.projectId, release);
-    catalogue.releases = [...nextByProject.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+    catalogue.releases = [...nextByProject.values()].sort((a, b) =>
+      String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')),
+    );
+    catalogue.sourceChecks = sourceChecks;
 
     for (const project of catalogue.projects || []) {
       const release = catalogue.releases.find((item) => item.projectId === project.id && item.platform === 'android');
@@ -166,16 +200,15 @@ async function main() {
     }));
 
     if (process.argv.includes('--dry-run')) {
-      console.log(`Verified ${verifiedReleases.length} public Android release(s). Dry run; catalogue unchanged.`);
+      console.log(`Verified ${verifiedReleases.length} new public Android release(s) across ${PROJECTS.size} project repositories. Dry run; catalogue unchanged.`);
       return;
     }
-    await writeFile(cataloguePath, JSON.stringify(catalogue, null, 2) + '\n');
+    await writeFile(cataloguePath, JSON.stringify(catalogue, null, 2) + '\\n');
     console.log(`Updated catalogue with ${verifiedReleases.length} newly verified public Android release(s).`);
   } finally {
     await rm(workdir, { recursive: true, force: true });
   }
 }
-
 main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
