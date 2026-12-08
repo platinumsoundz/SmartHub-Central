@@ -4,13 +4,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const OWNER = 'platinumsoundz';
-const SOURCES = [
-  { projectId: 'sanctuary', projectName: 'The Sanctuary', repo: 'The-Sanctuary' },
-  { projectId: 'smarthub', projectName: 'SmartHub', repo: 'SmartHub' },
-  { projectId: 'guild', projectName: 'The Guild', repo: 'The-Guild' },
-  { projectId: 'platinum-studio', projectName: 'Platinum Studio', repo: 'Platinum-Studio' },
-];
+const REPOSITORY = process.env.GITHUB_REPOSITORY || 'platinumsoundz/SmartHub-Central';
+const PROJECTS = new Map([
+  ['sanctuary', 'The Sanctuary'],
+  ['smarthub', 'SmartHub'],
+  ['guild', 'The Guild'],
+  ['platinum-studio', 'Platinum Studio'],
+]);
 const apiHeaders = {
   Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
@@ -52,19 +52,13 @@ function inspectApk(path) {
   return { packageId, versionCode, signingCertificateSha256: normalizeDigest(certificate) };
 }
 
-async function verifiedRelease(source, release, workdir) {
-  if (release.draft || release.prerelease) return null;
-  const manifestAsset = release.assets?.find((asset) => asset.name === 'central-release.json');
-  if (!manifestAsset) return null;
-
-  const manifestPath = join(workdir, `${source.projectId}-manifest.json`);
-  await download(manifestAsset.browser_download_url, manifestPath);
-  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+async function verifyRelease(release, manifest, workdir) {
   if (
+    release.draft || release.prerelease ||
     manifest.status !== 'approved' ||
     manifest.audience !== 'public' ||
     manifest.platform !== 'android' ||
-    manifest.projectId !== source.projectId ||
+    !PROJECTS.has(manifest.projectId) ||
     typeof manifest.apkAssetName !== 'string' ||
     typeof manifest.version !== 'string' ||
     !Number.isInteger(manifest.versionCode) ||
@@ -77,21 +71,21 @@ async function verifiedRelease(source, release, workdir) {
 
   const apkAsset = release.assets?.find((asset) => asset.name === manifest.apkAssetName && asset.name.toLowerCase().endsWith('.apk'));
   if (!apkAsset) return null;
-  const apkPath = join(workdir, `${source.projectId}.apk`);
+  const apkPath = join(workdir, `${manifest.projectId}.apk`);
   const bytes = await download(apkAsset.browser_download_url, apkPath);
   const actualSha256 = createHash('sha256').update(bytes).digest('hex');
-  if (actualSha256 !== manifest.sha256.toLowerCase()) throw new Error(`${source.projectName}: APK SHA-256 does not match its release manifest.`);
+  if (actualSha256 !== manifest.sha256.toLowerCase()) throw new Error('APK SHA-256 does not match its release manifest.');
 
   const inspected = inspectApk(apkPath);
   if (inspected.packageId !== manifest.packageId || inspected.versionCode !== manifest.versionCode ||
       inspected.signingCertificateSha256 !== normalizeDigest(manifest.signingCertificateSha256)) {
-    throw new Error(`${source.projectName}: APK package, version or signing certificate does not match its manifest.`);
+    throw new Error('APK package, version or signing certificate does not match its release manifest.');
   }
 
   return {
-    id: `${source.projectId}-android-${manifest.versionCode}`,
-    projectId: source.projectId,
-    projectName: source.projectName,
+    id: `${manifest.projectId}-android-${manifest.versionCode}`,
+    projectId: manifest.projectId,
+    projectName: PROJECTS.get(manifest.projectId),
     platform: 'android',
     status: 'approved',
     channel: 'public',
@@ -106,7 +100,7 @@ async function verifiedRelease(source, release, workdir) {
     sizeBytes: apkAsset.size,
     releaseNotes: String(manifest.releaseNotes || release.body || '').slice(0, 4000),
     publishedAt: release.published_at,
-    sourceCommit: release.target_commitish || null,
+    sourceCommit: manifest.sourceCommit || null,
   };
 }
 
@@ -115,25 +109,35 @@ async function main() {
   if (!cataloguePath) throw new Error('Usage: node sync-approved-releases.mjs <catalogue.json>');
   const catalogue = JSON.parse(await readFile(cataloguePath, 'utf8'));
   const workdir = await mkdtemp(join(tmpdir(), 'central-releases-'));
-  const releases = [];
 
   try {
-    for (const source of SOURCES) {
-      const candidates = await githubJson(`https://api.github.com/repos/${OWNER}/${source.repo}/releases?per_page=10`);
-      const latestPublished = candidates.find((release) => !release.draft && !release.prerelease);
-      if (!latestPublished) continue;
+    const releases = await githubJson(`https://api.github.com/repos/${REPOSITORY}/releases?per_page=100`);
+    const seenProjects = new Set();
+    const verifiedReleases = [];
+
+    for (const release of releases.sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))) {
+      if (release.draft || release.prerelease) continue;
+      const manifestAsset = release.assets?.find((asset) => asset.name === 'central-release.json');
+      if (!manifestAsset) continue;
+
       try {
-        const verified = await verifiedRelease(source, latestPublished, workdir);
-        if (verified) releases.push(verified);
-        else console.log(`SKIP ${source.projectName}: latest published release is not explicitly approved for public Android distribution.`);
+        const manifestPath = join(workdir, `manifest-${release.id}.json`);
+        await download(manifestAsset.browser_download_url, manifestPath);
+        const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+        if (!PROJECTS.has(manifest.projectId) || seenProjects.has(manifest.projectId)) continue;
+        seenProjects.add(manifest.projectId);
+        const verified = await verifyRelease(release, manifest, workdir);
+        if (verified) verifiedReleases.push(verified);
+        else console.log(`SKIP ${manifest.projectId}: latest public release is not approved and fully verifiable.`);
       } catch (error) {
-        console.error(`SKIP ${source.projectName}: ${error.message}`);
+        console.error(`SKIP release ${release.tag_name}: ${error.message}`);
       }
     }
 
     const previous = Array.isArray(catalogue.releases) ? catalogue.releases : [];
     const nextByProject = new Map(previous.filter((item) => item.status === 'approved').map((item) => [item.projectId, item]));
-    for (const release of releases) nextByProject.set(release.projectId, release);
+    for (const projectId of seenProjects) nextByProject.delete(projectId);
+    for (const release of verifiedReleases) nextByProject.set(release.projectId, release);
     catalogue.releases = [...nextByProject.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
 
     for (const project of catalogue.projects || []) {
@@ -159,13 +163,12 @@ async function main() {
       publishedAt: release.publishedAt,
     }));
 
-    const output = JSON.stringify(catalogue, null, 2) + '\n';
     if (process.argv.includes('--dry-run')) {
-      console.log(`Verified ${releases.length} public Android release(s). Dry run; catalogue unchanged.`);
+      console.log(`Verified ${verifiedReleases.length} public Android release(s). Dry run; catalogue unchanged.`);
       return;
     }
-    await writeFile(cataloguePath, output);
-    console.log(`Updated catalogue with ${releases.length} newly verified public Android release(s).`);
+    await writeFile(cataloguePath, JSON.stringify(catalogue, null, 2) + '\n');
+    console.log(`Updated catalogue with ${verifiedReleases.length} newly verified public Android release(s).`);
   } finally {
     await rm(workdir, { recursive: true, force: true });
   }
