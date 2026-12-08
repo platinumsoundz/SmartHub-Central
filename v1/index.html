@@ -68,12 +68,12 @@
         </article>
 
         <article class="project-card featured">
-          <div class="card-top"><span class="project-symbol sanctuary">✦</span><span class="status ready">READY · MAIN</span></div>
+          <div class="card-top"><span class="project-symbol sanctuary">✦</span><span class="status preview">SOURCE UPDATED · DEPLOYMENT BLOCKED</span></div>
           <p class="category">COMMUNITY</p>
           <h3>The Sanctuary</h3>
           <p class="description">The public community experience and primary ecosystem release target.</p>
           <div class="deployment-meta"><span>Latest READY production deployment · PR #631</span><code>3fc811b</code><span>8 Dec 2026</span></div>
-          <p class="card-footnote">Latest main source <code>596d1c6</code> includes the Android hydration fix; production rollout is awaiting the next available free Vercel build window.</p>
+          <p class="card-footnote">Latest merged main source <code>a3066ad</code> includes the 8 Dec release-completion updates. The latest READY production deployment is still <code>3fc811b</code> (PR #631); Vercel rejected newer builds because the free build-rate limit was reached. Do not treat source-only changes as live until the production alias advances.</p>
           <a class="card-link" href="https://sanctuary-home.vercel.app" target="_blank" rel="noopener noreferrer">Open Sanctuary <span>↗</span></a>
         </article>
 
@@ -144,7 +144,7 @@
 
     <section class="section downloads" id="android">
       <div class="section-heading">
-        <div><p class="eyebrow">ANDROID TEST BUILDS</p><h2>APK downloads</h2><p>The newest Sanctuary owner-testing APK is available directly below. Older GitHub Actions archives are manually pinned, may expire and are kept separate from production releases.</p></div>
+        <div><p class="eyebrow">APP DOWNLOADS</p><h2>Android APK &amp; iOS availability</h2><p>The latest verified Android owner-testing APK is available below. iOS has no published native build yet; Safari PWA installation remains the browser option while a supported iOS distribution path is prepared.</p></div>
         <span class="count">LATEST APK + 11 ARCHIVES</span>
       </div>
 
@@ -159,13 +159,20 @@
       </div>
 
       <div class="apk-list">
+        <article class="apk-card">
+          <div class="apk-icon hub">iOS</div>
+          <div class="apk-copy">
+            <div class="apk-title"><h3>Sanctuary for iPhone &amp; iPad</h3><span class="status preview">NOT PUBLISHED YET</span></div>
+            <p>No native iOS package or App Store listing is published. The Sanctuary website can still be added to the iOS Home Screen from Safari as a PWA.</p>
+          </div>
+        </article>
         <article class="apk-card featured">
             <div class="apk-icon sanctuary">✦</div>
             <div class="apk-copy">
               <div class="apk-title"><h3>Sanctuary Android · Latest owner tester build</h3><span class="status preview">OWNER TESTER · DEBUG SIGNED</span></div>
-              <p>Fresh HTTPS-connected owner tester APK built from Sanctuary <b>main</b> · commit <code>596d1c6</code> · package <code>com.guildsanctuary.app</code>. It opens the canonical live website at <code>sanctuary-home.vercel.app</code>; web updates follow that alias.</p>
+              <p>Latest verified HTTPS-connected owner tester APK package · built from Sanctuary main at <code>596d1c6</code> · package <code>com.guildsanctuary.app</code>. It opens the canonical website at <code>sanctuary-home.vercel.app</code>, so its web experience follows the production alias rather than bundling the latest un-deployed source.</p>
               <div class="apk-meta"><span>Version 1.0.1 · version code 2</span><span>Built 8 Dec 2026</span><span>SHA-256 <code>e9f251c434d4</code></span></div>
-              <p class="card-footnote">For owner testing only. Debug certificate matches the existing TCL test installation and this version updated in place. Not a production-signed release. The live site currently serves production commit <code>3fc811b</code>; native hydration fix at main <code>596d1c6</code> awaits Vercel's free build-rate reset.</p>
+              <p class="card-footnote">For owner testing only. Debug certificate matches the existing TCL test installation and version 1.0.1 updated in place. Not a production-signed release. The live website still serves production commit <code>3fc811b</code>; merged main is now <code>a3066ad</code> and awaits Vercel's free build-rate reset. This APK has not been rebuilt from the latest main source.</p>
             </div>
             <div class="apk-actions">
               <a class="button primary" href="./downloads/sanctuary-android-tester.apk" download>Download latest Sanctuary tester APK <span>↓</span></a>
