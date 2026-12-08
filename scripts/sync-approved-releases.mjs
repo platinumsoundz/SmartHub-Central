@@ -157,6 +157,7 @@ async function main() {
       }
     }
 
+    catalogue.checkedAt = new Date().toISOString();
     catalogue.updates = catalogue.releases.slice(0, 20).map((release) => ({
       projectName: release.projectName,
       title: `Android release v${release.version}`,
