@@ -1,0 +1,160 @@
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const OWNER = 'platinumsoundz';
+const SOURCES = [
+  { projectId: 'sanctuary', projectName: 'The Sanctuary', repo: 'The-Sanctuary' },
+  { projectId: 'smarthub', projectName: 'SmartHub', repo: 'SmartHub' },
+  { projectId: 'guild', projectName: 'The Guild', repo: 'The-Guild' },
+  { projectId: 'platinum-studio', projectName: 'Platinum Studio', repo: 'Platinum-Studio' },
+];
+const apiHeaders = {
+  Accept: 'application/vnd.github+json',
+  'X-GitHub-Api-Version': '2022-11-28',
+  ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+};
+const buildTools = process.env.ANDROID_BUILD_TOOLS || join(process.env.ANDROID_HOME || '', 'build-tools', '35.0.0');
+const apksigner = join(buildTools, process.platform === 'win32' ? 'apksigner.bat' : 'apksigner');
+const aapt = join(buildTools, process.platform === 'win32' ? 'aapt.exe' : 'aapt');
+
+async function githubJson(url) {
+  const response = await fetch(url, { headers: apiHeaders });
+  if (!response.ok) throw new Error(`GitHub API ${response.status}: ${url}`);
+  return response.json();
+}
+
+async function download(url, destination) {
+  const response = await fetch(url, { headers: apiHeaders, redirect: 'follow' });
+  if (!response.ok) throw new Error(`Asset download ${response.status}: ${url}`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  await writeFile(destination, bytes);
+  return bytes;
+}
+
+function normalizeDigest(value) {
+  return String(value || '').replace(/[^a-f0-9]/gi, '').toLowerCase();
+}
+
+function inspectApk(path) {
+  const badging = execFileSync(aapt, ['dump', 'badging', path], { encoding: 'utf8' });
+  const packageLine = badging.split(/\r?\n/).find((line) => line.startsWith('package:'));
+  const packageId = packageLine?.match(/name='([^']+)'/)?.[1];
+  const versionCode = Number(packageLine?.match(/versionCode='([^']+)'/)?.[1]);
+  if (!packageId || !Number.isInteger(versionCode) || versionCode < 1) {
+    throw new Error('APK package identity or version code could not be read.');
+  }
+  const signature = execFileSync(apksigner, ['verify', '--print-certs', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const certificate = signature.match(/Signer #1 certificate SHA-256 digest:\s*([a-f0-9:]+)/i)?.[1];
+  if (!certificate) throw new Error('APK signing certificate fingerprint could not be verified.');
+  return { packageId, versionCode, signingCertificateSha256: normalizeDigest(certificate) };
+}
+
+async function verifiedRelease(source, release, workdir) {
+  if (release.draft || release.prerelease) return null;
+  const manifestAsset = release.assets?.find((asset) => asset.name === 'central-release.json');
+  if (!manifestAsset) return null;
+
+  const manifestPath = join(workdir, `${source.projectId}-manifest.json`);
+  await download(manifestAsset.browser_download_url, manifestPath);
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  if (
+    manifest.status !== 'approved' ||
+    manifest.audience !== 'public' ||
+    manifest.platform !== 'android' ||
+    manifest.projectId !== source.projectId ||
+    typeof manifest.apkAssetName !== 'string' ||
+    typeof manifest.version !== 'string' ||
+    !Number.isInteger(manifest.versionCode) ||
+    manifest.versionCode < 1 ||
+    typeof manifest.packageId !== 'string' ||
+    !manifest.packageId.includes('.') ||
+    !/^[a-f0-9]{64}$/i.test(manifest.sha256 || '') ||
+    !/^[a-f0-9]{64}$/i.test(manifest.signingCertificateSha256 || '')
+  ) return null;
+
+  const apkAsset = release.assets?.find((asset) => asset.name === manifest.apkAssetName && asset.name.toLowerCase().endsWith('.apk'));
+  if (!apkAsset) return null;
+  const apkPath = join(workdir, `${source.projectId}.apk`);
+  const bytes = await download(apkAsset.browser_download_url, apkPath);
+  const actualSha256 = createHash('sha256').update(bytes).digest('hex');
+  if (actualSha256 !== manifest.sha256.toLowerCase()) throw new Error(`${source.projectName}: APK SHA-256 does not match its release manifest.`);
+
+  const inspected = inspectApk(apkPath);
+  if (inspected.packageId !== manifest.packageId || inspected.versionCode !== manifest.versionCode ||
+      inspected.signingCertificateSha256 !== normalizeDigest(manifest.signingCertificateSha256)) {
+    throw new Error(`${source.projectName}: APK package, version or signing certificate does not match its manifest.`);
+  }
+
+  return {
+    id: `${source.projectId}-android-${manifest.versionCode}`,
+    projectId: source.projectId,
+    projectName: source.projectName,
+    platform: 'android',
+    status: 'approved',
+    channel: 'public',
+    audience: 'public',
+    version: manifest.version,
+    versionCode: manifest.versionCode,
+    packageId: manifest.packageId,
+    minimumAndroidVersion: manifest.minimumAndroidVersion || null,
+    downloadUrl: apkAsset.browser_download_url,
+    sha256: actualSha256,
+    signingCertificateSha256: inspected.signingCertificateSha256,
+    sizeBytes: apkAsset.size,
+    releaseNotes: String(manifest.releaseNotes || release.body || '').slice(0, 4000),
+    publishedAt: release.published_at,
+    sourceCommit: release.target_commitish || null,
+  };
+}
+
+async function main() {
+  const cataloguePath = process.argv[2];
+  if (!cataloguePath) throw new Error('Usage: node sync-approved-releases.mjs <catalogue.json>');
+  const catalogue = JSON.parse(await readFile(cataloguePath, 'utf8'));
+  const workdir = await mkdtemp(join(tmpdir(), 'central-releases-'));
+  const releases = [];
+
+  try {
+    for (const source of SOURCES) {
+      const candidates = await githubJson(`https://api.github.com/repos/${OWNER}/${source.repo}/releases?per_page=10`);
+      const latestPublished = candidates.find((release) => !release.draft && !release.prerelease);
+      if (!latestPublished) continue;
+      try {
+        const verified = await verifiedRelease(source, latestPublished, workdir);
+        if (verified) releases.push(verified);
+        else console.log(`SKIP ${source.projectName}: latest published release is not explicitly approved for public Android distribution.`);
+      } catch (error) {
+        console.error(`SKIP ${source.projectName}: ${error.message}`);
+      }
+    }
+
+    const previous = Array.isArray(catalogue.releases) ? catalogue.releases : [];
+    const nextById = new Map(previous.filter((item) => item.status === 'approved').map((item) => [item.id, item]));
+    for (const release of releases) nextById.set(release.id, release);
+    catalogue.releases = [...nextById.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+    catalogue.updates = releases.map((release) => ({
+      projectName: release.projectName,
+      title: `Android release v${release.version}`,
+      summary: release.releaseNotes || 'A verified public Android release is now available.',
+      publishedAt: release.publishedAt,
+    }));
+
+    const output = JSON.stringify(catalogue, null, 2) + '\n';
+    if (process.argv.includes('--dry-run')) {
+      console.log(`Verified ${releases.length} public Android release(s). Dry run; catalogue unchanged.`);
+      return;
+    }
+    await writeFile(cataloguePath, output);
+    console.log(`Updated catalogue with ${releases.length} newly verified public Android release(s).`);
+  } finally {
+    await rm(workdir, { recursive: true, force: true });
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
