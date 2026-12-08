@@ -1,0 +1,62 @@
+name: Refresh verified public Android releases
+
+on:
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: central-approved-release-index
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Central automation
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: central-tools
+
+      - name: Check out the live Central site branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/central-v1-testing-page
+          path: central-site
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install APK verification tools
+        run: sdkmanager "build-tools;35.0.0"
+
+      - name: Refresh approved release catalogue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+          ANDROID_BUILD_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/35.0.0
+        run: node central-tools/scripts/sync-approved-releases.mjs central-site/assets/catalogue.json
+
+      - name: Publish catalogue changes to the Pages production branch
+        working-directory: central-site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/catalogue.json
+          if git diff --cached --quiet; then
+            echo "No verified release changes."
+            exit 0
+          fi
+          git commit -m "chore(central): refresh verified public Android releases"
+          git push origin HEAD:feature/central-v1-testing-page
