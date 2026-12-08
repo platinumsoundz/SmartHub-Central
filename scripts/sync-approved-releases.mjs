@@ -6,10 +6,10 @@ import { execFileSync } from 'node:child_process';
 
 const REPOSITORY = process.env.GITHUB_REPOSITORY || 'platinumsoundz/SmartHub-Central';
 const PROJECTS = new Map([
-  ['sanctuary', 'The Sanctuary'],
-  ['smarthub', 'SmartHub'],
-  ['guild', 'The Guild'],
-  ['platinum-studio', 'Platinum Studio'],
+  ['sanctuary', { name: 'The Sanctuary', packageId: 'com.guildsanctuary.app' }],
+  ['smarthub', { name: 'SmartHub', packageId: 'org.eu.smartecohub.app' }],
+  ['guild', { name: 'The Guild', packageId: 'com.platinumsoundz.guild' }],
+  ['platinum-studio', { name: 'Platinum Studio', packageId: 'com.platinumsoundz.platinumstudio' }],
 ]);
 const apiHeaders = {
   Accept: 'application/vnd.github+json',
@@ -59,6 +59,7 @@ async function verifyRelease(release, manifest, workdir) {
     manifest.audience !== 'public' ||
     manifest.platform !== 'android' ||
     !PROJECTS.has(manifest.projectId) ||
+    manifest.packageId !== PROJECTS.get(manifest.projectId).packageId ||
     typeof manifest.apkAssetName !== 'string' ||
     typeof manifest.version !== 'string' ||
     !Number.isInteger(manifest.versionCode) ||
@@ -85,7 +86,7 @@ async function verifyRelease(release, manifest, workdir) {
   return {
     id: `${manifest.projectId}-android-${manifest.versionCode}`,
     projectId: manifest.projectId,
-    projectName: PROJECTS.get(manifest.projectId),
+    projectName: PROJECTS.get(manifest.projectId).name,
     platform: 'android',
     status: 'approved',
     channel: 'public',
