@@ -1,0 +1,94 @@
+name: Tester feedback
+description: Report a reproducible issue or share feedback about a public SmartHub ecosystem test build.
+title: "[Tester feedback] "
+labels: ["tester-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping test the ecosystem. Please do not include passwords, verification codes, API keys, payment details, private messages, or other members' personal information. For account-security issues, describe the symptom without sharing credentials.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Which app?
+      options:
+        - Sanctuary
+        - SmartHub
+        - Guild
+        - Platinum Studio
+        - CardsnPuzzles
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you test?
+      options:
+        - Public website
+        - Public app alias
+        - Vercel preview
+        - Android APK
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Build/version or URL
+      description: Paste the public app URL or the version/build number if visible.
+      placeholder: "e.g. guild-world.vercel.app or version 0.1.0"
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: Device and operating system
+      placeholder: "e.g. Samsung S23+, Android 16 / Chrome on Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: One short description of the issue or feedback.
+      placeholder: "The sign-in button does not open the sign-in screen."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps in order. Include whether you were signed in or using guest mode.
+      placeholder: |
+        1. Open the app
+        2. Tap ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected result and actual result
+      placeholder: "Expected: ...
+Actual: ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Impact
+      options:
+        - Blocking — cannot continue
+        - High — major feature broken
+        - Normal — workaround exists
+        - Low — cosmetic or suggestion
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have not included passwords, authentication codes, API keys, payment details, or private information about other members.
+          required: true
