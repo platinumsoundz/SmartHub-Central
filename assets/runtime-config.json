@@ -1,0 +1,12 @@
+{
+  "environment": "bootstrap-only",
+  "trustedOrigins": [
+    "https://sanctuary-home.vercel.app",
+    "https://smarthub-central-v1.pages.dev"
+  ],
+  "catalogueEndpoint": null,
+  "entitlementsEndpoint": null,
+  "releasesEndpoint": null,
+  "updatesEndpoint": null,
+  "signInUrl": null
+}

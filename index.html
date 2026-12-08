@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08111f">
-  <meta name="description" content="One connected home for the SmartHub ecosystem and its projects.">
+  <meta name="description" content="One connected home for the SmartHub ecosystem, project modules and approved app releases.">
   <title>SmartHub Central</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/store.css">
   <script src="assets/app.js" defer></script>
 </head>
 <body>
@@ -19,10 +20,10 @@
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-      <a href="#projects">Projects</a>
+      <a href="#projects">Apps & projects</a>
       <a href="#downloads">Downloads</a>
-      <a href="#updates">What's new</a>
-      <a href="#about">About</a>
+      <a href="#updates">Updates</a>
+      <a href="#about">How it works</a>
       <a class="nav-signin" href="#account" data-signin-link>Sign in</a>
     </nav>
   </header>
@@ -32,10 +33,10 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> THE SMART HUB ECOSYSTEM</p>
         <h1>Everything connected.<br><span>One place to start.</span></h1>
-        <p class="hero-lede">Discover the projects, tools and communities that make up the SmartHub ecosystem. One consistent home, with access managed through SmartHub.</p>
+        <p class="hero-lede">Discover your projects, launch connected experiences and find approved app releases. SmartHub manages identity and access; each project keeps ownership of its own services.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">→</span></a>
-          <a class="button button-quiet" href="#about">How it works</a>
+          <a class="button button-primary" href="#projects">Explore apps <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="#downloads">App downloads</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -51,40 +52,60 @@
     <section class="trust-strip" aria-label="Platform principles">
       <div><span class="trust-icon">◈</span><span><strong>One ecosystem</strong><small>Connected projects</small></span></div>
       <div><span class="trust-icon">⌁</span><span><strong>One identity</strong><small>SmartHub accounts</small></span></div>
-      <div><span class="trust-icon">▣</span><span><strong>Right access</strong><small>Permission-aware services</small></span></div>
+      <div><span class="trust-icon">▣</span><span><strong>Right access</strong><small>Enforced by trusted services</small></span></div>
     </section>
 
     <section class="section" id="projects">
       <div class="section-heading">
-        <div><p class="eyebrow">EXPLORE THE ECOSYSTEM</p><h2>Projects</h2><p class="section-lede">Different experiences, connected through one central home.</p></div>
-        <span class="section-count">04 PROJECTS</span>
+        <div><p class="eyebrow">YOUR PROJECT LIBRARY</p><h2>Apps & projects</h2><p class="section-lede">Open available experiences and discover what your account is allowed to access.</p></div>
+        <span class="section-count" id="project-count">Loading</span>
       </div>
-      <div class="project-grid" id="project-grid" aria-live="polite">
-        <article class="project-card project-sanctuary"><div class="project-symbol">✦</div><p class="project-type">COMMUNITY</p><h3>The Sanctuary</h3><p>A community built around connection, participation and helping people feel safer.</p><span class="text-link">Project profile being prepared</span></article>
-        <article class="project-card project-smarthub"><div class="project-symbol">⌁</div><p class="project-type">PLATFORM</p><h3>SmartHub</h3><p>The shared identity, account and infrastructure layer connecting the ecosystem.</p><span class="text-link">Project profile being prepared</span></article>
-        <article class="project-card project-guild"><div class="project-symbol">⌘</div><p class="project-type">GAMING & COMMUNITY</p><h3>The Guild</h3><p>A dedicated space for gaming communities, projects and shared experiences.</p><span class="text-link">Project profile being prepared</span></article>
-        <article class="project-card project-studio"><div class="project-symbol">◇</div><p class="project-type">CREATIVE TOOLS</p><h3>Platinum Studio</h3><p>A creative workspace for building, making and bringing ideas to life.</p><span class="text-link">Project profile being prepared</span></article>
+      <div class="store-toolbar">
+        <label class="store-search"><span class="visually-hidden">Search public apps</span><input id="project-search" type="search" placeholder="Search available apps" autocomplete="off"></label>
+        <label class="store-filter"><span class="visually-hidden">Filter by category</span><select id="project-category"><option value="all">All categories</option></select></label>
       </div>
-      <p class="integration-note"><span aria-hidden="true">ⓘ</span> Project descriptions are introductory content. Live project status, access and links will be supplied by the connected services.</p>
+      <div class="store-grid" id="project-grid" aria-live="polite">
+        <p class="store-empty">Loading the public app catalogue…</p>
+      </div>
+      <div class="developer-note" id="developer-catalogue-note" role="status">
+        <span class="developer-note-icon" aria-hidden="true">⌑</span>
+        <div><strong>Developer project library</strong><p>SmartHub's authenticated catalogue and entitlement service is not connected yet. Developer-only projects stay hidden until that service confirms access.</p></div>
+      </div>
+      <p class="integration-note">A project appearing in this catalogue is not an authorization grant. Each project's own service must enforce access to its data and actions.</p>
     </section>
 
     <section class="download-band" id="downloads">
-      <div><p class="eyebrow">VERSIONS IN ONE PLACE</p><h2>Find your next download.</h2><p>Approved app builds and release history will be listed here as projects publish verified versions.</p></div>
-      <div class="download-placeholder"><span class="download-icon">↓</span><div><strong>Release catalogue coming online</strong><small>No APK is advertised as a verified release yet.</small></div><span class="status-pill">INTEGRATION PENDING</span></div>
+      <div><p class="eyebrow">VERIFIED APP RELEASES</p><h2>Downloads & versions.</h2><p>Approved production releases and clearly labelled owner-testing builds are listed here with package identity, signing certificate and file hash. Tester builds are not production releases.</p></div>
+      <div class="release-list" id="release-grid" aria-live="polite">
+        <div class="store-empty">Checking approved releases…</div>
+      </div>
+    </section>
+
+    <section class="section device-section" id="device">
+      <div class="section-heading"><div><p class="eyebrow">YOUR DEVICE</p><h2>Installed apps & updates</h2><p class="section-lede">Web modules can update independently. Android app updates are handed to the Android installer.</p></div></div>
+      <div class="update-manager" id="installed-apps" role="status">
+        <span class="update-manager-icon" aria-hidden="true">↻</span>
+        <div><strong>Device update checks are not connected yet</strong><p>The Central Android shell needs its native installed-app bridge before it can compare installed versions with approved releases. No update is being claimed as available.</p></div>
+      </div>
+      <p class="integration-note">Android normally asks you to confirm an APK installation or update. Central cannot silently install arbitrary APKs on a standard device.</p>
     </section>
 
     <section class="section updates-section" id="updates">
-      <div class="section-heading"><div><p class="eyebrow">FROM ACROSS THE ECOSYSTEM</p><h2>What's new</h2><p class="section-lede">A shared place for project news, release notes and announcements.</p></div></div>
-      <div class="empty-update"><span>✧</span><div><strong>Updates will appear here</strong><p>When project feeds are connected, this space will bring their latest news together.</p></div></div>
+      <div class="section-heading"><div><p class="eyebrow">FROM ACROSS THE ECOSYSTEM</p><h2>What's new</h2><p class="section-lede">Release notes and announcements from connected projects.</p></div></div>
+      <div class="update-list" id="updates-list" aria-live="polite">
+        <div class="empty-update"><span>✧</span><div><strong>Project updates are not connected yet</strong><p>Updates will appear here when trusted project feeds are available.</p></div></div>
+      </div>
     </section>
 
     <section class="account-panel" id="account">
-      <div><p class="eyebrow">YOUR ECOSYSTEM ACCOUNT</p><h2>One account. The access you're allowed.</h2><p>SmartHub remains responsible for sign-in, identity and permissions. Central will use those trusted services to show the right experiences for each account.</p></div>
+      <div><p class="eyebrow">YOUR ECOSYSTEM ACCOUNT</p><h2>One account. The access you're allowed.</h2><p>SmartHub remains responsible for sign-in, identity and shared entitlements. Central will use the real SmartHub session and server responses rather than trusting browser-side role settings.</p></div>
       <a class="button button-primary" href="#account" data-signin-link>SmartHub sign-in <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="about-section" id="about"><p class="eyebrow">BUILT TO WORK TOGETHER</p><h2>A consistent home, without merging every project into one.</h2><p>Central brings the ecosystem together at the front door. SmartHub retains its backend and infrastructure, while each project keeps its own development, features and project data. Access is checked by the services that own it.</p></section>
+    <section class="about-section" id="about"><p class="eyebrow">BUILT TO WORK TOGETHER</p><h2>A consistent home, without merging every project into one.</h2><p>Central is the public front door and app library. SmartHub retains its backend and infrastructure, while Sanctuary, Guild and Studio keep their own application code and project data. Web projects can update through their own deployments; native app releases are verified and installed through Android's normal update flow.</p></section>
   </main>
+
+  <div id="central-notice" class="central-notice" role="status" aria-live="polite" hidden></div>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="./"><span class="brand-mark">S</span><span>SmartHub <strong>Central</strong></span></a>

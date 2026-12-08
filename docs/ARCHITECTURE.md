@@ -60,3 +60,8 @@ Do not invent endpoint paths or assume that a frontend-only role check is secure
 5. Connect approved release metadata and download links.
 6. Add update feeds and project-specific landing pages.
 7. Add automated checks for broken links, public-data leakage and authorization regressions.
+
+
+## Independent app coexistence
+
+Central is a catalogue and launcher, not a monolithic container for every product. Each project can provide a website, installable PWA, standalone Android package, App Store listing or desktop installer independently. The catalogue displays only verified channels. Android package IDs must be unique across projects; signing continuity is required for in-place updates of each individual app. Cross-project sign-in is a separate SmartHub identity integration and must not couple project storage or permissions.
