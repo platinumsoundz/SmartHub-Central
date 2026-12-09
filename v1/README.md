@@ -32,7 +32,7 @@ This is a lightweight, static ecosystem link directory intended for immediate in
 - No source repository URLs, credentials, secrets or signing keys are exposed.
 - Deployment state reflects provider metadata at the time of the check, not end-to-end app verification.
 
-The current direct-download Sanctuary APK is a debug-signed owner/tester build from main commit `0dcd8a2`, version `1.0.1` (version code `2`), configured to load `https://sanctuary-home.vercel.app`. It is not a production-signed release and is deliberately not added to `releases.json`.
+The current direct-download Sanctuary APK is a PC-built owner/tester candidate, version `1.0.5` (version code `6`), package `com.thesanctuary.app`, configured to load `https://sanctuary-home.vercel.app`. It is debug-signed, includes local unmerged worktree changes, is not a production-signed release, and is deliberately not added to `releases.json`.
 
 Update this page only after confirming the exact deployment URL, branch/commit, APK package identity, signing status and artifact availability.
 
