@@ -10,19 +10,14 @@ test("only the public Sanctuary project is exposed in the bootstrap catalogue", 
   assert.equal(catalogue.projects[0].intendedAudience, "public");
 });
 
-test("the Sanctuary APK is listed only as a clearly labelled owner tester build", () => {
+test("Sanctuary uses its new standalone package and no tester-only APK is advertised", () => {
   const android = catalogue.projects[0].android;
-  assert.equal(android.packageId, "com.guildsanctuary.app");
-  assert.equal(android.releaseStatus, "available");
-  assert.equal(android.distributionChannel, "owner-tester");
-  assert.equal(android.debugSigned, true);
-  assert.equal(android.version, "1.0");
-  assert.equal(android.versionCode, 1);
-  assert.match(android.sha256, /^[a-f0-9]{64}$/);
-  assert.match(android.signingCertificateSha256, /^[a-f0-9]{64}$/);
-  assert.equal(catalogue.releases[0].status, "tester");
-  assert.equal(catalogue.releases[0].debugSigned, true);
-  assert.equal(catalogue.releases[0].channel, "owner-tester");
+  assert.equal(android.packageId, "com.thesanctuary.app");
+  assert.equal(android.releaseStatus, "pending");
+  assert.equal(android.distributionChannel, "public");
+  assert.equal(android.downloadUrl, null);
+  assert.equal(android.debugSigned, false);
+  assert.deepEqual(catalogue.releases, []);
 });
 
 test("verified Sanctuary website opens externally and embedding remains disabled", () => {
@@ -53,7 +48,7 @@ test("the catalogue models independent PWA, Android, iOS and desktop distributio
   assert.equal(project.ios.storeUrl, null);
   assert.equal(project.desktop.status, "not-published");
   assert.equal(project.desktop.downloadUrl, null);
-  assert.equal(project.android.packageId, "com.guildsanctuary.app");
+  assert.equal(project.android.packageId, "com.thesanctuary.app");
 });
 
 test("every public project has a unique stable id and Android package id", () => {
