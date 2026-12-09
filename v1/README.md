@@ -15,6 +15,7 @@ This is a lightweight, static ecosystem link directory intended for immediate in
 
 - Current and last-known web deployment links for SmartHub, Sanctuary, Guild, Platinum Studio and The 5 Sleeves 2D/3D.
 - Project/source links for The 5 Sleeves Fighting Game, Cipher Scanner and CardsnPuzzles / Playfield. These are clearly labelled as project links rather than claimed live deployments.
+- A current Sanctuary owner/tester debug APK is hosted directly in `v1/downloads/`, with its SHA-256 and debug-certificate fingerprint displayed on the page.
 - Temporary GitHub Actions Android artifact links: 2 primary builds plus 9 additional branch test archives across Sanctuary and SmartHub.
 - Explicit status notes for older deployments and projects without verified links/builds.
 
@@ -30,6 +31,8 @@ This is a lightweight, static ecosystem link directory intended for immediate in
 - This page is a convenience directory, not the final authenticated SmartHub Central portal.
 - No source repository URLs, credentials, secrets or signing keys are exposed.
 - Deployment state reflects provider metadata at the time of the check, not end-to-end app verification.
+
+The current direct-download Sanctuary APK is a debug-signed owner/tester build from main commit `512f3d3`, version `1.0.1` (version code `2`). It is not a production-signed release and is deliberately not added to `releases.json`.
 
 Update this page only after confirming the exact deployment URL, branch/commit, APK package identity, signing status and artifact availability.
 
