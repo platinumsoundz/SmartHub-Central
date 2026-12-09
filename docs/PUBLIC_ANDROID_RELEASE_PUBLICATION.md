@@ -1,6 +1,6 @@
 # Public Android release publication
 
-SmartHub Central indexes only explicitly approved public APK releases stored in the **public SmartHub-Central GitHub Releases repository**. This keeps private project repositories and source code private while giving testers one stable download page.
+SmartHub Central indexes only explicitly approved public APK releases stored in the **public SmartHub-Central GitHub Releases repository**. Sanctuary's public Android package is `com.thesanctuary.app`; no closed tester groups or Firebase App Distribution are used.. This keeps private project repositories and source code private while giving testers one stable download page.
 
 ## Required release assets
 
@@ -20,7 +20,7 @@ The release must be published (not a draft or prerelease). The APK must be signe
   "platform": "android",
   "projectId": "sanctuary",
   "apkAssetName": "The-Sanctuary.apk",
-  "packageId": "com.guildsanctuary.app",
+  "packageId": "com.thesanctuary.app",
   "version": "1.0.0",
   "versionCode": 100,
   "minimumAndroidVersion": 26,
