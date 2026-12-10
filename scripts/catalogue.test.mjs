@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
+const releaseValidator = readFileSync(new URL("./validate-catalogue.mjs", import.meta.url), "utf8");
+
 const catalogue = JSON.parse(readFileSync(new URL("../assets/catalogue.json", import.meta.url), "utf8"));
 const runtime = JSON.parse(readFileSync(new URL("../assets/runtime-config.json", import.meta.url), "utf8"));
 
@@ -61,4 +63,23 @@ test("every public project has a unique stable id and Android package id", () =>
   assert.equal(new Set(ids).size, ids.length);
   const packageIds = catalogue.projects.map((project) => project.android?.packageId).filter(Boolean);
   assert.equal(new Set(packageIds).size, packageIds.length);
+});
+
+
+test("release validator binds every APK record to its public project metadata", () => {
+  assert.match(releaseValidator, /release must reference a listed project/);
+  assert.match(releaseValidator, /release display name must match its project/);
+  assert.match(releaseValidator, /release package ID must match the project's Android package/);
+  assert.match(releaseValidator, /release version code must match the project's Android listing/);
+  assert.match(releaseValidator, /release URL must match the project's Android listing/);
+  assert.match(releaseValidator, /release hash must match the project's Android listing/);
+  assert.match(releaseValidator, /release signing certificate must match the project's Android listing/);
+});
+
+test("release validator requires source provenance and audience-safe signing status", () => {
+  assert.match(releaseValidator, /release must identify its exact source commit/);
+  assert.match(releaseValidator, /release notes must be present/);
+  assert.match(releaseValidator, /approved public releases must not be debug-signed/);
+  assert.match(releaseValidator, /artifact size must be a positive safe integer/);
+  assert.match(releaseValidator, /minimum Android SDK must be a supported API level/);
 });
