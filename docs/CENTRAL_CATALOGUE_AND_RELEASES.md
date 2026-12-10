@@ -19,7 +19,7 @@ When SmartHub implements and documents the endpoints, Central can be configured 
 
 - **Catalogue endpoint:** public project metadata plus projects available to the authenticated account.
 - **Entitlements endpoint:** server-derived visible project IDs and access capabilities for the current session.
-- **Releases endpoint:** approved Android release records with package ID, version, version code, HTTPS download URL, SHA-256, signing-certificate fingerprint, artifact size, minimum Android version and release notes.
+- **Releases endpoint:** approved Android release records with package ID, version, version code, HTTPS download URL, SHA-256, signing-certificate fingerprint, artifact size, minimum Android version, exact source commit and release notes. Each release record must match the corresponding project's listed Android package, version, URL, hash, signing certificate and distribution audience; mismatches are rejected.
 - **Updates endpoint:** approved release notes and project announcements.
 - **Sign-in URL:** the canonical SmartHub authentication entry point and its supported callback/session behavior.
 
@@ -48,7 +48,9 @@ An Android release may be advertised only after its artifact is built from an ap
 - expected package ID and version;
 - APK signature and retained signing-certificate fingerprint;
 - SHA-256 and artifact size;
-- release audience and approval state;
+- release audience and approval state (public approved releases must not be debug-signed; debug-signed builds remain explicitly owner-tester only);
+- exact 40-character source commit and non-empty release notes;
+- artifact size and minimum Android SDK when supplied by the trusted release service;
 - HTTPS distribution URL and release notes.
 
 Central can download a compatible APK and hand it to Android's package installer. On ordinary Android devices, the user must confirm installation or update; Central cannot silently install arbitrary APKs. The same package ID and signing certificate are required for install-over-update compatibility.
