@@ -60,14 +60,38 @@ for (const project of catalogue.projects) {
   }
 }
 assert.ok(catalogue.developerCatalogue, "developer catalogue state must be explicit");
+const projectsById = new Map(catalogue.projects.map((project) => [project.id, project]));
 for (const release of catalogue.releases || []) {
   assert.ok(release.status === "approved" || (release.status === "tester" && release.channel === "owner-tester" && release.debugSigned === true), "release must be approved production or explicitly labelled owner tester build");
+  assert.ok(release.projectId && projectsById.has(release.projectId), "release must reference a listed project");
+  const project = projectsById.get(release.projectId);
+  assert.equal(release.projectName, project.name, "release display name must match its project");
   validateTrustedHttps(release.downloadUrl, "release download");
   assert.match(release.sha256 ?? "", /^[a-f0-9]{64}$/i, "release SHA-256 must be present");
   assert.match(release.signingCertificateSha256 ?? "", /^[a-f0-9]{64}$/i, "release signing certificate fingerprint must be present");
+  assert.match(release.sourceCommit ?? "", /^[a-f0-9]{40}$/i, "release must identify its exact source commit");
+  assert.ok(typeof release.notes === "string" && release.notes.trim().length > 0, "release notes must be present");
+  if (release.status === "approved") {
+    assert.equal(release.debugSigned, false, "approved public releases must not be debug-signed");
+    assert.notEqual(release.channel, "owner-tester", "approved public releases cannot use the owner-tester channel");
+  }
   if ((release.platform || "android") === "android") {
     assert.ok(androidPackageIds.has(release.packageId), "Android release package ID must belong to a listed project");
     assert.ok(Number.isInteger(release.versionCode) && release.versionCode > 0, "Android release requires a positive version code");
+    assert.equal(release.packageId, project.android.packageId, "release package ID must match the project's Android package");
+    assert.equal(release.version, project.android.version, "release version must match the project's Android listing");
+    assert.equal(release.versionCode, project.android.versionCode, "release version code must match the project's Android listing");
+    assert.equal(release.downloadUrl, project.android.downloadUrl, "release URL must match the project's Android listing");
+    assert.equal(release.sha256, project.android.sha256, "release hash must match the project's Android listing");
+    assert.equal(release.signingCertificateSha256, project.android.signingCertificateSha256, "release signing certificate must match the project's Android listing");
+    assert.equal(release.debugSigned, project.android.debugSigned, "release signing status must match the project's Android listing");
+    assert.equal(release.channel, project.android.distributionChannel, "release audience must match the project's Android listing");
+  }
+  if (release.artifactSizeBytes !== undefined) {
+    assert.ok(Number.isSafeInteger(release.artifactSizeBytes) && release.artifactSizeBytes > 0, "artifact size must be a positive safe integer");
+  }
+  if (release.minAndroidSdk !== undefined) {
+    assert.ok(Number.isInteger(release.minAndroidSdk) && release.minAndroidSdk >= 23, "minimum Android SDK must be a supported API level");
   }
 }
 
