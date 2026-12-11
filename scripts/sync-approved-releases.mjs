@@ -8,7 +8,7 @@ const REPOSITORY = process.env.GITHUB_REPOSITORY || 'platinumsoundz/SmartHub-Cen
 const PROJECTS = new Map([
   ['sanctuary', { name: 'The Sanctuary', packageId: 'com.guildsanctuary.app' }],
   ['smarthub', { name: 'SmartHub', packageId: 'org.eu.smartecohub.app' }],
-  ['guild', { name: 'The Guild', packageId: 'com.platinumsoundz.guild' }],
+  ['guild', { name: 'The Guild', packageId: 'com.theguild.app' }],
   ['platinum-studio', { name: 'Platinum Studio', packageId: 'com.platinumsoundz.platinumstudio' }],
 ]);
 const apiHeaders = {
