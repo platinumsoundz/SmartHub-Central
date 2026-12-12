@@ -28,6 +28,11 @@
   const year = byId("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  function setStatus(id, message) {
+    const target = byId(id);
+    if (target) target.textContent = message;
+  }
+
   function notice(message) {
     const target = byId("central-notice");
     if (!target) return;
@@ -177,9 +182,11 @@
     }) : [];
 
     if (approved.length === 0) {
+      setStatus("release-status", "No approved public releases listed yet.");
       target.append(element("div", "release-empty", "There are no approved public APK releases yet. Debug builds and temporary CI artifacts are not public downloads."));
       return;
     }
+    setStatus("release-status", approved.length + (approved.length === 1 ? " download" : " downloads") + " listed.");
 
     for (const release of approved) {
       const card = element("article", "release-card");
@@ -197,6 +204,7 @@
     if (!target) return;
     target.replaceChildren();
     if (!Array.isArray(updates) || updates.length === 0) {
+      setStatus("updates-status", "Project updates are not connected yet.");
       const empty = element("div", "empty-update");
       const glyph = element("span", "", "✧");
       glyph.setAttribute("aria-hidden", "true");
@@ -209,6 +217,7 @@
       return;
     }
 
+    setStatus("updates-status", updates.length + (updates.length === 1 ? " project update" : " project updates") + " listed.");
     for (const update of updates) {
       const item = element("article", "update-card");
       item.append(element("small", "store-category", update.projectName || "Ecosystem update"));
@@ -248,7 +257,7 @@
           }
         } catch {
           visibleIds = new Set();
-          notice("SmartHub access could not be verified. Central is showing no restricted projects.");
+          notice("SmartHub access could not be verified; no restricted projects are shown.");
         }
       }
 
@@ -282,14 +291,14 @@
           } else {
             link.addEventListener("click", (event) => {
               event.preventDefault();
-              notice("SmartHub " + label + " is not connected yet. Central will use the canonical SmartHub flow once it is confirmed.");
+              notice("SmartHub " + label + " is not connected yet.");
             });
           }
         }
       }
 
       if (!state.config.entitlementsEndpoint || !state.config.catalogueEndpoint) {
-        notice("Central is running in public bootstrap mode. Sign-in hands off to SmartHub; restricted projects and release feeds remain disabled until trusted SmartHub services are connected.");
+        notice("Public bootstrap mode: restricted projects and release feeds are not connected yet.");
       }
     } catch (error) {
       const grid = byId("project-grid");
@@ -300,7 +309,9 @@
       if (status) status.textContent = "The public catalogue could not be loaded.";
       renderReleases([]);
       renderUpdates([]);
-      notice("Central could not load its catalogue. No project access or release availability has been assumed.");
+      setStatus("release-status", "Approved releases could not be loaded.");
+      setStatus("updates-status", "Project updates could not be loaded.");
+      notice("Central could not load its catalogue.");
       console.error("Central catalogue load failed:", error);
     }
   }
