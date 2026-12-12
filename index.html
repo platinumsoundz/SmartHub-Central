@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08111f">
-  <meta name="description" content="SmartHub Central is the public front door and app library for the SmartHub ecosystem: discover projects, launch connected experiences and find approved app releases. SmartHub manages identity and access.">
+  <meta name="description" content="SmartHub Central is an anonymous public catalogue for ecosystem projects and verified app releases.">
   <link rel="canonical" href="https://smarthub-central-v1.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SmartHub Central">
   <meta property="og:title" content="SmartHub Central">
-  <meta property="og:description" content="The public front door and app library for the SmartHub ecosystem. SmartHub manages identity and access; each project keeps ownership of its own services.">
+  <meta property="og:description" content="An anonymous public catalogue for ecosystem projects and verified app releases. Each project keeps ownership of its own services.">
   <meta property="og:url" content="https://smarthub-central-v1.pages.dev/">
   <meta name="twitter:card" content="summary">
   <title>SmartHub Central</title>
@@ -31,7 +31,6 @@
       <a href="#downloads">Downloads</a>
       <a href="#updates">Updates</a>
       <a href="#about">How it works</a>
-      <a class="nav-signin" href="#account" data-signin-link>Sign in</a>
     </nav>
   </header>
 
@@ -58,13 +57,13 @@
 
     <section class="trust-strip" aria-label="Platform principles">
       <div><span class="trust-icon" aria-hidden="true">◈</span><span><strong>One ecosystem</strong><small>Connected projects</small></span></div>
-      <div><span class="trust-icon" aria-hidden="true">⌁</span><span><strong>One identity</strong><small>SmartHub accounts</small></span></div>
-      <div><span class="trust-icon" aria-hidden="true">▣</span><span><strong>Right access</strong><small>Enforced by trusted services</small></span></div>
+      <div><span class="trust-icon" aria-hidden="true">⌁</span><span><strong>Anonymous access</strong><small>No accounts or sessions</small></span></div>
+      <div><span class="trust-icon" aria-hidden="true">▣</span><span><strong>Verified releases</strong><small>Signed artefacts only</small></span></div>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="section-heading">
-        <div><p class="eyebrow">YOUR PROJECT LIBRARY</p><h2 id="projects-heading">Apps & projects</h2><p class="section-lede">Open available experiences and discover what your account is allowed to access.</p></div>
+        <div><p class="eyebrow">YOUR PROJECT LIBRARY</p><h2 id="projects-heading">Apps & projects</h2><p class="section-lede">Discover public project information and independently operated experiences.</p></div>
         <span class="section-count" id="project-count" aria-hidden="true">Loading</span>
       </div>
       <div class="store-toolbar">
@@ -77,11 +76,11 @@
       <div class="store-grid" id="project-grid">
         <p class="store-empty">Loading the public app catalogue…</p>
       </div>
-      <div class="developer-note" id="developer-catalogue-note">
+      <div class="developer-note" id="public-catalogue-note">
         <span class="developer-note-icon" aria-hidden="true">⌑</span>
-        <div><strong>Developer project library</strong><p>SmartHub's authenticated catalogue and entitlement service is not connected yet. Developer-only projects stay hidden until that service confirms access.</p></div>
+        <div><strong>Public catalogue scope</strong><p>Only approved public project summaries appear here. Private projects, account records and access entitlements are never requested or stored by Central.</p></div>
       </div>
-      <p class="integration-note">A project appearing in this catalogue is not an authorization grant. Each project's own service must enforce access to its data and actions.</p>
+      <p class="integration-note">This catalogue is informational only. Each project independently operates its own services and access controls.</p>
     </section>
 
     <section class="download-band" id="downloads" aria-labelledby="downloads-heading">
@@ -123,15 +122,9 @@
       </div>
     </section>
 
-    <section class="account-panel" id="account" aria-labelledby="account-heading">
-      <div><p class="eyebrow">YOUR ECOSYSTEM ACCOUNT</p><h2 id="account-heading">One account. The access you're allowed.</h2><p>SmartHub remains responsible for sign-in, identity and shared entitlements. Central hands off to SmartHub for sign-in and registration and never receives your password or access tokens.</p></div>
-      <div><a class="button button-primary" href="#account" data-signin-link>SmartHub sign-in <span aria-hidden="true">→</span></a> <a class="button button-quiet" href="#account" data-register-link>Create account</a></div>
-    </section>
-
-    <section class="about-section" id="about" aria-labelledby="about-heading"><p class="eyebrow">BUILT TO WORK TOGETHER</p><h2 id="about-heading">A consistent home, without merging every project into one.</h2><p>Central is the public front door and app library. SmartHub retains its backend and infrastructure, while Sanctuary, Guild and Studio keep their own application code and project data. Web projects can update through their own deployments; native app releases are verified and installed through Android's normal update flow.</p></section>
+    <section class="about-section" id="about" aria-labelledby="about-heading"><p class="eyebrow">BUILT TO WORK TOGETHER</p><h2 id="about-heading">A consistent home, without merging every project into one.</h2><p>Central is an anonymous public presentation and verified-download site. SmartHub, Sanctuary, Guild and Studio keep their own application code, identity systems and project data. Web projects can update through their own deployments; native app releases are verified and installed through Android's normal update flow.</p></section>
   </main>
 
-  <div id="central-notice" class="central-notice" role="status" aria-live="polite" hidden></div>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="./" aria-label="SmartHub Central home"><span class="brand-mark" aria-hidden="true">S</span><span>SmartHub <strong>Central</strong></span></a>
