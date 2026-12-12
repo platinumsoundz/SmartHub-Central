@@ -1,4 +1,12 @@
 const CANONICAL_ORIGIN = "https://smarthub-central-v1.pages.dev";
+const REVIEW_KEYS = ["reviewer", "reason", "issueUrl", "reviewedAt", "approved"];
+function validReviewTimestamp(value) {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(value) || !Number.isFinite(Date.parse(value))) return false;
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})T/.exec(value);
+  if (!match) return false;
+  const date = new Date(0); date.setUTCHours(0, 0, 0, 0); date.setUTCFullYear(+match[1], +match[2] - 1, +match[3]);
+  return date.getUTCFullYear() === +match[1] && date.getUTCMonth() === +match[2] - 1 && date.getUTCDate() === +match[3];
+}
 const exactOrigin = (value) => {
   if (typeof value !== "string" || !value.trim()) throw new Error("origin must be non-empty text");
   let parsed;
@@ -13,6 +21,7 @@ const exactOrigin = (value) => {
 
 export function buildPublicLinkChangeProposal({ currentOrigins, add = [], remove = [], review = null, now = Date.now() }) {
   const blockers = [];
+  if (typeof now !== "number" || !Number.isFinite(now)) blockers.push("proposal clock must be a finite timestamp");
   if (!Array.isArray(currentOrigins) || !Array.isArray(add) || !Array.isArray(remove)) {
     throw new Error("currentOrigins, add and remove must be arrays");
   }
@@ -37,11 +46,12 @@ export function buildPublicLinkChangeProposal({ currentOrigins, add = [], remove
   if (!review || typeof review !== "object") {
     blockers.push("independent human review record is required");
   } else {
-    if (typeof review.reviewer !== "string" || !review.reviewer.trim()) blockers.push("reviewer identity is required");
+    if (Object.keys(review).sort().join(",") !== [...REVIEW_KEYS].sort().join(",")) blockers.push("review record must contain exactly reviewer, reason, issueUrl, reviewedAt and approved");
+    if (typeof review.reviewer !== "string" || !review.reviewer.trim() || review.reviewer.length > 200) blockers.push("reviewer identity is required and bounded");
     if (typeof review.reason !== "string" || review.reason.trim().length < 12) blockers.push("review rationale must contain at least 12 characters");
     if (typeof review.issueUrl !== "string" || !/^https:\/\/github\.com\/platinumsoundz\/SmartHub-Central\/issues\/\d+$/.test(review.issueUrl)) blockers.push("a Central issue URL is required");
     const reviewedAt = Date.parse(review.reviewedAt ?? "");
-    if (!Number.isFinite(reviewedAt) || reviewedAt > now + 5 * 60 * 1000) blockers.push("review timestamp must be valid and not in the future");
+    if (!validReviewTimestamp(review.reviewedAt) || !Number.isFinite(reviewedAt) || reviewedAt > now + 5 * 60 * 1000) blockers.push("review timestamp must be a real RFC3339 date and not in the future");
     if (review.approved !== true) blockers.push("review must explicitly approve this exact allow-list proposal");
   }
   return {
