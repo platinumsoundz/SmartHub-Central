@@ -33,7 +33,7 @@ Pending release entries remain no-download. A published entry requires a real ap
 
 1. `catalogue-provenance-refresh` (active, issue #42): offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and release state; never connect to a live identity/account API. The packet does not write or publish a snapshot.
 2. `public-link-change-control` (active, issue #44): deterministic offline proposal for exact-origin additions/removals; explicit reviewer, rationale, issue and approval record; no network probing, redirect following or runtime-config mutation.
-3. `accessibility-audit-evidence`: keyboard walkthrough evidence template, automated contrast calculations for actual token pairs, responsive snapshots if available and a human WCAG review checklist. Source tests are not a WCAG conformance claim.
+3. `accessibility-audit-evidence` (active, issue #47): deterministic WCAG relative-luminance calculations for six opaque foreground/background token pairs, with human keyboard/screen-reader and responsive review still outstanding. See `docs/ACCESSIBILITY_CONTRAST_AUDIT_2026-12-12.md`; this is not a WCAG conformance claim.
 4. `release-evidence-ingestion` (owner-gated): auditable source-only import of real owner-approved release evidence; never create or publish binaries from placeholder data.
 5. `production-branch` (owner-gated): owner confirms Cloudflare Pages production branch and root directory. Existing source evidence says live site may use `feature/central-v1-testing-page` with root `/v1`; do not change provider settings or deploy.
 
@@ -53,3 +53,6 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 
 
 - `catalogue-provenance-refresh` (active, source): `scripts/propose-catalogue-refresh.mjs` builds a deterministic offline review packet; `scripts/catalogue-refresh-proposal.mjs` validates exact provenance and public projection, hashes the three current snapshot files and reports pending/published release counts. Regression tests: `scripts/catalogue-refresh-proposal.test.mjs`; full gate: `npm run check:catalogue-refresh`. It never fetches SmartHub, invents a new source commit/timestamp, writes the manifest, or changes pending releases.
+
+
+- `accessibility-audit-evidence` (active, source; issue #47): `scripts/accessibility-contrast-audit.mjs` parses actual `assets/styles.css` root tokens and calculates six explicit contrast pairs; `scripts/accessibility-contrast-audit.test.mjs` covers token parsing, luminance, ratio and limitations. `npm run check:accessibility-audit` is registered in `check:all`. Human WCAG, keyboard, screen-reader and responsive device review remain outstanding.
