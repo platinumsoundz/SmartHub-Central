@@ -97,3 +97,19 @@ test("complete published provenance shape is accepted when catalogue evidence ag
   const accepted = validateReleaseManifest(fixture, catalogueFixture, clone(runtime));
   assert.equal(accepted[0].githubReleaseTag, "v1.0.8");
 });
+
+test("published provenance rejects credential/query/fragment URLs and impossible UTC dates", () => {
+  for (const suffix of ["?download=1", "#fragment"]) {
+    const fixture = clone(manifest);
+    Object.assign(fixture.entries[0], { status:"published", versionCode:9, sha256:"a".repeat(64), signingCertificateSha256:"b".repeat(64), githubReleaseTag:"v1.0.8", assetFilename:"sanctuary-1.0.8.apk", sourceCommitSha:"c".repeat(40), ownerApprovalRef:"https://github.com/platinumsoundz/The-Sanctuary/issues/999", verifiedAt:"2026-12-12T20:00:00Z", downloadUrl:"https://github.com/platinumsoundz/SmartHub-Central/releases/download/v1.0.8/sanctuary-1.0.8.apk"+suffix });
+    assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /credentials, query or fragment/);
+  }
+  const impossible=clone(manifest);impossible.entries[0].releasedAt="2026-02-30";
+  assert.throws(()=>validateReleaseManifest(impossible,clone(catalogue),clone(runtime)),/releasedAt/);
+  const invalidVerified=clone(manifest);Object.assign(invalidVerified.entries[0],{status:"published",versionCode:9,sha256:"a".repeat(64),signingCertificateSha256:"b".repeat(64),githubReleaseTag:"v1.0.8",assetFilename:"sanctuary-1.0.8.apk",sourceCommitSha:"c".repeat(40),ownerApprovalRef:"https://github.com/platinumsoundz/The-Sanctuary/issues/999",verifiedAt:"2026-02-30T20:00:00Z",downloadUrl:"https://github.com/platinumsoundz/SmartHub-Central/releases/download/v1.0.8/sanctuary-1.0.8.apk"});
+  assert.throws(()=>validateReleaseManifest(invalidVerified,clone(catalogue),clone(runtime)),/UTC verification timestamp/);
+});
+test("published provenance rejects supersedes values that are not older versions",()=>{
+  const fixture=clone(manifest);fixture.entries[0].supersedes="2.0.0";
+  assert.throws(()=>validateReleaseManifest(fixture,clone(catalogue),clone(runtime)),/supersedes/);
+});
