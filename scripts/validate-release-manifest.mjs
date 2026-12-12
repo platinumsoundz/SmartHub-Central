@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { CHANNEL_METADATA } from "../assets/release-history.mjs";
+import { validateReleaseProvenance } from "./release-provenance.mjs";
 
 export const CANONICAL_APPS = {
   sanctuary: "com.thesanctuary.app",
@@ -103,6 +104,7 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
     assert.ok(manifest.entries.some((e) => e.app === app && e.channel === "stable"),
       `manifest must carry a stable entry for ${app}`);
   }
+  validateReleaseProvenance(manifest.entries);
   return manifest.entries;
 }
 
