@@ -98,7 +98,6 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
       assert.ok(url.pathname.endsWith(`/releases/download/${entry.githubReleaseTag}/${entry.assetFilename}`), `${label}: download URL must identify the exact recorded release tag and APK asset`);
       assert.equal(url.protocol, "https:", `${label}: published download must use HTTPS`);
       assert.ok(!url.username && !url.password && !url.search && !url.hash, `${label}: published download URL must not contain credentials, query or fragment`);
-      assert.ok(!url.username && !url.password && !url.search && !url.hash, `${label}: published download URL must not contain credentials, query or fragment`);
       const centralHosted = url.origin === "https://github.com" &&
         url.pathname.startsWith("/platinumsoundz/SmartHub-Central/releases/download/");
       assert.ok(centralHosted || (runtime?.trustedOrigins ?? []).includes(url.origin),
