@@ -82,6 +82,12 @@
       "id": "release-evidence-ingestion",
       "title": "Auditable source-only import of real owner-approved signed release evidence; binary publication remains owner-gated",
       "status": "owner-gated"
+    },
+    {
+      "id": "release-provenance-gate",
+      "title": "Require traceable GitHub Release asset, source commit and Owner approval evidence before a manifest entry can become published",
+      "status": "active",
+      "evidence": "Issue #51; scripts/release-provenance.mjs and scripts/release-provenance.test.mjs require releaseTag, exact APK assetName, sourceCommit, ownerApprovalRef, verifiedAt and artifactSizeBytes for published entries. Pending records remain null/no-download. Source checks validate metadata shape only; they do not prove remote asset existence or approval content."
     }
   ],
   "decisions": {
