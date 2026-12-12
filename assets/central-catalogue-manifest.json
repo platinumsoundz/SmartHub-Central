@@ -9,10 +9,9 @@
     {
       "id": "smarthub",
       "name": "SmartHub",
-      "description": "The central project launcher and infrastructure command centre.",
+      "description": "The ecosystem project command centre and infrastructure workspace.",
       "category": "Command centre",
-      "status": "Sign-in and account centre",
-      "accessTier": "public",
+      "status": "Public project listing",
       "launch": {
         "url": "https://smarthub-central.vercel.app",
         "label": "Open SmartHub",
@@ -23,10 +22,9 @@
     {
       "id": "smarthub-central",
       "name": "SmartHub Central",
-      "description": "The public front door and app library for the ecosystem. Anonymous catalogue and approved downloads; sign-in hands off to SmartHub.",
+      "description": "An anonymous public catalogue for ecosystem projects and verified app releases.",
       "category": "Public front door",
-      "status": "Public catalogue and approved downloads",
-      "accessTier": "public",
+      "status": "Anonymous public catalogue and verified downloads",
       "launch": {
         "url": "https://smarthub-central-v1.pages.dev",
         "label": "Open public catalogue",
@@ -39,8 +37,7 @@
       "name": "The Sanctuary",
       "description": "The public community and spiritual platform, independently governed.",
       "category": "Community platform",
-      "status": "Available to basic SmartHub accounts",
-      "accessTier": "basic",
+      "status": "Public website listing; Android release pending verification",
       "launch": {
         "url": "https://sanctuary-home.vercel.app",
         "label": "Open Sanctuary",
@@ -53,8 +50,7 @@
       "name": "The Guild",
       "description": "The separate console-first gaming and community environment.",
       "category": "Gaming & community",
-      "status": "Preview — available to basic SmartHub accounts via external preview launch",
-      "accessTier": "basic",
+      "status": "Public preview listing; Android release pending verification",
       "launch": {
         "url": "https://guild-world.vercel.app",
         "label": "Test the new Guild",

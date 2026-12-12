@@ -14,10 +14,9 @@
       "id": "smarthub",
       "name": "SmartHub",
       "category": "Command centre",
-      "description": "The central project launcher and infrastructure command centre.",
+      "description": "The ecosystem project command centre and infrastructure workspace.",
       "intendedAudience": "public",
-      "accessTier": "public",
-      "status": "Sign-in and account centre",
+      "status": "Public project listing",
       "web": {
         "status": "verified",
         "url": "https://smarthub-central.vercel.app",
@@ -58,10 +57,9 @@
       "id": "smarthub-central",
       "name": "SmartHub Central",
       "category": "Public front door",
-      "description": "The public front door and app library for the ecosystem. Anonymous catalogue and approved downloads; sign-in hands off to SmartHub.",
+      "description": "An anonymous public catalogue for ecosystem projects and verified app releases.",
       "intendedAudience": "public",
-      "accessTier": "public",
-      "status": "Public catalogue and approved downloads",
+      "status": "Anonymous public catalogue and verified downloads",
       "web": {
         "status": "verified",
         "url": "https://smarthub-central-v1.pages.dev",
@@ -104,8 +102,7 @@
       "category": "Community platform",
       "description": "The public community and spiritual platform, independently governed.",
       "intendedAudience": "public",
-      "accessTier": "basic",
-      "status": "Available to basic SmartHub accounts",
+      "status": "Public website listing; Android release pending verification",
       "web": {
         "status": "verified",
         "url": "https://sanctuary-home.vercel.app",
@@ -148,8 +145,7 @@
       "category": "Gaming & community",
       "description": "The separate console-first gaming and community environment.",
       "intendedAudience": "public",
-      "accessTier": "basic",
-      "status": "Preview \u2014 available to basic SmartHub accounts via external preview launch",
+      "status": "Public preview listing; Android release pending verification",
       "web": {
         "status": "preview",
         "url": "https://guild-world.vercel.app",
@@ -189,8 +185,8 @@
   ],
   "releases": [],
   "updates": [],
-  "developerCatalogue": {
-    "status": "not-connected",
-    "message": "Approved developer projects will appear after SmartHub's authenticated catalogue and entitlement service is connected."
+  "publicScope": {
+    "status": "public-only",
+    "message": "Only approved public project summaries are included; no account or entitlement data is requested or stored."
   }
 }

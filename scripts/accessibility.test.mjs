@@ -128,7 +128,7 @@ test("no inline scripts, styles or event handlers (CSP-safe)", () => {
 });
 
 test("release and update content is not a live region; summaries announce instead", () => {
-  for (const id of ["release-grid", "updates-list", "installed-apps", "developer-catalogue-note"]) {
+  for (const id of ["release-grid", "updates-list", "installed-apps", "public-catalogue-note"]) {
     assert.doesNotMatch(index, new RegExp(`id="${id}"[^>]*(aria-live|role="status")`), id);
   }
   assert.match(index, /id="release-status" role="status" aria-live="polite"/);
@@ -142,9 +142,10 @@ test("release and update content is not a live region; summaries announce instea
 });
 
 test("load errors announce concisely, not full section contents", () => {
-  assert.match(appJs, /setStatus\("release-status", "Approved releases could not be loaded\."\)/);
-  assert.match(appJs, /setStatus\("updates-status", "Project updates could not be loaded\."\)/);
-  assert.match(appJs, /notice\("Central could not load its catalogue\."\)/);
+  assert.match(appJs, /setStatus\("release-status", "Approved release information is temporarily unavailable\."\)/);
+  assert.match(appJs, /setStatus\("updates-status", "Project updates are temporarily unavailable\."\)/);
+  assert.match(appJs, /The public catalogue could not be loaded/);
+  assert.doesNotMatch(appJs, /notice\(/);
   assert.doesNotMatch(appJs, /No project access or release availability has been assumed/);
   for (const match of appJs.matchAll(/notice\("([^"]+)"\)/g)) {
     assert.ok(match[1].length <= 90, `notice too long: ${match[1]}`);

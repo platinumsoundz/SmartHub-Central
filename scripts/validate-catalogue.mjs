@@ -61,8 +61,8 @@ for (const project of catalogue.projects) {
     }
     validateTrustedHttps(project.web.url, "web destination");
   }
-  if (project.accessTier !== undefined) {
-    assert.ok(project.accessTier === "public" || project.accessTier === "basic", "access tier is a public/basic label only");
+  for (const forbidden of ["accessTier", "entitlements", "accountId", "userId", "role", "permissions"]) {
+    assert.ok(!(forbidden in project), project.id + " must not contain " + forbidden);
   }
   if (project.android.packageId) {
     assert.match(project.android.packageId, /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/, "Android package IDs must be valid reverse-domain identifiers");
@@ -86,7 +86,10 @@ for (const project of catalogue.projects) {
     }
   }
 }
-assert.ok(catalogue.developerCatalogue, "developer catalogue state must be explicit");
+assert.equal(catalogue.publicScope?.status, "public-only", "catalogue must declare its anonymous public scope");
+assert.ok(!("developerCatalogue" in catalogue), "public catalogue must not describe authenticated developer catalogue state");
+assert.deepEqual(Object.keys(runtime).sort(), ["environment", "trustedOrigins"], "runtime config must not contain auth or remote API endpoints");
+assert.equal(runtime.environment, "anonymous-public-catalogue");
 const projectsById = new Map(catalogue.projects.map((project) => [project.id, project]));
 for (const release of catalogue.releases || []) {
   assert.ok(release.status === "approved" || (release.status === "tester" && release.channel === "owner-tester" && release.debugSigned === true), "release must be approved production or explicitly labelled owner tester build");
@@ -130,13 +133,7 @@ for (const release of catalogue.releases || []) {
   }
 }
 
-for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl", "registerUrl"]) {
-  const value = runtime[key];
-  if (value === null) continue;
-  const url = new URL(value);
-  assert.equal(url.protocol, "https:", key + " must use HTTPS");
-  assert.ok(runtime.trustedOrigins.includes(url.origin), key + " origin must be allow-listed");
-}
+
 
 }
 

@@ -1,15 +1,9 @@
 {
-  "environment": "public-bootstrap-with-smarthub-auth-handoff",
+  "environment": "anonymous-public-catalogue",
   "trustedOrigins": [
     "https://sanctuary-home.vercel.app",
     "https://smarthub-central-v1.pages.dev",
     "https://smarthub-central.vercel.app",
     "https://guild-world.vercel.app"
-  ],
-  "catalogueEndpoint": null,
-  "entitlementsEndpoint": null,
-  "releasesEndpoint": null,
-  "updatesEndpoint": null,
-  "signInUrl": "https://smarthub-central.vercel.app/login",
-  "registerUrl": "https://smarthub-central.vercel.app/register"
+  ]
 }
