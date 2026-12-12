@@ -1,8 +1,8 @@
 const CANONICAL_ORIGIN = "https://smarthub-central-v1.pages.dev";
 const REVIEW_KEYS = ["reviewer", "reason", "issueUrl", "reviewedAt", "approved"];
 function validReviewTimestamp(value) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(value) || !Number.isFinite(Date.parse(value))) return false;
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})T/.exec(value);
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(value) || !Number.isFinite(Date.parse(value))) return false;
+  const match = /^(\d{4})-(\d{2})-(\d{2})T/.exec(value);
   if (!match) return false;
   const date = new Date(0); date.setUTCHours(0, 0, 0, 0); date.setUTCFullYear(+match[1], +match[2] - 1, +match[3]);
   return date.getUTCFullYear() === +match[1] && date.getUTCMonth() === +match[2] - 1 && date.getUTCDate() === +match[3];
