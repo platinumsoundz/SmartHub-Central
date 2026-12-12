@@ -22,3 +22,9 @@ test('rejects a new downloadable entry without matching provenance or complete i
 test('pending entries remain no-download with null integrity fields',()=>{
  const result=classifyCatalogueSnapshotDiff({before:snapshot([],[]),after:snapshot([{id:'guild'}],[pending])}); assert.equal(result.downloadGuard.ok,true); assert.equal(result.downloadsPublished,false);
 });
+
+test('rejects removal of a previously downloadable release entry',()=>{
+ const published={app:'guild',status:'published',downloadUrl:'https://downloads.example/guild.apk',sha256:sha,signingCertificateSha256:cert,versionCode:3};
+ const result=classifyCatalogueSnapshotDiff({before:snapshot([{id:'guild'}],[published]),after:snapshot([{id:'guild'}],[])});
+ assert.equal(result.downloadGuard.ok,false); assert.ok(result.downloadGuard.errors.some(x=>x.includes('previously downloadable release guild was removed')));
+});

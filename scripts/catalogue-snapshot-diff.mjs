@@ -43,6 +43,11 @@ export function classifyCatalogueSnapshotDiff({before,after}){
  const releases=diffCollection(before?.releaseManifest?.entries,after?.releaseManifest?.entries,'app','release');
  const errors=[...validateDownloads(before,'before'),...validateDownloads(after,'after')];
  const oldReleases=mapBy(before?.releaseManifest?.entries,'app');
+ const newReleases=mapBy(after?.releaseManifest?.entries,'app');
+ for(const [app,old] of oldReleases){
+  const oldDownloadable=old.status==='published'||(typeof old.downloadUrl==='string'&&old.downloadUrl.length>0);
+  if(oldDownloadable&&!newReleases.has(app)) errors.push('after: previously downloadable release '+app+' was removed');
+ }
  for(const entry of after?.releaseManifest?.entries??[]){
   const old=oldReleases.get(entry?.app); if(!old) continue;
   const oldDownloadable=old.status==='published'||(typeof old.downloadUrl==='string'&&old.downloadUrl.length>0);
