@@ -27,11 +27,11 @@ Pending release entries remain no-download. A published entry requires a real ap
 
 ## Active package
 
-- `provenance-links-a11y` (active): issue #40, branch `work/40-central-provenance-links-a11y`. Add seven-day deterministic reviewed-snapshot freshness validation (five-minute future clock-skew allowance), exact-origin HTTPS external-link integrity and preview labelling, plus responsive/keyboard/accessibility regression contracts. Pending Muse review and local checks; exact-head public Actions must be reported honestly.
+- `provenance-links-a11y` (done): issue #40 / PR #41 merged to main as `9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e`. Exact-head public Actions run #14 passed 71 tests plus catalogue, linkage and roadmap checks.
 
 ## Next Central queue
 
-1. `catalogue-provenance-refresh`: source-only workflow for proposing a new reviewed public snapshot, source-commit evidence, diff summary and freshness review; never connect to a live identity/account API.
+1. `catalogue-provenance-refresh` (active, issue #42): offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and release state; never connect to a live identity/account API. The packet does not write or publish a snapshot.
 2. `public-link-change-control`: controlled allow-list change review, redirect policy documentation and offline fixture tests; no network probing of destinations.
 3. `accessibility-audit-evidence`: keyboard walkthrough evidence template, automated contrast calculations for actual token pairs, responsive snapshots if available and a human WCAG review checklist. Source tests are not a WCAG conformance claim.
 4. `release-evidence-ingestion` (owner-gated): auditable source-only import of real owner-approved release evidence; never create or publish binaries from placeholder data.
@@ -48,3 +48,8 @@ No authentication or registration, sessions/tokens, account or entitlement data,
 ## Evidence and gates
 
 Muse owns specification review and local verification. ChatGPT performs GitHub branch, commit and PR writes. Merge requires Muse approval and local checks; public Actions status is reported exactly and is not described as green unless the exact head has successful runs. Owner-only production hosting and release-signing actions remain gated. Keep zero open PRs except SmartHub #90, aside from a temporary PR undergoing review.
+
+- `catalogue-provenance-refresh` (active, source): `scripts/propose-catalogue-refresh.mjs` builds a deterministic offline review packet; `scripts/catalogue-refresh-proposal.mjs` validates exact provenance and public projection, hashes the three current snapshot files and reports pending/published release counts. Regression tests: `scripts/catalogue-refresh-proposal.test.mjs`; full gate: `npm run check:catalogue-refresh`. It never fetches SmartHub, invents a new source commit/timestamp, writes the manifest, or changes pending releases.
+
+
+- `catalogue-provenance-refresh` (active, source): `scripts/propose-catalogue-refresh.mjs` builds a deterministic offline review packet; `scripts/catalogue-refresh-proposal.mjs` validates exact provenance and public projection, hashes the three current snapshot files and reports pending/published release counts. Regression tests: `scripts/catalogue-refresh-proposal.test.mjs`; full gate: `npm run check:catalogue-refresh`. It never fetches SmartHub, invents a new source commit/timestamp, writes the manifest, or changes pending releases.

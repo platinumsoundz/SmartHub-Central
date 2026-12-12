@@ -54,3 +54,7 @@ Automated source tests cover landmarks, heading order, skip navigation, keyboard
 ## Explicit non-goals
 
 Central does not authenticate visitors, manage accounts, federate identity, check entitlements, process payments, embed sibling apps, operate project APIs or make access decisions. It does not host unverified builds.
+
+## Reviewed catalogue refresh proposal
+
+The offline review packet in `scripts/propose-catalogue-refresh.mjs` fingerprints the exact current manifest, public catalogue projection and release manifest with SHA-256. It reports the recorded SmartHub source repository/commit/generatedAt, seven-day freshness status, project count and pending/published release counts. It verifies that manifest and projection provenance match and that all pending releases remain no-download. It does not fetch SmartHub or any remote destination, invent provenance, rewrite source files or publish a release. A `ready-for-owner-review` result is not approval: Muse/Owner review is required before any snapshot refresh is committed.
