@@ -37,11 +37,8 @@ never wildcards or guessed URLs. Unconfigured endpoints stay `null`.
 - Work on feature branches and open pull requests. Nothing merges, deploys, or
   changes provider/DNS/hosting settings without the owner's explicit approval
   for that action. Note: per repo evidence the live site is served from the
-  draft branch `feature/central-v1-testing-page` (root directory `/v1`),
-  not `main`. C4 reconciles that branch onto `main`; deploying from
-  `main` still needs the owner to confirm the Cloudflare production
-  branch/root directory, so merging to `main` may not change the live
-  site by itself.
+  unmerged draft branch `feature/central-v1-testing-page`, not `main` —
+  merging it and deploying from `main` is a pending owner decision.
 - No secrets, tokens, signing keys, personal data, or private URLs in this
   repo or its browser bundle — ever. If one is ever committed, treat it as
   compromised and tell the owner immediately; history rewriting alone is not

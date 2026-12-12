@@ -21,7 +21,7 @@ The current frontend does not authenticate users itself, read live permissions, 
 
 ## Origins — which is which
 
-- **SmartHub Central (this public site):** `https://smarthub-central-v1.pages.dev` (Cloudflare Pages). Per repo evidence the live site is served from the draft branch `feature/central-v1-testing-page` (Cloudflare root directory `/v1`), not `main`. The C4 reconciliation brings that branch's `v1/` testing page and docs onto `main`; until the owner confirms the Cloudflare production branch/root directory, changes on `main` are not automatically live.
+- **SmartHub Central (this public site):** `https://smarthub-central-v1.pages.dev` (Cloudflare Pages). Per repo evidence the live site is served from the unmerged draft branch `feature/central-v1-testing-page`, not `main`; merging that branch and deploying from `main` is a pending owner decision, so changes on `main` are not automatically live.
 - **SmartHub (authenticated app):** `https://smarthub-central.vercel.app` (Vercel), with `/login` and `/register`. Despite the name, this origin is SmartHub itself, **not** Central. Do not wire Central links to it except for the sign-in/register handoff, and do not treat it as Central in allowlists.
 - **The Sanctuary:** `https://sanctuary-home.vercel.app`, external launch only.
 
