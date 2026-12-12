@@ -44,15 +44,17 @@ test("pending entry cannot smuggle a download approval reference or artifact met
 
 test("published entries must exactly match the approved public V1 release index", () => {
   const release = {
-    status: "approved", audience: "public", platform: "android",
-    packageId: "com.thesanctuary.app", versionName: "1.0.8", versionCode: 9,
+    status: "approved", audience: "public", channel: "public", platform: "android",
+    projectId: "sanctuary", packageId: "com.thesanctuary.app", version: "1.0.8", versionCode: 9,
     downloadUrl: "https://github.com/platinumsoundz/SmartHub-Central/releases/download/v1.0.8/sanctuary-1.0.8.apk",
     sha256: "c".repeat(64), signingCertificateSha256: "d".repeat(64),
+    sourceCommit: "a".repeat(40), artifactSizeBytes: 123456,
   };
   const entry = {
     ...published, packageId: release.packageId, versionCode: release.versionCode,
     downloadUrl: release.downloadUrl, sha256: release.sha256,
     signingCertificateSha256: release.signingCertificateSha256,
+    sourceCommit: release.sourceCommit, artifactSizeBytes: release.artifactSizeBytes,
   };
   assert.deepEqual(validatePublishedV1Agreement([entry], [release]), { published: 1, verified: 1 });
   assert.throws(() => validatePublishedV1Agreement([entry], []), /approved public V1 release/);
