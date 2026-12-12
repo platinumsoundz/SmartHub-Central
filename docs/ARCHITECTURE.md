@@ -58,3 +58,8 @@ Central does not authenticate visitors, manage accounts, federate identity, chec
 ## Reviewed catalogue refresh proposal
 
 The offline review packet in `scripts/propose-catalogue-refresh.mjs` fingerprints the exact current manifest, public catalogue projection and release manifest with SHA-256. It reports the recorded SmartHub source repository/commit/generatedAt, seven-day freshness status, project count and pending/published release counts. It verifies that manifest and projection provenance match and that all pending releases remain no-download. It does not fetch SmartHub or any remote destination, invent provenance, rewrite source files or publish a release. A `ready-for-owner-review` result is not approval: Muse/Owner review is required before any snapshot refresh is committed.
+
+
+## Public-link allow-list change control
+
+`scripts/public-link-change-control.mjs` builds a deterministic offline proposal for exact-origin additions/removals. It rejects non-HTTPS values, credentials, paths, queries, fragments, duplicate changes, nonexistent removals and removal of Central's canonical origin. A proposal requires an independent review record with reviewer, rationale, Central issue URL, timestamp and explicit approval. The tool does not contact destinations, follow redirects, write `assets/runtime-config.json` or establish that a destination is safe. `ready-for-owner-approval` is a proposal state only; actual allow-list changes require a separate reviewed source change. Redirect destinations remain unverified and are never silently trusted.

@@ -69,7 +69,8 @@
     {
       "id": "public-link-change-control",
       "title": "Controlled exact-origin allow-list change review, redirect policy documentation and offline fixture tests",
-      "status": "planned"
+      "status": "active",
+      "evidence": "Issue #44; scripts/public-link-change-control.mjs and scripts/public-link-change-control.test.mjs; npm run check:link-change-control. Proposal only: no network requests, redirects followed or runtime-config writes."
     },
     {
       "id": "accessibility-audit-evidence",
