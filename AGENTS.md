@@ -52,6 +52,13 @@ never wildcards or guessed URLs. Unconfigured endpoints stay `null`.
 - Zero dependencies and no build step unless the owner approves a change.
   Rendering stays XSS-safe (`textContent`/`createElement`, no `innerHTML`
   with untrusted data, no `eval`).
+- Public catalogue metadata is single-sourced from SmartHub's registry via
+  the reviewed manifest `assets/central-catalogue-manifest.json` (batch
+  C3). Do not hand-edit project entries in `assets/catalogue.json`; update
+  the SmartHub registry, re-export, PR the manifest here, and run
+  `npm run sync:catalogue-manifest`. Developer-only projects are omitted
+  from the public manifest entirely. The snapshot is presentation data
+  only (`authoritative: false`) and never grants access.
 - Basic SmartHub accounts get Sanctuary + The Guild (owner decision,
   2026-12-12); Guild launches externally via its preview origin until a
   canonical Guild production origin is verified — do not embed it or add

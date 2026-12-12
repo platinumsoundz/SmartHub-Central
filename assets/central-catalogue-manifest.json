@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "smarthub-central-public-catalogue-manifest",
+  "authoritative": false,
+  "sourceRepository": "platinumsoundz/SmartHub",
+  "sourceCommit": "3b8b4745d2cfd60a095280a311f2027b2b20d1e1",
+  "generatedAt": "2026-12-12T02:01:25.000Z",
+  "projects": [
+    {
+      "id": "smarthub",
+      "name": "SmartHub",
+      "description": "The central project launcher and infrastructure command centre.",
+      "category": "Command centre",
+      "status": "Sign-in and account centre",
+      "accessTier": "public",
+      "launch": {
+        "url": "https://smarthub-central.vercel.app",
+        "label": "Open SmartHub",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "smarthub-central",
+      "name": "SmartHub Central",
+      "description": "The public front door and app library for the ecosystem. Anonymous catalogue and approved downloads; sign-in hands off to SmartHub.",
+      "category": "Public front door",
+      "status": "Public catalogue and approved downloads",
+      "accessTier": "public",
+      "launch": {
+        "url": "https://smarthub-central-v1.pages.dev",
+        "label": "Open public catalogue",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "sanctuary",
+      "name": "The Sanctuary",
+      "description": "The public community and spiritual platform, independently governed.",
+      "category": "Community platform",
+      "status": "Available to basic SmartHub accounts",
+      "accessTier": "basic",
+      "launch": {
+        "url": "https://sanctuary-home.vercel.app",
+        "label": "Open Sanctuary",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "guild",
+      "name": "The Guild",
+      "description": "The separate console-first gaming and community environment.",
+      "category": "Gaming & community",
+      "status": "Preview — available to basic SmartHub accounts via external preview launch",
+      "accessTier": "basic",
+      "launch": {
+        "url": "https://guild-world.vercel.app",
+        "label": "Test the new Guild",
+        "mode": "external",
+        "preview": true
+      }
+    }
+  ]
+}

@@ -91,7 +91,7 @@
       const card = element("article", "store-card");
       const top = element("div", "store-card-top");
       top.append(element("span", "store-category", project.category));
-      top.append(element("span", "store-audience", project.intendedAudience === "public" ? "Public" : "Developer access"));
+      top.append(element("span", "store-audience", project.accessTier === "basic" ? "Basic account" : project.intendedAudience === "public" ? "Public" : "Developer access"));
       card.append(top);
       card.append(element("h3", "store-card-title", project.name));
       card.append(element("p", "store-card-description", project.description));
@@ -105,7 +105,7 @@
       const iosReady = project.ios?.status === "available" && !!safeHttpsUrl(project.ios.storeUrl);
       const desktopReady = project.desktop?.status === "available" && !!safeHttpsUrl(project.desktop.downloadUrl) && /^[a-f0-9]{64}$/i.test(project.desktop.sha256 || "");
       const platformStates = [
-        ["Web", project.web?.status === "verified" && !!safeHttpsUrl(project.web.url)],
+        ["Web", (project.web?.status === "verified" || project.web?.status === "preview") && !!safeHttpsUrl(project.web.url)],
         ["PWA", pwaReady],
         ["Android", androidReady],
         ["iOS", iosReady],
@@ -117,8 +117,8 @@
       card.append(status);
 
       const actions = element("div", "store-card-actions");
-      if (project.web?.status === "verified" && project.web?.url) {
-        actions.append(makeAction("Open website", project.web.url, "store-action store-action-primary"));
+      if ((project.web?.status === "verified" || project.web?.status === "preview") && project.web?.url) {
+        actions.append(makeAction(project.web.preview ? (project.web.label || "Open preview") + " (preview)" : (project.web.label || "Open website"), project.web.url, "store-action store-action-primary"));
       } else {
         actions.append(element("span", "store-action is-disabled", "Website pending"));
       }

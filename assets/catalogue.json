@@ -1,19 +1,118 @@
 {
   "schemaVersion": 1,
-  "sourceStatus": "bootstrap-only",
+  "sourceStatus": "reviewed-manifest-snapshot",
   "authoritative": false,
+  "provenance": {
+    "sourceRepository": "platinumsoundz/SmartHub",
+    "sourceCommit": "3b8b4745d2cfd60a095280a311f2027b2b20d1e1",
+    "generatedAt": "2026-12-12T02:01:25.000Z",
+    "manifestSchemaVersion": 1,
+    "manifestPath": "assets/central-catalogue-manifest.json"
+  },
   "projects": [
+    {
+      "id": "smarthub",
+      "name": "SmartHub",
+      "category": "Command centre",
+      "description": "The central project launcher and infrastructure command centre.",
+      "intendedAudience": "public",
+      "accessTier": "public",
+      "status": "Sign-in and account centre",
+      "web": {
+        "status": "verified",
+        "url": "https://smarthub-central.vercel.app",
+        "label": "Open SmartHub",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "smarthub-central",
+      "name": "SmartHub Central",
+      "category": "Public front door",
+      "description": "The public front door and app library for the ecosystem. Anonymous catalogue and approved downloads; sign-in hands off to SmartHub.",
+      "intendedAudience": "public",
+      "accessTier": "public",
+      "status": "Public catalogue and approved downloads",
+      "web": {
+        "status": "verified",
+        "url": "https://smarthub-central-v1.pages.dev",
+        "label": "Open public catalogue",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
     {
       "id": "sanctuary",
       "name": "The Sanctuary",
-      "category": "Community",
-      "description": "The public community experience, focused on connection, participation and helping people feel safer.",
+      "category": "Community platform",
+      "description": "The public community and spiritual platform, independently governed.",
       "intendedAudience": "public",
+      "accessTier": "basic",
+      "status": "Available to basic SmartHub accounts",
       "web": {
         "status": "verified",
         "url": "https://sanctuary-home.vercel.app",
+        "label": "Open Sanctuary",
         "launchMode": "external",
-        "embedAllowed": false
+        "embedAllowed": false,
+        "preview": false
       },
       "android": {
         "packageId": "com.guildsanctuary.app",
@@ -27,6 +126,50 @@
         "debugSigned": true,
         "sourceCommit": "58a93975384fe4340915a0786fbe9fe6ce8d5be9",
         "notes": "Owner testing build. Debug-signed; not a production release. This package can update the existing test installation signed with the same PC debug certificate."
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "guild",
+      "name": "The Guild",
+      "category": "Gaming & community",
+      "description": "The separate console-first gaming and community environment.",
+      "intendedAudience": "public",
+      "accessTier": "basic",
+      "status": "Preview — available to basic SmartHub accounts via external preview launch",
+      "web": {
+        "status": "preview",
+        "url": "https://guild-world.vercel.app",
+        "label": "Test the new Guild",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": true
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
       },
       "pwa": {
         "status": "not-verified",

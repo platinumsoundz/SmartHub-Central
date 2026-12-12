@@ -6,7 +6,13 @@ const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url
 export function validateCatalogue(catalogue, runtime) {
 
 assert.equal(catalogue.schemaVersion, 1, "catalogue schema version must be supported");
-assert.equal(catalogue.sourceStatus, "bootstrap-only", "the local catalogue must identify itself as a bootstrap snapshot");
+assert.ok(catalogue.sourceStatus === "bootstrap-only" || catalogue.sourceStatus === "reviewed-manifest-snapshot", "the local catalogue must identify itself as a bootstrap or reviewed-manifest snapshot");
+if (catalogue.sourceStatus === "reviewed-manifest-snapshot") {
+  // Batch C3: provenance ties the snapshot to SmartHub's registry commit.
+  assert.equal(catalogue.provenance?.sourceRepository, "platinumsoundz/SmartHub", "manifest snapshot must record its SmartHub source");
+  assert.match(catalogue.provenance?.sourceCommit ?? "", /^[a-f0-9]{40}$/i, "manifest snapshot must record the exact source commit");
+  assert.ok(!Number.isNaN(Date.parse(catalogue.provenance?.generatedAt ?? "")), "manifest snapshot must record generatedAt");
+}
 assert.equal(catalogue.authoritative, false, "the static catalogue must never claim to be authoritative");
 assert.ok(Array.isArray(catalogue.projects), "catalogue projects must be an array");
 assert.ok(catalogue.projects.length > 0, "public bootstrap catalogue must contain at least one project");
@@ -45,8 +51,18 @@ for (const project of catalogue.projects) {
   assert.equal(project.intendedAudience, "public", "the public static catalogue must not expose developer-only projects");
   assert.equal(project.web.embedAllowed, false, "embedding must remain disabled until each origin is reviewed");
   if (project.web.url !== null) {
-    assert.equal(project.web.status, "verified", "web destinations must be verified before they become clickable");
+    // "preview" destinations (Guild) are clickable only as labelled
+    // external preview launches on an exact allow-listed origin, never
+    // embedded and never presented as canonical production.
+    assert.ok(project.web.status === "verified" || project.web.status === "preview", "web destinations must be verified or labelled preview before they become clickable");
+    if (project.web.status === "preview") {
+      assert.equal(project.web.preview, true, "preview web destinations must carry the preview label flag");
+      assert.equal(project.web.launchMode, "external", "preview web destinations launch externally only");
+    }
     validateTrustedHttps(project.web.url, "web destination");
+  }
+  if (project.accessTier !== undefined) {
+    assert.ok(project.accessTier === "public" || project.accessTier === "basic", "access tier is a public/basic label only");
   }
   if (project.android.packageId) {
     assert.match(project.android.packageId, /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/, "Android package IDs must be valid reverse-domain identifiers");
