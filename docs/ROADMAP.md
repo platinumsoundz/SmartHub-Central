@@ -1,6 +1,6 @@
 # SmartHub-Central roadmap — 2026-12-12
 
-Status: ongoing full-development target; source-only and gated where owner action is required. Central remains in the programme indefinitely until source-complete. This roadmap is mirrored by `docs/roadmap.json` and checked by `npm run check:roadmap`.
+Status: ongoing full-development target; source-only and gated where owner action is required. Central remains in the programme indefinitely until source-complete. This roadmap is mirrored by docs/roadmap.json and checked by npm run check:roadmap.
 
 ## Role and hard boundary
 
@@ -18,24 +18,24 @@ Pending release entries remain no-download. A published entry requires a real ap
 
 ## Completed source packages
 
-- `anonymous-boundary` (done): issue #38 / PR #39, merged to main as `c1b17577b41c80332bd76015683545f179ce709a`. Removed account presentation, login handoff, credentialed fetches, account-tier catalogue fields and obsolete auth contracts. Exact-head Actions run #11 passed 56 tests.
-- `signed-downloads` (done, source): strict release manifest and manifest-driven Downloads UI. Pending entries have null download/integrity fields; published requires URL, APK SHA-256, signing-certificate SHA-256 and versionCode. Owner still builds, signs and approves each APK.
-- `release-index` (done, source): deterministic release index generated from the authoritative release manifest and drift-checked in `check:all`. Pending entries omit download fields. Current state: 4 pending, 0 published.
-- `catalogue-release-history` (done, source): channel metadata, release history, pending blockers, filters and clear-search; unasserted dates remain null.
-- `release-readiness-guidance` (done, source): ordered owner readiness steps and verify-before-install guidance only for integrity-complete published entries.
-- `benchmark-headers-a11y` (done, source): strict self-only CSP and response-header source contracts, focus/target sizing and regression tests. Runtime host delivery and full WCAG audit remain separate.
+- anonymous-boundary (done): issue #38 / PR #39, merged to main as c1b17577b41c80332bd76015683545f179ce709a. Removed account presentation, login handoff, credentialed fetches, account-tier catalogue fields and obsolete auth contracts. Exact-head Actions run #11 passed 56 tests.
+- signed-downloads (done, source): strict release manifest and manifest-driven Downloads UI. Pending entries have null download/integrity fields; published requires URL, APK SHA-256, signing-certificate SHA-256 and versionCode. Owner still builds, signs and approves each APK.
+- release-index (done, source): deterministic release index generated from the authoritative release manifest and drift-checked in check:all. Pending entries omit download fields. Current state: 4 pending, 0 published.
+- catalogue-release-history (done, source): channel metadata, release history, pending blockers, filters and clear-search; unasserted dates remain null.
+- release-readiness-guidance (done, source): ordered owner readiness steps and verify-before-install guidance only for integrity-complete published entries.
+- benchmark-headers-a11y (done, source): strict self-only CSP and response-header source contracts, focus/target sizing and regression tests. Runtime host delivery and full WCAG audit remain separate.
 
-## Active package
+## Active packages
 
-- `provenance-links-a11y` (done): issue #40 / PR #41 merged to main as `9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e`. Exact-head public Actions run #14 passed 71 tests plus catalogue, linkage and roadmap checks.
+- provenance-links-a11y (done): issue #40 / PR #41 merged to main as 9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e. Exact-head public Actions run #14 passed 71 tests plus catalogue, linkage and roadmap checks.
+- catalogue-provenance-refresh (active, issue #42): offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and release state; never connect to a live identity/account API. The packet does not write or publish a snapshot.
+- public-link-change-control (active, issue #44): deterministic offline proposal for exact-origin additions/removals; explicit reviewer, rationale, issue and approval record; no network probing, redirect following or runtime-config mutation.
+- accessibility-audit-evidence (active, issue #47): scripts/check-accessibility.mjs calculates contrast from checked-in CSS custom-property values and checks static names, image alternatives, document language, heading progression, focus-visible styling and responsive markers. scripts/check-accessibility.test.mjs contains mutation/self-test vectors. docs/ACCESSIBILITY_AUDIT_EVIDENCE.md records the WCAG 2.2 review checklist and keyboard walkthrough; every human evidence field remains UNVERIFIED/pending. Source-only evidence is not a WCAG conformance claim.
 
 ## Next Central queue
 
-1. `catalogue-provenance-refresh` (active, issue #42): offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and release state; never connect to a live identity/account API. The packet does not write or publish a snapshot.
-2. `public-link-change-control` (active, issue #44): deterministic offline proposal for exact-origin additions/removals; explicit reviewer, rationale, issue and approval record; no network probing, redirect following or runtime-config mutation.
-3. `accessibility-audit-evidence`: keyboard walkthrough evidence template, automated contrast calculations for actual token pairs, responsive snapshots if available and a human WCAG review checklist. Source tests are not a WCAG conformance claim.
-4. `release-evidence-ingestion` (owner-gated): auditable source-only import of real owner-approved release evidence; never create or publish binaries from placeholder data.
-5. `production-branch` (owner-gated): owner confirms Cloudflare Pages production branch and root directory. Existing source evidence says live site may use `feature/central-v1-testing-page` with root `/v1`; do not change provider settings or deploy.
+1. release-evidence-ingestion (owner-gated): auditable source-only import of real owner-approved release evidence; never create or publish binaries from placeholder data.
+2. production-branch (owner-gated): owner confirms Cloudflare Pages production branch and root directory. Existing source evidence says live site may use feature/central-v1-testing-page with root /v1; do not change provider settings or deploy.
 
 ## Six-repository development programme
 
@@ -49,7 +49,6 @@ No authentication or registration, sessions/tokens, account or entitlement data,
 
 Muse owns specification review and local verification. ChatGPT performs GitHub branch, commit and PR writes. Merge requires Muse approval and local checks; public Actions status is reported exactly and is not described as green unless the exact head has successful runs. Owner-only production hosting and release-signing actions remain gated. Keep zero open PRs except SmartHub #90, aside from a temporary PR undergoing review.
 
-- `catalogue-provenance-refresh` (active, source): `scripts/propose-catalogue-refresh.mjs` builds a deterministic offline review packet; `scripts/catalogue-refresh-proposal.mjs` validates exact provenance and public projection, hashes the three current snapshot files and reports pending/published release counts. Regression tests: `scripts/catalogue-refresh-proposal.test.mjs`; full gate: `npm run check:catalogue-refresh`. It never fetches SmartHub, invents a new source commit/timestamp, writes the manifest, or changes pending releases.
-
-
-- `catalogue-provenance-refresh` (active, source): `scripts/propose-catalogue-refresh.mjs` builds a deterministic offline review packet; `scripts/catalogue-refresh-proposal.mjs` validates exact provenance and public projection, hashes the three current snapshot files and reports pending/published release counts. Regression tests: `scripts/catalogue-refresh-proposal.test.mjs`; full gate: `npm run check:catalogue-refresh`. It never fetches SmartHub, invents a new source commit/timestamp, writes the manifest, or changes pending releases.
+- catalogue-provenance-refresh (active, source): scripts/propose-catalogue-refresh.mjs builds a deterministic offline review packet; scripts/catalogue-refresh-proposal.mjs validates exact provenance and public projection, hashes the three current snapshot files and reports pending/published release counts. Regression tests: scripts/catalogue-refresh-proposal.test.mjs; full gate: npm run check:catalogue-refresh. It never fetches SmartHub, invents a new source commit/timestamp, writes the manifest, or changes pending releases.
+- public-link-change-control (active, source): scripts/public-link-change-control.mjs and scripts/public-link-change-control.test.mjs; npm run check:link-change-control. Proposal only: no network requests, redirects followed or runtime-config writes.
+- accessibility-audit-evidence (active, source only): npm run check:accessibility plus its mutation tests are regression guards over repository source, not a browser or assistive-technology audit. Human review remains pending in docs/ACCESSIBILITY_AUDIT_EVIDENCE.md. No WCAG conformance claim.
