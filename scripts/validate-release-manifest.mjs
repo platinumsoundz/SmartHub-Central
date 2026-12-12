@@ -21,12 +21,12 @@ const RELEASE_TAG = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 const APK_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.apk$/i;
 const OWNER_APPROVAL_URL = /^https:\/\/github\.com\/platinumsoundz\/[^/]+\/(?:issues|pull)\/[1-9][0-9]*$/;
 const validDateOnly = (value) => {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + "T00:00:00.000Z");
   return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
 };
 const validUtcTimestamp = (value) => {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$/.test(value) || !Number.isFinite(Date.parse(value))) return false;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value) || !Number.isFinite(Date.parse(value))) return false;
   return validDateOnly(value.slice(0, 10));
 };
 const compareSemver = (a, b) => {
@@ -68,15 +68,14 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
     const historyKey = `${label}/${entry.versionName}`;
     assert.ok(!seen.has(historyKey), `${label}: duplicate app+channel+version entry`);
     seen.add(historyKey);
-    assert.ok(entry.releasedAt === null || entry.releasedAt === undefined ||
-      /^\d{4}-\d{2}-\d{2}$/.test(entry.releasedAt),
+    assert.ok(entry.releasedAt === null || entry.releasedAt === undefined || validDateOnly(entry.releasedAt),
       `${label}: releasedAt must be null (unasserted) or an ISO date`);
     if (entry.status === "pending") {
       assert.equal(entry.releasedAt ?? null, null,
         `${label}: pending releasedAt must be null, never invented`);
     }
     assert.ok(entry.supersedes === null || entry.supersedes === undefined ||
-      (/^[0-9]+\.[0-9]+\.[0-9]+$/.test(entry.supersedes) && entry.supersedes !== entry.versionName),
+      (/^[0-9]+\.[0-9]+\.[0-9]+$/.test(entry.supersedes) && compareSemver(entry.supersedes, entry.versionName) < 0),
       `${label}: supersedes must be null or an earlier semver-like version`);
     const provenance = ["githubReleaseTag", "assetFilename", "sourceCommitSha", "ownerApprovalRef", "verifiedAt"];
     if (entry.status === "pending") {
@@ -94,10 +93,11 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
       assert.match(entry.assetFilename ?? "", APK_FILENAME, `${label}: published requires an exact APK asset filename`);
       assert.match(entry.sourceCommitSha ?? "", HEX40, `${label}: published requires a full source commit SHA`);
       assert.match(entry.ownerApprovalRef ?? "", OWNER_APPROVAL_URL, `${label}: published requires a GitHub issue/PR owner-approval reference`);
-      assert.ok(typeof entry.verifiedAt === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(entry.verifiedAt) && Number.isFinite(Date.parse(entry.verifiedAt)), `${label}: published requires a UTC verification timestamp`);
+      assert.ok(validUtcTimestamp(entry.verifiedAt), `${label}: published requires a UTC verification timestamp`);
       const url = new URL(entry.downloadUrl);
       assert.ok(url.pathname.endsWith(`/releases/download/${entry.githubReleaseTag}/${entry.assetFilename}`), `${label}: download URL must identify the exact recorded release tag and APK asset`);
       assert.equal(url.protocol, "https:", `${label}: published download must use HTTPS`);
+      assert.ok(!url.username && !url.password && !url.search && !url.hash, `${label}: published download URL must not contain credentials, query or fragment`);
       assert.ok(!url.username && !url.password && !url.search && !url.hash, `${label}: published download URL must not contain credentials, query or fragment`);
       const centralHosted = url.origin === "https://github.com" &&
         url.pathname.startsWith("/platinumsoundz/SmartHub-Central/releases/download/");
