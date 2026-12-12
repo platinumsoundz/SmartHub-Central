@@ -1,6 +1,6 @@
 # SmartHub-Central roadmap — 2026-12-12
 
-Status: design/roadmap, source-only, gated. Canonical ecosystem roadmap lives in SmartHub (`docs/ECOSYSTEM_ROADMAP.md`); this file is the per-repo slice, machine-readable in `docs/roadmap.json` and pinned by `check:roadmap`.
+Status: roadmap build 2026-12-12, source-only, gated where owner action is required. Canonical ecosystem roadmap lives in SmartHub (`docs/ECOSYSTEM_ROADMAP.md`); this file is the per-repo slice, machine-readable in `docs/roadmap.json` and pinned by `check:roadmap`.
 
 ## Role
 Public front door: anonymous presentation/discovery and approved signed downloads only. Never auth, tokens, or identity.
@@ -20,9 +20,9 @@ Public front door: anonymous presentation/discovery and approved signed download
 
 ## Next items
 - `production-branch` (owner-gated): Cloudflare production branch = main (owner); remove legacy tester binaries/v1 card
-- `signed-downloads` (planned): Signed-download pipeline: release manifest -> SHA-256 checksum -> catalogue; no download without checksum
-- `release-channels` (planned): Tester/stable release channels + release index automation
-- `catalogue-accuracy` (active): Catalogue pins canonical package IDs/versions; pending entries stay no-download until signed APKs exist
+- `signed-downloads` (done, source): release manifest catalogue implemented — `assets/release-manifest.json` (4 canonical apps, all pending/no-download), schema hardened (pending integrity fields null; published requires downloadUrl + sha256 + signingCertificateSha256 + versionCode), `scripts/validate-release-manifest.mjs` + tests wired into `check:all`, Downloads UI renders the manifest. Owner still builds/signs/publishes each APK before any entry can become published.
+- `release-channels` (active): tester/stable channels exist in the manifest and the accessible Downloads channel filter; release index automation and owner publishing remain.
+- `catalogue-accuracy` (done, source): catalogue and manifest pin canonical package IDs/versions and are cross-validated; pending stays no-download.
 
 ## Saved questions (end)
 Hosts, Firebase structure, signing holders, Play availability of canonical IDs, Stripe live prices/webhook owner, Terms approval, membership ratification, AdMob IDs, CI runners/billing, audio hosting/LFS budget, concept-art rights, device QA owner. See owner handoff.

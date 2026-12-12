@@ -1,0 +1,62 @@
+{
+  "schema": "central-release-manifest/v1",
+  "note": "Pending entries are no-download: downloadUrl/sha256/signingCertificateSha256 stay null until the owner publishes a signed APK with its SHA-256. Published requires all three plus a positive versionCode (enforced by scripts/validate-release-manifest.mjs and docs/design/release-manifest.schema.json).",
+  "entries": [
+    {
+      "schema": "central-release/v1",
+      "app": "sanctuary",
+      "name": "The Sanctuary",
+      "packageId": "com.thesanctuary.app",
+      "versionName": "1.0.8",
+      "versionCode": 9,
+      "channel": "stable",
+      "status": "pending",
+      "downloadUrl": null,
+      "sha256": null,
+      "signingCertificateSha256": null,
+      "notes": "Latest source pending a signed, verified public build."
+    },
+    {
+      "schema": "central-release/v1",
+      "app": "guild",
+      "name": "The Guild",
+      "packageId": "com.theguild.app",
+      "versionName": "1.1.1",
+      "versionCode": 3,
+      "channel": "stable",
+      "status": "pending",
+      "downloadUrl": null,
+      "sha256": null,
+      "signingCertificateSha256": null,
+      "notes": "Latest source pending host/Firebase/signing and a verified public build."
+    },
+    {
+      "schema": "central-release/v1",
+      "app": "platinum-studio",
+      "name": "Platinum Studio",
+      "packageId": "com.platinumstudio.app",
+      "versionName": "0.1.1",
+      "versionCode": null,
+      "channel": "stable",
+      "status": "pending",
+      "downloadUrl": null,
+      "sha256": null,
+      "signingCertificateSha256": null,
+      "notes": "Android version code not yet asserted; owner build/signing pending. Developer-only in the public catalogue until SmartHub entitlements verify."
+    },
+    {
+      "schema": "central-release/v1",
+      "app": "smarthub",
+      "name": "SmartHub",
+      "packageId": "com.smarthub.app",
+      "versionName": "0.1.1",
+      "versionCode": null,
+      "channel": "stable",
+      "status": "pending",
+      "downloadUrl": null,
+      "sha256": null,
+      "signingCertificateSha256": null,
+      "notes": "Android shell is device-gated (SmartHub PR #90); no download asserted."
+    }
+  ]
+}

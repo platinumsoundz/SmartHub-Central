@@ -118,7 +118,7 @@ test("behavioural: debug-signed release labelled approved is rejected", () => {
 
 test("behavioural: missing or inexact source commit is rejected", () => {
   for (const bad of [null, undefined, "abc123", "z".repeat(40)]) {
-    const fixture = clone(catalogue);
+    const fixture = withTesterRelease();
     fixture.releases[0].sourceCommit = bad;
     fixture.projects.find((project) => project.id === "sanctuary").android.sourceCommit = bad;
     assert.throws(() => validateCatalogue(fixture, clone(runtime)), /exact source commit/);

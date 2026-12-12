@@ -44,3 +44,10 @@
 .store-action{min-height:44px;gap:6px}
 .store-action.is-disabled{cursor:not-allowed}
 .release-card-details h3{font-size:.86rem;margin:0}
+
+/* Release-manifest catalogue (2026-12-12): channel filter, 44px targets. */
+.release-channel-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.release-channel-filter button{min-height:44px;padding:8px 16px;border-radius:30px;border:1px solid var(--line);background:#0d1a2b;color:var(--text);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.release-channel-filter button[aria-pressed="true"]{background:linear-gradient(110deg,#7adce0,#6fa8ff);color:#081525;border-color:transparent}
+.release-channel-filter button:focus-visible{outline:3px solid #7adce0;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.release-channel-filter button{transition:none!important}}
