@@ -1,7 +1,5 @@
-// Identity/catalogue contract (2026-12-12): Central is presentation only;
-// SmartHub is the identity authority. This check pins canonical Android
-// package IDs and public/basic/developer-only catalogue accuracy so stale
-// IDs or unreleased/gated products cannot be presented as live.
+// Public catalogue contract: Central is anonymous presentation/downloads only.
+// Pin canonical package IDs and ensure no account/entitlement fields leak.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
@@ -10,6 +8,7 @@ const catalogue = JSON.parse(read("../assets/catalogue.json"));
 const runtime = JSON.parse(read("../assets/runtime-config.json"));
 const sync = read("./sync-approved-releases.mjs");
 const index = read("../index.html");
+const app = read("../assets/app.js");
 
 // Canonical release allowlist IDs (Ash 2026-12-12; owner Play-availability
 // checks still required before any publication).
@@ -37,8 +36,8 @@ assert.deepEqual(
   ["smarthub", "smarthub-central", "sanctuary", "guild"],
 );
 assert.equal(catalogue.authoritative, false, "snapshot is presentation data, never an access grant");
-const basic = catalogue.projects.filter((p) => p.accessTier === "basic").map((p) => p.id).sort();
-assert.deepEqual(basic, ["guild", "sanctuary"], "basic SmartHub accounts get Sanctuary + Guild only");
+assert.ok(catalogue.projects.every((p) => !("accessTier" in p)), "public catalogue must not carry account tiers");
+assert.ok(catalogue.projects.every((p) => !/basic account|account centre|sign-in|entitlement/i.test(p.status + " " + p.description)), "public metadata must not expose account/entitlement classifications");
 
 // Sanctuary: standalone package, pending public-only, no tester/debug APK.
 const sanctuary = catalogue.projects.find((p) => p.id === "sanctuary");
@@ -50,7 +49,7 @@ assert.equal(sanctuary.android.downloadUrl, null);
 assert.deepEqual(catalogue.releases, [], "no APK is advertised until a signed public build is verified");
 assert.ok(catalogue.releases.every((r) => r.status === "approved" && r.debugSigned === false));
 
-// Guild: basic tier, labelled external web preview, canonical Android
+// Guild: labelled external web preview, canonical Android
 // package pending public-only (mirrors Sanctuary), no download asserted
 // until its signed APK is published and verified.
 const guild = catalogue.projects.find((p) => p.id === "guild");
@@ -63,18 +62,15 @@ assert.equal(guild.android.distributionChannel, "public");
 assert.equal(guild.android.debugSigned, false);
 assert.equal(guild.android.downloadUrl, null);
 
-// Auth hand-off only: exact SmartHub login/register, no guessed endpoints,
-// Central never receives credentials or tokens.
-assert.equal(runtime.signInUrl, "https://smarthub-central.vercel.app/login");
-assert.equal(runtime.registerUrl, "https://smarthub-central.vercel.app/register");
-for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint"]) {
-  assert.equal(runtime[key], null, `${key} stays unconfigured until verified`);
-}
-assert.equal(catalogue.developerCatalogue.status, "not-connected");
-
+// Anonymous-only boundary: runtime config contains no endpoints or auth URLs.
+assert.deepEqual(Object.keys(runtime).sort(), ["environment", "trustedOrigins"]);
+assert.equal(runtime.environment, "anonymous-public-catalogue");
+assert.equal(catalogue.publicScope.status, "public-only");
+assert.ok(!/data-signin-link|data-register-link|id="account"|YOUR ECOSYSTEM ACCOUNT/i.test(index));
+assert.ok(!/credentials: ["']include|entitlementsEndpoint|signInUrl|registerUrl|accessToken|refreshToken/i.test(app));
 // SEO/meta accuracy: canonical Central origin, no tester-build claims.
 assert.ok(index.includes('<link rel="canonical" href="https://smarthub-central-v1.pages.dev/">'));
 assert.ok(index.includes('property="og:title" content="SmartHub Central"'));
 assert.ok(!index.includes("owner-testing builds are listed"), "tester builds must not be advertised");
 
-console.log("Central identity-catalogue checks passed: canonical IDs, basic=Sanctuary+Guild, developer-only omitted, no tester/debug APK advertised.");
+console.log("Central public catalogue checks passed: canonical IDs, anonymous-only boundary, no account-tier data, no tester/debug APK advertised.");
