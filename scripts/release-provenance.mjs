@@ -38,3 +38,26 @@ export function validateReleaseProvenance(entries) {
   }
   return entries;
 }
+
+
+/** A manifest publication must agree exactly with the separately approved V1 index. */
+export function validatePublishedV1Agreement(entries, verifiedReleases) {
+  assert.ok(Array.isArray(entries), "manifest entries must be an array");
+  assert.ok(Array.isArray(verifiedReleases), "verified V1 releases must be an array");
+  const published = entries.filter((entry) => entry?.status === "published");
+  for (const entry of published) {
+    const match = verifiedReleases.find((release) =>
+      release?.status === "approved" &&
+      release?.audience === "public" &&
+      release?.platform === "android" &&
+      release?.packageId === entry.packageId &&
+      release?.versionName === entry.versionName &&
+      release?.downloadUrl === entry.downloadUrl &&
+      release?.sha256 === entry.sha256 &&
+      release?.signingCertificateSha256 === entry.signingCertificateSha256 &&
+      release?.versionCode === entry.versionCode);
+    assert.ok(match, entry.app + "/" + entry.versionName +
+      ": published manifest entry must exactly match an approved public V1 release");
+  }
+  return { published: published.length, verified: published.length };
+}
