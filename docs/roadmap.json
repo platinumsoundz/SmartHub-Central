@@ -58,6 +58,12 @@
       "title": "Benchmark response-header hardening and accessible focus/target sizing (source)",
       "status": "done",
       "evidence": "scripts/security-headers.test.mjs and scripts/accessibility.test.mjs; root and v1 headers matched; 44px button/footer links; 140px scroll padding; docs/BENCHMARK.md OWASP/WCAG 2.2 references"
+    },
+    {
+      "id": "benchmark-headers-a11y",
+      "title": "Benchmark response-header hardening and accessible focus/target sizing (source)",
+      "status": "done",
+      "evidence": "scripts/security-headers.test.mjs and scripts/accessibility.test.mjs; root and v1 headers matched; 44px button/footer links; 140px scroll padding; docs/BENCHMARK.md OWASP/WCAG 2.2 references"
     }
   ],
   "decisions": {
