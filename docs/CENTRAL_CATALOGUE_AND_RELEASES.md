@@ -19,7 +19,7 @@ When SmartHub implements and documents the endpoints, Central can be configured 
 
 - **Catalogue endpoint:** public project metadata plus projects available to the authenticated account.
 - **Entitlements endpoint:** server-derived visible project IDs and access capabilities for the current session.
-- **Releases endpoint:** approved Android release records with package ID, version, version code, HTTPS download URL, SHA-256, signing-certificate fingerprint, artifact size, minimum Android version and release notes.
+- **Releases endpoint:** approved Android release records with package ID, version, version code, HTTPS download URL, SHA-256, signing-certificate fingerprint, artifact size, minimum Android SDK, exact source commit and release notes. Each release record must match the corresponding project's listed Android package, version, URL, hash, signing certificate, source commit, notes and distribution audience; mismatches are rejected by `check:catalogue`.
 - **Updates endpoint:** approved release notes and project announcements.
 - **Sign-in / register URLs:** configured as SmartHub's `/login` and `/register` on its canonical origin (see README "Origins"). Plain link handoff only — no callback, session sharing or token return to Central.
 
@@ -49,8 +49,31 @@ An Android release may be advertised only after its artifact is built from an ap
 - expected package ID and version;
 - APK signature and retained signing-certificate fingerprint;
 - SHA-256 and artifact size;
-- release audience and approval state;
+- release audience and approval state (public approved releases must not be debug-signed; debug-signed builds remain explicitly owner-tester only);
+- exact 40-character source commit and non-empty release notes;
+- artifact size and minimum Android SDK when supplied by the trusted release service;
 - HTTPS distribution URL and release notes.
+
+Distribution model (owner decision, 12 December 2026): **Central-hosted**.
+Approved APKs are published as SmartHub-Central GitHub Releases carrying a
+`central-release.json` manifest; the sync bot scans this repository only and
+verifies package ID, version code, SHA-256 and signing certificate against the
+APK before indexing. Sibling product repositories do not publish Central
+downloads directly, and no cross-repository credential is used. The validator
+allows APK download URLs only on allow-listed origins or the exact
+`github.com/platinumsoundz/SmartHub-Central/releases/download/` path.
+
+Canonical release-record fields (validator and sync script agree; legacy
+manifest aliases in parentheses are accepted on input only and never emitted):
+
+| Canonical field | Meaning |
+|---|---|
+| `notes` (`releaseNotes`) | Non-empty release notes; identical on release and project Android listing |
+| `channel` / listing `distributionChannel` | `public` for approved, `owner-tester` for tester builds |
+| `debugSigned` | `false` for approved; `true` only for explicitly labelled owner-tester builds |
+| `sourceCommit` | Exact 40-character source commit, required, never null |
+| `artifactSizeBytes` (`sizeBytes`) | Positive safe integer when present |
+| `minAndroidSdk` (`minimumAndroidVersion`) | Android API level >= 23 when present |
 
 Central can download a compatible APK and hand it to Android's package installer. On ordinary Android devices, the user must confirm installation or update; Central cannot silently install arbitrary APKs. The same package ID and signing certificate are required for install-over-update compatibility.
 

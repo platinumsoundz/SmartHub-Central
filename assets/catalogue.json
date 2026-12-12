@@ -26,7 +26,7 @@
         "distributionChannel": "owner-tester",
         "debugSigned": true,
         "sourceCommit": "58a93975384fe4340915a0786fbe9fe6ce8d5be9",
-        "releaseNotes": "Owner testing build. Debug-signed; not a production release. This package can update the existing test installation signed with the same PC debug certificate."
+        "notes": "Owner testing build. Debug-signed; not a production release. This package can update the existing test installation signed with the same PC debug certificate."
       },
       "pwa": {
         "status": "not-verified",

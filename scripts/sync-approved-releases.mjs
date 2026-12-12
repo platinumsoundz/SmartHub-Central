@@ -52,23 +52,106 @@ function inspectApk(path) {
   return { packageId, versionCode, signingCertificateSha256: normalizeDigest(certificate) };
 }
 
+// Canonical release-record schema (see docs/CENTRAL_CATALOGUE_AND_RELEASES.md):
+// notes (not releaseNotes), channel on the release / distributionChannel on the
+// project Android listing, debugSigned, sourceCommit (exact 40-hex, required),
+// artifactSizeBytes (not sizeBytes), minAndroidSdk (not minimumAndroidVersion).
+export function manifestNotes(manifest, release) {
+  return String(manifest.notes || manifest.releaseNotes || release?.body || '').trim().slice(0, 4000);
+}
+
+export function manifestMinAndroidSdk(manifest) {
+  const value = manifest.minAndroidSdk ?? manifest.minimumAndroidVersion ?? null;
+  return value === null ? undefined : value;
+}
+
+export function isVerifiableManifest(manifest) {
+  return Boolean(
+    manifest &&
+    manifest.status === 'approved' &&
+    manifest.audience === 'public' &&
+    manifest.platform === 'android' &&
+    PROJECTS.has(manifest.projectId) &&
+    manifest.packageId === PROJECTS.get(manifest.projectId).packageId &&
+    typeof manifest.apkAssetName === 'string' &&
+    typeof manifest.version === 'string' && manifest.version.length > 0 &&
+    Number.isInteger(manifest.versionCode) && manifest.versionCode >= 1 &&
+    typeof manifest.packageId === 'string' && manifest.packageId.includes('.') &&
+    /^[a-f0-9]{64}$/i.test(manifest.sha256 || '') &&
+    /^[a-f0-9]{64}$/i.test(manifest.signingCertificateSha256 || '') &&
+    /^[a-f0-9]{40}$/i.test(manifest.sourceCommit || '') &&
+    manifest.debugSigned === false &&
+    manifestNotes(manifest).length > 0 &&
+    (manifestMinAndroidSdk(manifest) === undefined ||
+      (Number.isInteger(manifestMinAndroidSdk(manifest)) && manifestMinAndroidSdk(manifest) >= 23))
+  );
+}
+
+export function buildReleaseRecord(manifest, release, apkAsset, actualSha256, inspected) {
+  const minAndroidSdk = manifestMinAndroidSdk(manifest);
+  return {
+    id: `${manifest.projectId}-android-${manifest.versionCode}`,
+    projectId: manifest.projectId,
+    projectName: PROJECTS.get(manifest.projectId).name,
+    platform: 'android',
+    status: 'approved',
+    channel: 'public',
+    audience: 'public',
+    debugSigned: false,
+    version: manifest.version,
+    versionCode: manifest.versionCode,
+    packageId: manifest.packageId,
+    ...(minAndroidSdk === undefined ? {} : { minAndroidSdk }),
+    downloadUrl: apkAsset.browser_download_url,
+    sha256: actualSha256,
+    signingCertificateSha256: inspected.signingCertificateSha256,
+    artifactSizeBytes: apkAsset.size,
+    notes: manifestNotes(manifest, release),
+    publishedAt: release.published_at,
+    sourceCommit: manifest.sourceCommit.toLowerCase(),
+  };
+}
+
+export function applyVerifiedReleases(catalogue, verifiedReleases, seenProjects) {
+  const previous = Array.isArray(catalogue.releases) ? catalogue.releases : [];
+  const nextByProject = new Map(previous.filter((item) => item.status === 'approved').map((item) => [item.projectId, item]));
+  for (const projectId of seenProjects) nextByProject.delete(projectId);
+  for (const release of verifiedReleases) nextByProject.set(release.projectId, release);
+  catalogue.releases = [...nextByProject.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+
+  for (const project of catalogue.projects || []) {
+    const release = catalogue.releases.find((item) => item.projectId === project.id && item.platform === 'android');
+    if (release) {
+      project.android = {
+        packageId: release.packageId,
+        releaseStatus: 'available',
+        version: release.version,
+        versionCode: release.versionCode,
+        downloadUrl: release.downloadUrl,
+        sha256: release.sha256,
+        signingCertificateSha256: release.signingCertificateSha256,
+        distributionChannel: release.channel,
+        debugSigned: release.debugSigned,
+        sourceCommit: release.sourceCommit,
+        notes: release.notes,
+        ...(release.artifactSizeBytes === undefined ? {} : { artifactSizeBytes: release.artifactSizeBytes }),
+        ...(release.minAndroidSdk === undefined ? {} : { minAndroidSdk: release.minAndroidSdk }),
+      };
+    }
+  }
+
+  catalogue.checkedAt = new Date().toISOString();
+  catalogue.updates = catalogue.releases.slice(0, 20).map((release) => ({
+    projectName: release.projectName,
+    title: `Android release v${release.version}`,
+    summary: release.notes || 'A verified public Android release is now available.',
+    publishedAt: release.publishedAt,
+  }));
+  return catalogue;
+}
+
 async function verifyRelease(release, manifest, workdir) {
-  if (
-    release.draft || release.prerelease ||
-    manifest.status !== 'approved' ||
-    manifest.audience !== 'public' ||
-    manifest.platform !== 'android' ||
-    !PROJECTS.has(manifest.projectId) ||
-    manifest.packageId !== PROJECTS.get(manifest.projectId).packageId ||
-    typeof manifest.apkAssetName !== 'string' ||
-    typeof manifest.version !== 'string' ||
-    !Number.isInteger(manifest.versionCode) ||
-    manifest.versionCode < 1 ||
-    typeof manifest.packageId !== 'string' ||
-    !manifest.packageId.includes('.') ||
-    !/^[a-f0-9]{64}$/i.test(manifest.sha256 || '') ||
-    !/^[a-f0-9]{64}$/i.test(manifest.signingCertificateSha256 || '')
-  ) return null;
+  if (release.draft || release.prerelease || !isVerifiableManifest(manifest)) return null;
 
   const apkAsset = release.assets?.find((asset) => asset.name === manifest.apkAssetName && asset.name.toLowerCase().endsWith('.apk'));
   if (!apkAsset) return null;
@@ -83,26 +166,7 @@ async function verifyRelease(release, manifest, workdir) {
     throw new Error('APK package, version or signing certificate does not match its release manifest.');
   }
 
-  return {
-    id: `${manifest.projectId}-android-${manifest.versionCode}`,
-    projectId: manifest.projectId,
-    projectName: PROJECTS.get(manifest.projectId).name,
-    platform: 'android',
-    status: 'approved',
-    channel: 'public',
-    audience: 'public',
-    version: manifest.version,
-    versionCode: manifest.versionCode,
-    packageId: manifest.packageId,
-    minimumAndroidVersion: manifest.minimumAndroidVersion || null,
-    downloadUrl: apkAsset.browser_download_url,
-    sha256: actualSha256,
-    signingCertificateSha256: inspected.signingCertificateSha256,
-    sizeBytes: apkAsset.size,
-    releaseNotes: String(manifest.releaseNotes || release.body || '').slice(0, 4000),
-    publishedAt: release.published_at,
-    sourceCommit: manifest.sourceCommit || null,
-  };
+  return buildReleaseRecord(manifest, release, apkAsset, actualSha256, inspected);
 }
 
 async function main() {
@@ -135,35 +199,7 @@ async function main() {
       }
     }
 
-    const previous = Array.isArray(catalogue.releases) ? catalogue.releases : [];
-    const nextByProject = new Map(previous.filter((item) => item.status === 'approved').map((item) => [item.projectId, item]));
-    for (const projectId of seenProjects) nextByProject.delete(projectId);
-    for (const release of verifiedReleases) nextByProject.set(release.projectId, release);
-    catalogue.releases = [...nextByProject.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
-
-    for (const project of catalogue.projects || []) {
-      const release = catalogue.releases.find((item) => item.projectId === project.id && item.platform === 'android');
-      if (release) {
-        project.android = {
-          packageId: release.packageId,
-          releaseStatus: 'available',
-          version: release.version,
-          versionCode: release.versionCode,
-          downloadUrl: release.downloadUrl,
-          sha256: release.sha256,
-          signingCertificateSha256: release.signingCertificateSha256,
-          minimumAndroidVersion: release.minimumAndroidVersion,
-        };
-      }
-    }
-
-    catalogue.checkedAt = new Date().toISOString();
-    catalogue.updates = catalogue.releases.slice(0, 20).map((release) => ({
-      projectName: release.projectName,
-      title: `Android release v${release.version}`,
-      summary: release.releaseNotes || 'A verified public Android release is now available.',
-      publishedAt: release.publishedAt,
-    }));
+    applyVerifiedReleases(catalogue, verifiedReleases, seenProjects);
 
     if (process.argv.includes('--dry-run')) {
       console.log(`Verified ${verifiedReleases.length} public Android release(s). Dry run; catalogue unchanged.`);
@@ -176,7 +212,9 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
