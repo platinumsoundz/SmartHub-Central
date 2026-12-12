@@ -16,6 +16,10 @@ export const CANONICAL_APPS = {
 const LEGACY_IDS = ["com.guildsanctuary.app", "com.platinumsoundz.guild",
   "com.platinumsoundz.platinumstudio", "org.eu.smartecohub.app"];
 const HEX64 = /^[a-f0-9]{64}$/;
+const HEX40 = /^[a-f0-9]{40}$/;
+const RELEASE_TAG = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+const APK_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.apk$/i;
+const OWNER_APPROVAL_URL = /^https:\/\/github\.com\/platinumsoundz\/[^/]+\/(?:issues|pull)\/[1-9][0-9]*$/;
 
 export function validateReleaseManifest(manifest, catalogue, runtime) {
   assert.equal(manifest.schema, "central-release-manifest/v1", "manifest schema must be central-release-manifest/v1");
@@ -60,7 +64,9 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
     assert.ok(entry.supersedes === null || entry.supersedes === undefined ||
       (/^[0-9]+\.[0-9]+\.[0-9]+$/.test(entry.supersedes) && entry.supersedes !== entry.versionName),
       `${label}: supersedes must be null or an earlier semver-like version`);
+    const provenance = ["githubReleaseTag", "assetFilename", "sourceCommitSha", "ownerApprovalRef", "verifiedAt"];
     if (entry.status === "pending") {
+      for (const field of provenance) assert.equal(entry[field] ?? null, null, `${label}: pending ${field} must be null, never invented`);
       assert.equal(entry.downloadUrl, null, `${label}: pending is no-download (downloadUrl must be null)`);
       assert.equal(entry.sha256, null, `${label}: pending sha256 must be null, never invented`);
       assert.equal(entry.signingCertificateSha256 ?? null, null, `${label}: pending signing certificate must be null`);
@@ -70,7 +76,13 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
       assert.ok(Number.isInteger(entry.versionCode) && entry.versionCode >= 1, `${label}: published requires a positive versionCode`);
       assert.match(entry.sha256 ?? "", HEX64, `${label}: published requires a SHA-256`);
       assert.match(entry.signingCertificateSha256 ?? "", HEX64, `${label}: published requires a signing-certificate SHA-256`);
+      assert.match(entry.githubReleaseTag ?? "", RELEASE_TAG, `${label}: published requires a valid GitHub Release tag`);
+      assert.match(entry.assetFilename ?? "", APK_FILENAME, `${label}: published requires an exact APK asset filename`);
+      assert.match(entry.sourceCommitSha ?? "", HEX40, `${label}: published requires a full source commit SHA`);
+      assert.match(entry.ownerApprovalRef ?? "", OWNER_APPROVAL_URL, `${label}: published requires a GitHub issue/PR owner-approval reference`);
+      assert.ok(typeof entry.verifiedAt === "string" && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$/.test(entry.verifiedAt) && Number.isFinite(Date.parse(entry.verifiedAt)), `${label}: published requires a UTC verification timestamp`);
       const url = new URL(entry.downloadUrl);
+      assert.ok(url.pathname.endsWith(`/releases/download/${entry.githubReleaseTag}/${entry.assetFilename}`), `${label}: download URL must identify the exact recorded release tag and APK asset`);
       assert.equal(url.protocol, "https:", `${label}: published download must use HTTPS`);
       const centralHosted = url.origin === "https://github.com" &&
         url.pathname.startsWith("/platinumsoundz/SmartHub-Central/releases/download/");
