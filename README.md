@@ -13,7 +13,7 @@ Central never authenticates visitors, offers sign-in or registration, creates se
 
 ## Current status
 
-The static Central shell has a manifest-driven public catalogue, project discovery, release and update surfaces, release history, readiness guidance, a deterministic release index and source checks that prevent unverified APKs from being advertised. The public catalogue contains reviewed public project summaries only; it is not authoritative and contains no account-tier or entitlement data.
+The static Central shell has a manifest-driven public catalogue, project discovery, release and update surfaces, release history, readiness guidance, a deterministic release index and source checks that prevent unverified APKs from being advertised. The public catalogue contains reviewed public project summaries only; it is not authoritative and contains no account-tier or entitlement data. Each snapshot records its exact SmartHub source commit and generated time; snapshots older than seven days fail validation. Project launch links are exact-origin HTTPS, external-only and never embedded; previews remain explicitly labelled.
 
 Catalogue update flow: edit the public projection in the reviewed SmartHub source registry, export the public-only manifest, review it by PR here, then run `npm run sync:catalogue-manifest` to regenerate `assets/catalogue.json`. The projection intentionally omits account tiers and user/entitlement data. `npm run check:all` checks manifest/catalogue consistency.
 
@@ -36,12 +36,14 @@ The Sanctuary Android package (`com.thesanctuary.app`) and Guild Android package
 - `npm test` — contract and regression tests
 - `npm run check:catalogue` — public catalogue validation
 - `npm run check:identity-catalogue` — canonical IDs and anonymous public scope
+- `npm run check:provenance` — freshness, source-commit and snapshot provenance contracts
+- `npm run check:public-links` — exact-origin HTTPS and preview-label contracts
 - `npm run check:all` — complete source checks
 
 Node.js is the only local runtime dependency; no package installation is required.
 
 ## Scope and gates
 
-Central is an ongoing full-development target until source-complete. Source-only changes are permitted through reviewed branches and compliant PRs. No games, external apps, secrets, migrations, deployments, hosting changes or live activation. Muse owns specification review and local checks; GitHub Actions status is reported exactly and never described as green without exact-head success.
+Central is an ongoing full-development target until source-complete. Central, Sanctuary, Guild, SmartHub, Platinum-Studio and Platinum-Assets remain active source-development targets until their own roadmaps reach source-complete. Source-only changes are permitted through reviewed branches and compliant PRs. No games, external apps, secrets, migrations, deployments, hosting changes or live activation. Muse owns specification review and local checks; GitHub Actions status is reported exactly and never described as green without exact-head success.
 
 See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `docs/CENTRAL_CATALOGUE_AND_RELEASES.md`.

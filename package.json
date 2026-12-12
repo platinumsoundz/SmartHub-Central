@@ -10,13 +10,15 @@
     "check:catalogue": "node scripts/validate-catalogue.mjs",
     "check:linkage": "node scripts/check-linkage.mjs",
     "check:releases": "node scripts/check-releases.mjs",
-    "check:all": "npm run check:catalogue && npm run check:catalogue-manifest && npm run check:identity-catalogue && npm run check:linkage && npm run check:releases && npm test && npm run check:release-manifest && npm run check:release-index && npm run check:roadmap",
+    "check:all": "npm run check:catalogue && npm run check:catalogue-manifest && npm run check:identity-catalogue && npm run check:provenance && npm run check:public-links && npm run check:linkage && npm run check:releases && npm test && npm run check:release-manifest && npm run check:release-index && npm run check:roadmap",
     "check:catalogue-manifest": "node scripts/check-catalogue-manifest.mjs",
     "sync:catalogue-manifest": "node scripts/sync-catalogue-manifest.mjs",
     "check:identity-catalogue": "node scripts/check-identity-catalogue.mjs",
     "check:roadmap": "node scripts/check-roadmap.mjs",
     "check:release-manifest": "node scripts/validate-release-manifest.mjs",
     "generate:release-index": "node scripts/release-index.mjs",
-    "check:release-index": "node scripts/check-release-index.mjs"
+    "check:release-index": "node scripts/check-release-index.mjs",
+    "check:provenance": "node scripts/provenance.test.mjs",
+    "check:public-links": "node scripts/public-link-integrity.test.mjs"
   }
 }
