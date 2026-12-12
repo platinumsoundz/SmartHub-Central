@@ -76,7 +76,7 @@
       "id": "accessibility-audit-evidence",
       "title": "Human WCAG review checklist, keyboard walkthrough evidence and reproducible contrast/responsive checks; no conformance claim without audit",
       "status": "active",
-      "evidence": "Issue #47; scripts/check-accessibility.mjs and scripts/check-accessibility.test.mjs cover static names, alt, lang, heading progression, focus, responsive markers and root/V1 CSS token contrast; docs/ACCESSIBILITY_AUDIT_EVIDENCE.md records WCAG 2.2 checklist and keyboard walkthrough. Human evidence remains UNVERIFIED; no conformance claim. Separate six-pair report: scripts/accessibility-contrast-audit.mjs."
+      "evidence": "Issue #47 remains the human audit record; Issue #52 adds scripts/accessibility-keyboard-responsive.mjs and scripts/accessibility-keyboard-responsive.test.mjs, registered as check:accessibility-evidence and check:all. Source assertions cover skip links/landmarks, native keyboard controls, positive tabindex, source-detectable Tab traps, 320px responsive rules, focus indicators, target-size declarations (44px authored targets), and reduced motion. Human WCAG 2.2 audit remains UNVERIFIED; no conformance claim."
     },
     {
       "id": "release-evidence-ingestion",
