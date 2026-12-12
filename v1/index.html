@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="SmartHub Central V1 — testing links for the connected Platinum Soundz ecosystem.">
+  <title>SmartHub Central V1 — Ecosystem Testing</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="SmartHub Central V1 home">
+      <span class="brand-icon">S</span>
+      <span>SmartHub <b>Central</b><small>VERSION 1 · TEST DIRECTORY</small></span>
+    </a>
+    <nav aria-label="Page navigation">
+      <a href="#web-apps">Web apps</a>
+      <a href="#android">Android builds</a>
+      <a href="#notes">Testing notes</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> CONNECTED ECOSYSTEM · TESTING HUB</p>
+        <h1>One place.<br><span>Every project.</span></h1>
+        <p class="intro">Quick links to the current web deployments and available Android test builds across SmartHub, Sanctuary, Guild and the wider project ecosystem.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#web-apps">Open project links <span>↗</span></a>
+          <a class="button secondary" href="#android">Find Android builds</a>
+        </div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div>
+        <div class="orbit-center">S</div>
+        <span class="orbit-chip chip-one">SANCTUARY</span>
+        <span class="orbit-chip chip-two">GUILD</span>
+        <span class="orbit-chip chip-three">STUDIO</span>
+        <span class="orbit-chip chip-four">HUB</span>
+      </div>
+    </section>
+
+    <section class="notice">
+      <span class="notice-icon">ⓘ</span>
+      <div><strong>Testing directory — not the final public app store.</strong>
+        <p>This directory is public and does not expose private source code. The Sanctuary APK marked OWNER TESTER is a debug-signed test build; anyone with this page can download it. It is not a production release. SmartHub and Guild tester links remain separate. Do not share passwords, tokens or private member data in test reports.</p>
+      </div>
+    </section>
+
+    <section class="section" id="web-apps">
+      <div class="section-heading">
+        <div><p class="eyebrow">OPEN A PROJECT</p><h2>Web apps & project links</h2><p>Deployment links currently recorded for ecosystem testing.</p></div>
+        <span class="count">06 LINKS</span>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card featured">
+          <div class="card-top"><span class="project-symbol">S</span><span class="status ready">READY PREVIEW</span></div>
+          <p class="category">SHARED PLATFORM</p>
+          <h3>SmartHub</h3>
+          <p class="description">The ecosystem hub for shared identity, account and project access.</p>
+          <div class="deployment-meta"><span>Latest public production deployment · main</span><code>b1fcb09</code><span>8 Dec 2026</span></div>
+          <a class="card-link" href="https://smarthub-platinum-soundz.vercel.app" target="_blank" rel="noopener noreferrer">Open SmartHub production <span>↗</span></a>
+          <a class="text-link" href="https://smarthub-platinum-soundz.vercel.app" target="_blank" rel="noopener noreferrer">Open last recorded production deployment</a>
+        </article>
+
+        <article class="project-card featured">
+          <div class="card-top"><span class="project-symbol sanctuary">✦</span><span class="status preview">SOURCE UPDATED · DEPLOYMENT BLOCKED</span></div>
+          <p class="category">COMMUNITY</p>
+          <h3>The Sanctuary</h3>
+          <p class="description">The public community experience and primary ecosystem release target.</p>
+          <div class="deployment-meta"><span>Latest production deployment ? main</span><code>0dcd8a2</code><span>9 Dec 2026</span></div>
+          <p class="card-footnote">The canonical production alias <code>sanctuary-home.vercel.app</code> now serves main commit <code>0dcd8a2</code>; Vercel reports the production deployment as READY. The reset-password page responds with HTTP 200, and the confirmation route redirects when opened without a recovery token. The complete email-to-password-change round-trip still needs a real inbox test.</p>
+          <a class="card-link" href="https://sanctuary-home.vercel.app" target="_blank" rel="noopener noreferrer">Open Sanctuary <span>↗</span></a>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top"><span class="project-symbol guild">G</span><span class="status ready">READY PREVIEW</span></div>
+          <p class="category">GAMES & COMMUNITY</p>
+          <h3>The Guild</h3>
+          <p class="description">The games hub and connected Guild experience.</p>
+          <div class="deployment-meta"><span>Latest public test deployment · Guild distribution branch</span><code>706a86e</code><span>8 Dec 2026</span></div>
+          <a class="card-link" href="https://guild-world.vercel.app" target="_blank" rel="noopener noreferrer">Open Guild public test build <span>↗</span></a>
+          <a class="text-link" href="https://guild-world.vercel.app" target="_blank" rel="noopener noreferrer">Open last recorded production deployment</a>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top"><span class="project-symbol studio">P</span><span class="status stale">OLDER BUILD</span></div>
+          <p class="category">CREATIVE TOOLS</p>
+          <h3>Platinum Studio</h3>
+          <p class="description">Creative workbench and media production environment.</p>
+          <div class="deployment-meta"><span>Last successful production deploy</span><code>b52ccfa</code><span>5 Nov 2026</span></div>
+          <a class="card-link" href="https://85f6a42e.platinum-studio-fresh.pages.dev" target="_blank" rel="noopener noreferrer">Open last successful Studio build <span>↗</span></a>
+          <p class="card-footnote">A newer Studio preview was skipped by its current Cloudflare deployment settings. Treat this link as an older test build.</p>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top"><span class="project-symbol sleeves">2D</span><span class="status older">LAST DEPLOY · 5 NOV</span></div>
+          <p class="category">THE 5 SLEEVES</p>
+          <h3>2D Game</h3>
+          <p class="description">The 2D game project and playable web build.</p>
+          <div class="deployment-meta"><span>Last successful production deploy</span><code>e492266</code><span>5 Nov 2026</span></div>
+          <a class="card-link" href="https://65b41eed.the-5-sleeves-2d-fresh.pages.dev" target="_blank" rel="noopener noreferrer">Open 2D game <span>↗</span></a>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top"><span class="project-symbol sleeves">3D</span><span class="status older">LAST DEPLOY · 17 NOV</span></div>
+          <p class="category">THE 5 SLEEVES</p>
+          <h3>3D Game</h3>
+          <p class="description">The 3D game project and current recorded production build.</p>
+          <div class="deployment-meta"><span>Last successful production deploy</span><code>4659ffe</code><span>17 Nov 2026</span></div>
+          <a class="card-link" href="https://dbe45a57.the-5-sleeves-3d.pages.dev" target="_blank" rel="noopener noreferrer">Open 3D game <span>↗</span></a>
+        </article>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="card-top"><span class="project-symbol sleeves">FG</span><span class="status preview">LOCAL PROTOTYPE</span></div>
+          <p class="category">THE 5 SLEEVES</p>
+          <h3>Fighting Game</h3>
+          <p class="description">Playable local 2D fighter prototype. No hosted web deployment has been verified yet.</p>
+          <a class="card-link" href="https://github.com/platinumsoundz/The-5-Sleeves-Fighting-Game" target="_blank" rel="noopener noreferrer">Open Fighting Game project <span>↗</span></a>
+        </article>
+        <article class="project-card">
+          <div class="card-top"><span class="project-symbol sleeves">C</span><span class="status stale">PLANNING ONLY</span></div>
+          <p class="category">THE 5 SLEEVES</p>
+          <h3>Cipher Scanner</h3>
+          <p class="description">Concept and design repository only. Implementation has not been approved; this is not a playable app yet.</p>
+          <a class="card-link" href="https://github.com/platinumsoundz/The-5-Sleeves-Cipher-Scanner" target="_blank" rel="noopener noreferrer">Open Cipher Scanner project <span>↗</span></a>
+        </article>
+        <article class="project-card">
+          <div class="card-top"><span class="project-symbol guild">CP</span><span class="status preview">PARTNER PROJECT</span></div>
+          <p class="category">MINI-GAME PROVIDER</p>
+          <h3>CardsnPuzzles / Playfield</h3>
+          <p class="description">Playable browser-first card and puzzle game collection. Amy-owned and independently hosted; Guild is intended to feature and launch it, not rehost it.</p>
+          <a class="card-link" href="https://github.com/alexisburke2013/CardsnPuzzles" target="_blank" rel="noopener noreferrer">Open CardsnPuzzles project <span>↗</span></a>
+          <p class="card-footnote">No canonical live deployment URL was recorded in the project README or Guild borrow contract during this scan.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section downloads" id="android">
+      <div class="section-heading">
+        <div><p class="eyebrow">APP DOWNLOADS</p><h2>Android APK &amp; iOS availability</h2><p>The latest verified Android owner-testing APK is available below. iOS has no published native build yet; Safari PWA installation remains the browser option while a supported iOS distribution path is prepared.</p></div>
+        <span class="count">LATEST APK + 11 ARCHIVES</span>
+      </div>
+
+      <div class="verified-release-panel" aria-live="polite">
+        <div class="verified-release-heading">
+          <div><p class="eyebrow">PERMANENT RELEASE CHANNEL</p><h3>Approved public APK releases</h3><p>Only signed builds with verified package identity, file hash and signing certificate appear here. Temporary debug artifacts stay separate below.</p></div>
+          <span class="verified-release-checked" id="verified-release-checked">Checking release index…</span>
+        </div>
+        <div class="verified-release-list" id="verified-release-list">
+          <p class="release-empty">Checking approved public releases…</p>
+        </div>
+      </div>
+
+      <div class="apk-list">
+        <article class="apk-card">
+          <div class="apk-icon sanctuary">?</div>
+          <div class="apk-copy">
+            <div class="apk-title"><h3>Sanctuary Android ? Latest owner tester build</h3><span class="status preview">OWNER TESTER ? DEBUG SIGNED</span></div>
+            <p>PC-built owner/tester candidate from the current Sanctuary release worktree (includes local, unmerged changes), configured to load <code>https://sanctuary-home.vercel.app</code> · package <code>com.thesanctuary.app</code>.</p>
+            <div class="apk-meta"><span>Version 1.0.5 · version code 6</span><span>Built 9 Dec 2026</span><span>10.34 MiB</span></div>
+            <p class="card-footnote">Owner/tester build only · debug-signed, not a production-signed release. This PC-built candidate includes local, unmerged Sanctuary changes and must not be treated as the final public release. SHA-256: <code>9D33F24F6B85C7327EAB21A6930C5EE7BE9F4BA19FF2BECA2F4154B639E30A94</code>. It uses the existing Android Debug signing certificate and loads <code>https://sanctuary-home.vercel.app</code>.</p>
+          </div>
+          <div class="apk-actions">
+            <a class="button primary" href="./downloads/sanctuary-android-tester.apk?v=1.0.5" download>Download latest Sanctuary tester APK <span>?</span></a>
+          </div>
+        </article>
+          <article class="apk-card">
+          <div class="apk-icon sanctuary">✦</div>
+          <div class="apk-copy">
+            <div class="apk-title"><h3>Sanctuary Android</h3><span class="status ready">BUILD PASSED</span></div>
+            <p>Debug APK archive · built from <b>main</b> · commit <code>e7d3aa7</code>.</p>
+            <div class="apk-meta"><span>Run #96</span><span>Created 6 Dec 2026</span><span>Artifact expires 20 Dec 2026</span></div>
+          </div>
+          <div class="apk-actions">
+            <a class="button primary" href="https://api.github.com/repos/platinumsoundz/The-Sanctuary/actions/artifacts/15991625313/zip" target="_blank" rel="noopener noreferrer">Download APK archive <span>↓</span></a>
+            <a class="text-link" href="https://github.com/platinumsoundz/The-Sanctuary/actions/runs/47657851333" target="_blank" rel="noopener noreferrer">View build run</a>
+          </div>
+        </article>
+
+        <article class="apk-card">
+          <div class="apk-icon hub">S</div>
+          <div class="apk-copy">
+            <div class="apk-title"><h3>SmartHub Android</h3><span class="status preview">PR TEST BUILD</span></div>
+            <p>Bundled debug APK archive · PR #71 branch <b>feat/android-bundled-launch-shell</b> · commit <code>06130dd</code>.</p>
+            <div class="apk-meta"><span>Run succeeded</span><span>Created 6 Dec 2026</span><span>Artifact expires 20 Dec 2026</span></div>
+          </div>
+          <div class="apk-actions">
+            <a class="button primary" href="https://api.github.com/repos/platinumsoundz/SmartHub/actions/artifacts/15982601221/zip" target="_blank" rel="noopener noreferrer">Download APK archive <span>↓</span></a>
+            <a class="text-link" href="https://github.com/platinumsoundz/SmartHub/actions/runs/47636997452" target="_blank" rel="noopener noreferrer">View build run / PR #71</a>
+          </div>
+        </article>
+      </div>
+
+      <details class="more-builds">
+        <summary>Show 9 additional Android branch test builds</summary>
+        <p class="more-builds-note">These are older or branch-specific alternatives, not replacements for the latest mainline/primary builds. Each archive contains a test build and may overwrite the same app on your phone. All listed artifacts expire 20 December 2026.</p>
+        <div class="apk-list">
+          <article class="apk-card">
+            <div class="apk-icon sanctuary">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>Sanctuary · Installation validation</h3><span class="status preview">BRANCH TEST</span></div>
+              <p>Debug APK archive · <b>work/533-push-installation-validation</b> · commit <code>0115b54</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/The-Sanctuary/actions/artifacts/15991581506/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/The-Sanctuary/actions/runs/47658032687" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+          <article class="apk-card">
+            <div class="apk-icon sanctuary">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>Sanctuary · Push token rotation</h3><span class="status preview">BRANCH TEST</span></div>
+              <p>Debug APK archive · <b>work/534-push-token-rotation</b> · commit <code>003513a</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/The-Sanctuary/actions/artifacts/15991269264/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/The-Sanctuary/actions/runs/47658525479" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+          <article class="apk-card">
+            <div class="apk-icon sanctuary">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>Sanctuary · Push settings UI</h3><span class="status preview">BRANCH TEST</span></div>
+              <p>Debug APK archive · <b>work/531-push-settings-ui</b> · commit <code>72a0629</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/The-Sanctuary/actions/artifacts/15991275161/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/The-Sanctuary/actions/runs/47656557755" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+          <article class="apk-card">
+            <div class="apk-icon sanctuary">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>Sanctuary · Social push delivery</h3><span class="status preview">BRANCH TEST</span></div>
+              <p>Debug APK archive · <b>work/530-social-push-delivery-worker</b> · commit <code>a0e83ab</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/The-Sanctuary/actions/artifacts/15991095061/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/The-Sanctuary/actions/runs/47655983127" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+          <article class="apk-card">
+            <div class="apk-icon sanctuary">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>Sanctuary · Sign-out cleanup</h3><span class="status preview">BRANCH TEST</span></div>
+              <p>Debug APK archive · <b>work/532-push-signout-cleanup</b> · commit <code>0bcafe8</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/The-Sanctuary/actions/artifacts/15990976678/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/The-Sanctuary/actions/runs/47656944726" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+          <article class="apk-card">
+            <div class="apk-icon hub">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>SmartHub · Product navigation</h3><span class="status preview">BRANCH PREVIEW</span></div>
+              <p>Android preview archive · <b>feat/android-first-party-product-navigation</b> · commit <code>e129f8b</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/SmartHub/actions/artifacts/15963750073/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/SmartHub/actions/runs/47592099037" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+          <article class="apk-card">
+            <div class="apk-icon hub">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>SmartHub · Startup origin fix</h3><span class="status preview">BRANCH PREVIEW</span></div>
+              <p>Android preview archive · <b>fix/android-startup-main-origin</b> · commit <code>66b3246</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/SmartHub/actions/artifacts/15963445737/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/SmartHub/actions/runs/47591646343" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+          <article class="apk-card">
+            <div class="apk-icon hub">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>SmartHub · Native navigation</h3><span class="status preview">BRANCH PREVIEW</span></div>
+              <p>Android preview archive · <b>fix/android-native-navigation</b> · commit <code>9257054</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/SmartHub/actions/artifacts/15962777446/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/SmartHub/actions/runs/47591004672" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+          <article class="apk-card">
+            <div class="apk-icon hub">S</div><div class="apk-copy">
+              <div class="apk-title"><h3>SmartHub · Initial Android preview</h3><span class="status preview">BRANCH PREVIEW</span></div>
+              <p>Android preview archive · <b>feat/smarthub-android-preview-apk</b> · commit <code>7545882</code>.</p>
+              <div class="apk-meta"><span>Created 6 Dec 2026</span><span>Expires 20 Dec 2026</span></div>
+            </div><div class="apk-actions">
+              <a class="button primary" href="https://api.github.com/repos/platinumsoundz/SmartHub/actions/artifacts/15962330662/zip" target="_blank" rel="noopener noreferrer">Download archive ↓</a>
+              <a class="text-link" href="https://github.com/platinumsoundz/SmartHub/actions/runs/47589200885" target="_blank" rel="noopener noreferrer">View build run</a>
+            </div>
+          </article>
+        </div>
+      </details>
+
+      <div class="apk-warning">
+        <strong>Important: GitHub build archives</strong>
+        <p>Open the download link while signed into an account that can access the private repository. The download is a ZIP archive: extract it and install the APK inside. Android will ask you to confirm installation. These temporary artifacts expire on 20 December 2026.</p>
+      </div>
+
+      <div class="not-live">
+        <strong>APK still pending verification</strong>
+        <span>Guild · Platinum Studio · 5 Sleeves games · Cipher Scanner · CardsnPuzzles</span>
+        <p>The repository-wide scan found no current Android APK artifacts or GitHub release assets for these projects, PlatinumBridge, Roblox or Platinum Assets. The Guild's current Capacitor configuration still labels the native app “The Sanctuary” (app ID com.guildsanctuary.app), so I have deliberately not linked or promoted a potentially misidentified Guild APK. It needs the correct Guild app identity and a verified build first. The 2D/3D game artifacts found were module-index/build metadata, not APKs.</p>
+      </div>
+    </section>
+
+    <section class="section notes" id="notes">
+      <div class="section-heading"><div><p class="eyebrow">PLEASE READ BEFORE TESTING</p><h2>Testing notes</h2></div></div>
+      <div class="note-grid">
+        <article><span>01</span><h3>Preview vs production</h3><p>SmartHub and Guild links marked READY PREVIEW are test deployments, not claims that those commits are live production releases.</p></article>
+        <article><span>02</span><h3>Access still applies</h3><p>Vercel previews and private GitHub artifact downloads may require your signed-in account. This directory does not grant access.</p></article>
+        <article><span>03</span><h3>APK safety</h3><p>Only install builds you requested and trust. Check the app identity on Android and uninstall an older conflicting test package if needed.</p></article>
+        <article><span>04</span><h3>Link freshness</h3><p>Deployment status comes from provider records. A READY deployment is not a full functional test of the app, and older links are labelled accordingly.</p></article>
+        <article><span>05</span><h3>Tester handover</h3><p>Use a dedicated test account. When reporting a bug, include the app, build/version, device and Android version, exact steps, expected result and what happened. Never use real payment details or share passwords, tokens or private member information.</p><a class="tester-feedback-link" href="https://github.com/platinumsoundz/SmartHub-Central/issues/new?template=tester-feedback.yml" target="_blank" rel="noopener noreferrer">Submit tester feedback ↗</a></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#top"><span class="brand-icon">S</span><span>SmartHub <b>Central</b><small>VERSION 1 · TEST DIRECTORY</small></span></a>
+    <p>One connected home for the ecosystem.</p>
+    <span>Testing build · 8 December 2026</span>
+  </footer>
+
+  <script src="./releases.js" defer></script>
+
+</body>
+</html>
