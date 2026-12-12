@@ -20,6 +20,20 @@ const HEX40 = /^[a-f0-9]{40}$/;
 const RELEASE_TAG = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 const APK_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.apk$/i;
 const OWNER_APPROVAL_URL = /^https:\/\/github\.com\/platinumsoundz\/[^/]+\/(?:issues|pull)\/[1-9][0-9]*$/;
+const validDateOnly = (value) => {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00.000Z");
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+};
+const validUtcTimestamp = (value) => {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$/.test(value) || !Number.isFinite(Date.parse(value))) return false;
+  return validDateOnly(value.slice(0, 10));
+};
+const compareSemver = (a, b) => {
+  const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i = 0; i < 3; i += 1) if (x[i] !== y[i]) return x[i] - y[i];
+  return 0;
+};
 
 export function validateReleaseManifest(manifest, catalogue, runtime) {
   assert.equal(manifest.schema, "central-release-manifest/v1", "manifest schema must be central-release-manifest/v1");
@@ -84,6 +98,7 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
       const url = new URL(entry.downloadUrl);
       assert.ok(url.pathname.endsWith(`/releases/download/${entry.githubReleaseTag}/${entry.assetFilename}`), `${label}: download URL must identify the exact recorded release tag and APK asset`);
       assert.equal(url.protocol, "https:", `${label}: published download must use HTTPS`);
+      assert.ok(!url.username && !url.password && !url.search && !url.hash, `${label}: published download URL must not contain credentials, query or fragment`);
       const centralHosted = url.origin === "https://github.com" &&
         url.pathname.startsWith("/platinumsoundz/SmartHub-Central/releases/download/");
       assert.ok(centralHosted || (runtime?.trustedOrigins ?? []).includes(url.origin),
