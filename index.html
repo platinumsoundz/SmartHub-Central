@@ -83,7 +83,12 @@
     </section>
 
     <section class="download-band" id="downloads" aria-labelledby="downloads-heading">
-      <div><p class="eyebrow">VERIFIED APP RELEASES</p><h2 id="downloads-heading">Downloads & versions.</h2><p>Only approved, signed production releases are listed here, with package identity, signing certificate and file hash. Projects without a verified public APK stay marked pending; no tester or debug-signed builds are advertised.</p></div>
+      <div><p class="eyebrow">VERIFIED APP RELEASES</p><h2 id="downloads-heading">Downloads & versions.</h2><p>Releases come from the release manifest: only published entries with a download URL, SHA-256 and signing certificate get a download. Pending entries stay marked pending with no download; tester builds are labelled by channel and never presented as stable.</p></div>
+      <div class="release-channel-filter" role="group" aria-label="Filter releases by channel">
+        <button type="button" data-release-channel="all" aria-pressed="true">All channels</button>
+        <button type="button" data-release-channel="stable" aria-pressed="false">Stable</button>
+        <button type="button" data-release-channel="tester" aria-pressed="false">Tester</button>
+      </div>
       <p class="visually-hidden" id="release-status" role="status" aria-live="polite">Checking approved releases.</p>
       <div class="release-list" id="release-grid">
         <div class="store-empty">Checking approved releases…</div>

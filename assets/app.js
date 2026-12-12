@@ -2,7 +2,7 @@
   const byId = (id) => document.getElementById(id);
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".primary-nav");
-  const state = { config: {}, catalogue: null, projects: [] };
+  const state = { config: {}, catalogue: null, projects: [], releaseEntries: [], releaseChannel: "all" };
 
   if (toggle && nav) {
     toggle.addEventListener("click", () => {
@@ -69,7 +69,29 @@
     return url;
   }
 
-  function makeAction(label, href, className) {
+  function safeDownloadUrl(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:") return null;
+      const centralHosted = url.origin === "https://github.com" &&
+        url.pathname.startsWith("/platinumsoundz/SmartHub-Central/releases/download/");
+      return centralHosted || safeHttpsUrl(value) ? url.href : null;
+    } catch { return null; }
+  }
+
+  function makeAction(label, href, className, download) {
+    if (download) {
+      const safeUrl = safeDownloadUrl(href);
+      if (!safeUrl) {
+        const disabled = element("span", "store-action is-disabled", label + " unavailable");
+        disabled.setAttribute("aria-disabled", "true");
+        return disabled;
+      }
+      const link = element("a", className || "store-action", label);
+      link.href = safeUrl;
+      link.rel = "noopener noreferrer";
+      return link;
+    }
     const safeUrl = safeHttpsUrl(href);
     if (!safeUrl) {
       const disabled = element("span", "store-action is-disabled", label + " unavailable");
@@ -168,33 +190,54 @@
     }
   }
 
-  function renderReleases(releases) {
+  // Manifest-driven downloads (assets/release-manifest.json): pending
+  // entries render as honest no-download cards; a download action appears
+  // only for published entries carrying URL + SHA-256 + signing hash +
+  // versionCode on a Central-hosted/allow-listed origin.
+  function isPublishedDownload(entry) {
+    return entry?.status === "published" && safeDownloadUrl(entry.downloadUrl) &&
+      /^[a-f0-9]{64}$/.test(entry.sha256 || "") &&
+      /^[a-f0-9]{64}$/.test(entry.signingCertificateSha256 || "") &&
+      Number.isInteger(entry.versionCode) && entry.versionCode > 0;
+  }
+
+  function renderReleases(entries) {
     const target = byId("release-grid");
     if (!target) return;
+    if (Array.isArray(entries)) state.releaseEntries = entries;
     target.replaceChildren();
-    const approved = Array.isArray(releases) ? releases.filter((release) => {
-      const platform = String(release.platform || "android").toLowerCase();
-      const integrityVerified = /^[a-f0-9]{64}$/i.test(release.sha256 || "") && /^[a-f0-9]{64}$/i.test(release.signingCertificateSha256 || "");
-      const versionVerified = typeof release.version === "string" && release.version.length > 0 &&
-        (platform !== "android" || (Number.isInteger(release.versionCode) && release.versionCode > 0 && typeof release.packageId === "string" && release.packageId.includes(".")));
-      return (release.status === "approved" || (release.status === "tester" && release.channel === "owner-tester" && release.debugSigned === true)) && ["android", "windows", "macos", "linux"].includes(platform) &&
-        safeHttpsUrl(release.downloadUrl) && integrityVerified && versionVerified;
-    }) : [];
-
-    if (approved.length === 0) {
+    const all = state.releaseEntries;
+    const visible = all.filter((e) => state.releaseChannel === "all" || e.channel === state.releaseChannel);
+    if (all.length === 0) {
       setStatus("release-status", "No approved public releases listed yet.");
       target.append(element("div", "release-empty", "There are no approved public APK releases yet. Debug builds and temporary CI artifacts are not public downloads."));
       return;
     }
-    setStatus("release-status", approved.length + (approved.length === 1 ? " download" : " downloads") + " listed.");
-
-    for (const release of approved) {
+    const downloads = visible.filter(isPublishedDownload).length;
+    setStatus("release-status", visible.length + (visible.length === 1 ? " release" : " releases") +
+      " listed, " + downloads + (downloads === 1 ? " download" : " downloads") + " available.");
+    if (visible.length === 0) {
+      target.append(element("div", "release-empty", "No " + state.releaseChannel + " releases listed yet."));
+      return;
+    }
+    for (const entry of visible) {
       const card = element("article", "release-card");
       const details = element("div", "release-card-details");
-      details.append(element("h3", "release-card-title", release.projectName + " · v" + release.version));
-      details.append(element("small", "", release.status === "tester" ? "TESTER BUILD · Debug-signed · not a production release" : "Verified release · " + (release.channel || "public")));
+      details.append(element("h3", "release-card-title",
+        (entry.name || entry.app) + " · v" + entry.versionName + (entry.versionCode ? " (" + entry.versionCode + ")" : "")));
+      const published = isPublishedDownload(entry);
+      details.append(element("small", "", published
+        ? "Published · " + entry.channel + " · " + entry.packageId + " · SHA-256 " + entry.sha256.slice(0, 12) + "…"
+        : "Pending · " + entry.channel + " · " + entry.packageId + " · no download yet"));
+      if (entry.notes) details.append(element("small", "", entry.notes));
       card.append(details);
-      card.append(makeAction(release.status === "tester" ? "Download tester APK" : (release.platform === "android" || !release.platform ? "Download Android APK" : "Download " + String(release.platform).toUpperCase() + " build"), release.downloadUrl, "store-action store-action-primary"));
+      if (published) {
+        card.append(makeAction("Download Android APK", entry.downloadUrl, "store-action store-action-primary", true));
+      } else {
+        const pending = element("span", "store-action is-disabled", "Download pending verification");
+        pending.setAttribute("aria-disabled", "true");
+        card.append(pending);
+      }
       target.append(card);
     }
   }
@@ -268,9 +311,9 @@
 
       populateCategoryFilter(state.projects);
       renderProjects();
-      renderReleases(state.config.releasesEndpoint
-        ? await readJson(trustedEndpoint(state.config.releasesEndpoint)).then((data) => data.releases || [])
-        : state.catalogue.releases || []);
+      renderReleases(await readJson("assets/release-manifest.json")
+        .then((data) => data.entries || [])
+        .catch(() => []));
       renderUpdates(state.config.updatesEndpoint
         ? await readJson(trustedEndpoint(state.config.updatesEndpoint)).then((data) => data.updates || [])
         : state.catalogue.updates || []);
@@ -316,6 +359,15 @@
     }
   }
 
+  for (const button of document.querySelectorAll("[data-release-channel]")) {
+    button.addEventListener("click", () => {
+      state.releaseChannel = button.getAttribute("data-release-channel") || "all";
+      for (const other of document.querySelectorAll("[data-release-channel]")) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      renderReleases();
+    });
+  }
   byId("project-search")?.addEventListener("input", renderProjects);
   byId("project-category")?.addEventListener("change", renderProjects);
   bootstrap();

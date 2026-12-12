@@ -20,18 +20,20 @@
     },
     {
       "id": "signed-downloads",
-      "title": "Signed-download pipeline: release manifest -> SHA-256 checksum -> catalogue; no download without checksum",
-      "status": "planned"
+      "title": "Signed-download pipeline source: release manifest (assets/release-manifest.json) -> validator -> manifest-driven catalogue UI; pending=no-download, published requires URL+SHA-256+signing hash+versionCode. Owner still builds/signs/publishes each APK",
+      "status": "done",
+      "evidence": "scripts/validate-release-manifest.mjs + scripts/release-manifest.test.mjs (6 tests) + check:release-manifest in check:all; 4 canonical entries pending, 0 published"
     },
     {
       "id": "release-channels",
-      "title": "Tester/stable release channels + release index automation",
-      "status": "planned"
+      "title": "Tester/stable channels in manifest + accessible channel filter in Downloads UI (done source-side); release index automation / owner publishing still pending",
+      "status": "active"
     },
     {
       "id": "catalogue-accuracy",
-      "title": "Catalogue pins canonical package IDs/versions; pending entries stay no-download until signed APKs exist",
-      "status": "active"
+      "title": "Catalogue + manifest pin canonical package IDs/versions and cross-check each other; pending entries stay no-download until signed APKs exist",
+      "status": "done",
+      "evidence": "validate-release-manifest cross-checks catalogue package/version/versionCode/download; check:identity-catalogue + check:catalogue pass locally"
     }
   ],
   "decisions": {

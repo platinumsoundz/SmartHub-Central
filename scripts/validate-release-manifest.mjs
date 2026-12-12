@@ -1,0 +1,90 @@
+// Release-manifest catalogue validation (roadmap: signed-downloads).
+// Pending = no-download (all integrity fields null). Published requires an
+// HTTPS download URL on Central's GitHub Releases or an allow-listed origin,
+// a SHA-256, a signing-certificate SHA-256 and a positive versionCode.
+// Cross-checks the public catalogue so manifest and catalogue cannot drift.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+export const CANONICAL_APPS = {
+  sanctuary: "com.thesanctuary.app",
+  guild: "com.theguild.app",
+  "platinum-studio": "com.platinumstudio.app",
+  smarthub: "com.smarthub.app",
+};
+const LEGACY_IDS = ["com.guildsanctuary.app", "com.platinumsoundz.guild",
+  "com.platinumsoundz.platinumstudio", "org.eu.smartecohub.app"];
+const HEX64 = /^[a-f0-9]{64}$/;
+
+export function validateReleaseManifest(manifest, catalogue, runtime) {
+  assert.equal(manifest.schema, "central-release-manifest/v1", "manifest schema must be central-release-manifest/v1");
+  assert.ok(Array.isArray(manifest.entries) && manifest.entries.length > 0, "manifest entries must be a non-empty array");
+  assert.ok(!LEGACY_IDS.some((id) => JSON.stringify(manifest).includes(id)), "manifest must not carry a legacy package ID");
+  const seen = new Set();
+  const byId = new Map((catalogue?.projects ?? []).map((p) => [p.id, p]));
+  for (const entry of manifest.entries) {
+    const label = `${entry.app}/${entry.channel}`;
+    assert.equal(entry.schema, "central-release/v1", `${label}: entry schema`);
+    assert.ok(entry.app in CANONICAL_APPS, `${label}: unknown app`);
+    assert.equal(entry.packageId, CANONICAL_APPS[entry.app], `${label}: packageId must be the canonical ID`);
+    assert.match(entry.versionName ?? "", /^[0-9]+\.[0-9]+\.[0-9]+$/, `${label}: versionName must be semver-like`);
+    assert.ok(["tester", "stable"].includes(entry.channel), `${label}: channel must be tester or stable`);
+    assert.ok(["pending", "published"].includes(entry.status), `${label}: status must be pending or published`);
+    assert.ok(!seen.has(label), `${label}: duplicate app+channel entry`);
+    seen.add(label);
+    if (entry.status === "pending") {
+      assert.equal(entry.downloadUrl, null, `${label}: pending is no-download (downloadUrl must be null)`);
+      assert.equal(entry.sha256, null, `${label}: pending sha256 must be null, never invented`);
+      assert.equal(entry.signingCertificateSha256 ?? null, null, `${label}: pending signing certificate must be null`);
+      assert.ok(entry.versionCode === null || (Number.isInteger(entry.versionCode) && entry.versionCode >= 1),
+        `${label}: pending versionCode is null (unasserted) or a positive integer`);
+    } else {
+      assert.ok(Number.isInteger(entry.versionCode) && entry.versionCode >= 1, `${label}: published requires a positive versionCode`);
+      assert.match(entry.sha256 ?? "", HEX64, `${label}: published requires a SHA-256`);
+      assert.match(entry.signingCertificateSha256 ?? "", HEX64, `${label}: published requires a signing-certificate SHA-256`);
+      const url = new URL(entry.downloadUrl);
+      assert.equal(url.protocol, "https:", `${label}: published download must use HTTPS`);
+      const centralHosted = url.origin === "https://github.com" &&
+        url.pathname.startsWith("/platinumsoundz/SmartHub-Central/releases/download/");
+      assert.ok(centralHosted || (runtime?.trustedOrigins ?? []).includes(url.origin),
+        `${label}: published download must be Central-hosted or on an allow-listed origin`);
+    }
+    // Catalogue cross-check where the app is publicly listed: package,
+    // version and (when asserted) versionCode must agree; a published
+    // manifest entry must match an available catalogue download exactly.
+    const project = byId.get(entry.app);
+    if (project?.android?.packageId) {
+      assert.equal(entry.packageId, project.android.packageId, `${label}: packageId must match catalogue`);
+      if (entry.channel === "stable") {
+        assert.equal(entry.versionName, project.android.version, `${label}: version must match catalogue latest`);
+        if (entry.versionCode !== null && project.android.versionCode !== null) {
+          assert.equal(entry.versionCode, project.android.versionCode, `${label}: versionCode must match catalogue`);
+        }
+        if (entry.status === "published") {
+          assert.equal(project.android.releaseStatus, "available", `${label}: published requires catalogue available`);
+          assert.equal(entry.downloadUrl, project.android.downloadUrl, `${label}: downloadUrl must match catalogue`);
+          assert.equal(entry.sha256, project.android.sha256, `${label}: sha256 must match catalogue`);
+        } else {
+          assert.notEqual(project.android.releaseStatus, "available", `${label}: pending must not be catalogue-available`);
+          assert.equal(project.android.downloadUrl, null, `${label}: pending catalogue download must be null`);
+        }
+      }
+    }
+  }
+  for (const app of Object.keys(CANONICAL_APPS)) {
+    assert.ok(manifest.entries.some((e) => e.app === app && e.channel === "stable"),
+      `manifest must carry a stable entry for ${app}`);
+  }
+  return manifest.entries;
+}
+
+if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+  const readJson = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+  const entries = validateReleaseManifest(
+    readJson("../assets/release-manifest.json"),
+    readJson("../assets/catalogue.json"),
+    readJson("../assets/runtime-config.json"),
+  );
+  const published = entries.filter((e) => e.status === "published").length;
+  console.log(`check:release-manifest passed (${entries.length} entries, ${published} published, ${entries.length - published} pending no-download)`);
+}

@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { validateReleaseManifest } from "./validate-release-manifest.mjs";
+
+const readJson = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const manifest = readJson("../assets/release-manifest.json");
+const catalogue = readJson("../assets/catalogue.json");
+const runtime = readJson("../assets/runtime-config.json");
+const clone = (v) => JSON.parse(JSON.stringify(v));
+
+test("current manifest: canonical apps, all pending, no downloads", () => {
+  const entries = validateReleaseManifest(clone(manifest), clone(catalogue), clone(runtime));
+  assert.equal(entries.length, 4);
+  assert.ok(entries.every((e) => e.status === "pending" && e.downloadUrl === null && e.sha256 === null));
+});
+
+test("pending entry with a download URL is rejected", () => {
+  const fixture = clone(manifest);
+  fixture.entries[0].downloadUrl = "https://github.com/platinumsoundz/SmartHub-Central/releases/download/v1/app.apk";
+  assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /pending is no-download/);
+});
+
+test("published entry without SHA-256 is rejected", () => {
+  const fixture = clone(manifest);
+  Object.assign(fixture.entries[0], { status: "published", sha256: null,
+    signingCertificateSha256: "b".repeat(64),
+    downloadUrl: "https://github.com/platinumsoundz/SmartHub-Central/releases/download/v1/app.apk" });
+  assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /published requires a SHA-256/);
+});
+
+test("published entry on an untrusted origin is rejected", () => {
+  const fixture = clone(manifest);
+  Object.assign(fixture.entries[0], { status: "published", sha256: "a".repeat(64),
+    signingCertificateSha256: "b".repeat(64), downloadUrl: "https://example.invalid/app.apk" });
+  assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /Central-hosted or on an allow-listed origin/);
+});
+
+test("legacy package ID and duplicate app+channel are rejected", () => {
+  const legacy = clone(manifest);
+  legacy.entries[0].packageId = "com.guildsanctuary.app";
+  assert.throws(() => validateReleaseManifest(legacy, clone(catalogue), clone(runtime)), /legacy package ID|canonical/);
+  const dup = clone(manifest);
+  dup.entries.push(clone(dup.entries[0]));
+  assert.throws(() => validateReleaseManifest(dup, clone(catalogue), clone(runtime)), /duplicate/);
+});
+
+test("manifest/catalogue version drift is rejected", () => {
+  const fixture = clone(manifest);
+  fixture.entries.find((e) => e.app === "guild").versionName = "9.9.9";
+  assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /version must match catalogue/);
+});

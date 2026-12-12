@@ -134,7 +134,9 @@ test("release and update content is not a live region; summaries announce instea
   assert.match(index, /id="release-status" role="status" aria-live="polite"/);
   assert.match(index, /id="updates-status" role="status" aria-live="polite"/);
   assert.match(appJs, /setStatus\("release-status", "No approved public releases listed yet\."\)/);
-  assert.match(appJs, /" downloads"\) \+ " listed\."/);
+  assert.match(appJs, /" downloads"\) \+ " available\."/);
+  assert.match(index, /data-release-channel="stable" aria-pressed="false"/);
+  assert.match(index, /role="group" aria-label="Filter releases by channel"/);
   assert.match(appJs, /setStatus\("updates-status", "Project updates are not connected yet\."\)/);
   assert.match(appJs, /" project updates"\) \+ " listed\."/);
 });

@@ -9,8 +9,9 @@ if (data.schema !== 'ecosystem-roadmap/v1') fail.push('schema');
 if (!data.repo || !data.role) fail.push('repo/role');
 if (!Array.isArray(data.items) || data.items.length < 3) fail.push('items>=3');
 for (const it of data.items ?? []) {
-  if (!it.id || !it.title || !['active','planned','gated','owner-gated'].includes(it.status)) fail.push(`item ${it.id}`);
+  if (!it.id || !it.title || !['active','planned','gated','owner-gated','done'].includes(it.status)) fail.push(`item ${it.id}`);
   if (!md.includes(it.id)) fail.push(`ROADMAP.md missing ${it.id}`);
+  if (it.status === 'done' && !it.evidence) fail.push(`done item ${it.id} needs evidence`);
 }
 if (data.packageId && !md.includes(data.packageId)) fail.push('packageId not in ROADMAP.md');
 for (const legacy of data.legacyIds ?? []) {
