@@ -11,7 +11,8 @@ test("only manifest public projects are exposed in the catalogue (C3)", () => {
   assert.equal(catalogue.sourceStatus, "reviewed-manifest-snapshot");
   assert.equal(catalogue.authoritative, false);
   const guild = catalogue.projects.find((project) => project.id === "guild");
-  assert.equal(guild.accessTier, "basic");
+  assert.ok(!("accessTier" in guild));
+  assert.equal(catalogue.publicScope.status, "public-only");
   assert.equal(guild.web.status, "preview");
   assert.equal(guild.android.packageId, "com.theguild.app");
   assert.equal(guild.android.releaseStatus, "pending");
@@ -35,20 +36,18 @@ test("verified Sanctuary website opens externally and embedding remains disabled
   assert.equal(web.embedAllowed, false);
 });
 
-test("developer catalogue stays unavailable until trusted entitlements are connected", () => {
-  assert.equal(catalogue.developerCatalogue.status, "not-connected");
-  assert.equal(runtime.entitlementsEndpoint, null);
+test("private and account-specific catalogue data is excluded from the public projection", () => {
+  assert.equal(catalogue.publicScope.status, "public-only");
+  assert.ok(!("developerCatalogue" in catalogue));
+  assert.ok(catalogue.projects.every((project) => !("accessTier" in project)));
+  assert.deepEqual(Object.keys(runtime).sort(), ["environment", "trustedOrigins"]);
+  assert.equal(runtime.environment, "anonymous-public-catalogue");
 });
 
-test("auth handoff is exact and no catalogue, release or update endpoint is guessed", () => {
-  for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint"]) {
-    assert.equal(runtime[key], null);
-  }
-  assert.equal(runtime.signInUrl, "https://smarthub-central.vercel.app/login");
-  assert.equal(runtime.registerUrl, "https://smarthub-central.vercel.app/register");
-  assert.ok(runtime.trustedOrigins.includes("https://smarthub-central.vercel.app"));
+test("public runtime uses exact origins but no auth or remote API endpoints", () => {
   assert.ok(runtime.trustedOrigins.includes("https://sanctuary-home.vercel.app"));
   assert.ok(runtime.trustedOrigins.includes("https://smarthub-central-v1.pages.dev"));
+  assert.ok(!("signInUrl" in runtime) && !("registerUrl" in runtime));
 });
 
 test("the catalogue models independent PWA, Android, iOS and desktop distribution", () => {
