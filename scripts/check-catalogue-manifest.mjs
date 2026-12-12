@@ -1,6 +1,6 @@
 // Batch C3 conformance: catalogue.json must match the committed SmartHub
 // manifest (provenance + public fields), carry no non-public fields, omit
-// developer-only projects, and preserve the Sanctuary tester record.
+// developer-only projects, and keep Sanctuary Android pending/public-only.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { applyManifest } from "./sync-catalogue-manifest.mjs";
@@ -50,12 +50,15 @@ assert.equal(guild.android.packageId, null, "Guild package ID is parked and must
 const basicIds = catalogue.projects.filter((project) => project.accessTier === "basic").map((project) => project.id).sort();
 assert.deepEqual(basicIds, ["guild", "sanctuary"], "basic tier must mirror Sanctuary + Guild");
 
-// Sanctuary tester record preserved (Ashley decision pending; untouched).
+// Sanctuary Android: tester/debug build withdrawn (Ash-authorized,
+// 2026-12-12). Public standalone package pending a signed, verified APK;
+// no tester record may be re-advertised.
 const sanctuary = catalogue.projects.find((project) => project.id === "sanctuary");
-assert.equal(sanctuary.android.distributionChannel, "owner-tester");
-assert.equal(sanctuary.android.debugSigned, true);
-assert.equal(catalogue.releases.length, 1, "tester release record must be preserved");
-assert.equal(catalogue.releases[0].projectId, "sanctuary");
-assert.equal(catalogue.releases[0].sha256, sanctuary.android.sha256);
+assert.equal(sanctuary.android.packageId, "com.thesanctuary.app");
+assert.equal(sanctuary.android.releaseStatus, "pending");
+assert.equal(sanctuary.android.distributionChannel, "public");
+assert.equal(sanctuary.android.debugSigned, false);
+assert.equal(sanctuary.android.downloadUrl, null);
+assert.deepEqual(catalogue.releases, [], "no APK release is advertised until a signed public build is verified");
 
-console.log("Central catalogue manifest checks passed: " + ids.length + " public project(s) from SmartHub " + manifest.sourceCommit.slice(0, 7) + "; tester record preserved.");
+console.log("Central catalogue manifest checks passed: " + ids.length + " public project(s) from SmartHub " + manifest.sourceCommit.slice(0, 7) + "; Sanctuary Android pending public-only.");

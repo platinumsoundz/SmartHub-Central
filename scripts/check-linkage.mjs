@@ -29,6 +29,6 @@ for (const header of ["Content-Security-Policy:", "frame-ancestors 'none'", "X-C
 // Governance boundary is recorded for contributors/agents.
 assert.match(agents, /never receives passwords, sessions, or/);
 assert.match(agents, /smarthub-central-v1\.pages\.dev/);
-assert.match(agents, /pending Ashley's decision/);
+assert.match(agents, /withdrawn from the catalogue on 2026-12-12/);
 
 console.log("Central linkage checks passed: SmartHub auth handoff, headers, governance.");

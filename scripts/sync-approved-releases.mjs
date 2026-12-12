@@ -6,9 +6,9 @@ import { execFileSync } from 'node:child_process';
 
 const REPOSITORY = process.env.GITHUB_REPOSITORY || 'platinumsoundz/SmartHub-Central';
 const PROJECTS = new Map([
-  ['sanctuary', { name: 'The Sanctuary', packageId: 'com.guildsanctuary.app' }],
+  ['sanctuary', { name: 'The Sanctuary', packageId: 'com.thesanctuary.app' }],
   ['smarthub', { name: 'SmartHub', packageId: 'org.eu.smartecohub.app' }],
-  ['guild', { name: 'The Guild', packageId: 'com.platinumsoundz.guild' }],
+  ['guild', { name: 'The Guild', packageId: 'com.theguild.app' }],
   ['platinum-studio', { name: 'Platinum Studio', packageId: 'com.platinumsoundz.platinumstudio' }],
 ]);
 const apiHeaders = {
