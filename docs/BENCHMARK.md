@@ -75,3 +75,10 @@ benchmark pass after round 3.
   https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
 - Source assertions are regression guards, not a penetration test or a
   complete WCAG conformance audit.
+
+
+## Security response headers and accessibility targets (2026-12-12)
+
+- OWASP secure-header practice: keep Content Security Policy restrictive (self-hosted scripts/styles, no unsafe-inline/eval, no wildcard sources, frame-ancestors none); add same-origin Cross-Origin-Resource-Policy and disable legacy cross-domain policy files. Apply the same policy to root and /v1. References: OWASP Secure Headers Project https://owasp.org/www-project-secure-headers/ ; OWASP CSP Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+- WCAG 2.2 AA target sizing: 24×24 CSS px minimum under SC 2.5.8; Central uses 44px minimum for primary buttons/footer links and 140px bottom scroll padding. References: W3C WCAG 2.2 SC 2.5.8 https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html ; SC 2.4.11 https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
+- Source assertions are regression guards, not a penetration test or complete WCAG conformance audit.
