@@ -76,7 +76,7 @@
       "id": "accessibility-audit-evidence",
       "title": "Human WCAG review checklist, keyboard walkthrough evidence and reproducible contrast/responsive checks; no conformance claim without audit",
       "status": "active",
-      "evidence": "Issue #47; scripts/accessibility-contrast-audit.mjs and scripts/accessibility-contrast-audit.test.mjs; npm run check:accessibility-audit. Six opaque token pairs pass AA by calculation. Human WCAG, keyboard, screen-reader, gradient/alpha and responsive device review remain outstanding."
+      "evidence": "Issue #47; scripts/check-accessibility.mjs and scripts/check-accessibility.test.mjs cover static names, alt, lang, heading progression, focus, responsive markers and root/V1 CSS token contrast; docs/ACCESSIBILITY_AUDIT_EVIDENCE.md records WCAG 2.2 checklist and keyboard walkthrough. Human evidence remains UNVERIFIED; no conformance claim. Separate six-pair report: scripts/accessibility-contrast-audit.mjs."
     },
     {
       "id": "release-evidence-ingestion",

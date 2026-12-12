@@ -56,3 +56,6 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 
 
 - `accessibility-audit-evidence` (active, source; issue #47): `scripts/accessibility-contrast-audit.mjs` parses actual `assets/styles.css` root tokens and calculates six explicit contrast pairs; `scripts/accessibility-contrast-audit.test.mjs` covers token parsing, luminance, ratio and limitations. `npm run check:accessibility-audit` is registered in `check:all`. Human WCAG, keyboard, screen-reader and responsive device review remain outstanding.
+
+
+- `accessibility-audit-evidence` (expanded, issue #47): adds `scripts/check-accessibility.mjs` and mutation tests for static interactive names, image alternatives, document language, heading progression, visible focus, responsive breakpoints/viewport and CSS token contrast across root and V1 surfaces. `docs/ACCESSIBILITY_AUDIT_EVIDENCE.md` records WCAG 2.2 review criteria and keyboard walkthrough. Human keyboard, screen-reader, rendered contrast and responsive checks remain UNVERIFIED; no conformance claim.
