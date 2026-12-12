@@ -1,4 +1,4 @@
-// Batch C3: regenerate assets/catalogue.json from the reviewed public
+// Public projection: regenerate assets/catalogue.json from the reviewed public
 // manifest exported by SmartHub (assets/central-catalogue-manifest.json,
 // copied from SmartHub docs/central-catalogue-manifest.json by PR).
 //
