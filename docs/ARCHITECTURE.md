@@ -1,15 +1,17 @@
 # SmartHub Central architecture
 
-## Purpose
+## Purpose and identity boundary
 
-SmartHub Central is an anonymous public presentation and verified-download site. It publishes reviewed public project summaries, external public destinations, release information and approved downloads. It is not an application backend, identity provider, account portal or authorization service.
+Central is an anonymous public presentation and verified-download site. It publishes reviewed public project summaries, external public destinations, release information and approved downloads. It is not an application backend, identity provider, account portal or authorization service.
+
+Central never authenticates visitors, offers sign-in or registration, creates sessions, receives tokens, reads account data, requests entitlements or makes authorization decisions. SmartHub remains a separate identity authority and Central does not integrate with it.
 
 ## Ownership boundaries
 
 | Capability | Owner |
 |---|---|
 | Anonymous public landing page, catalogue presentation and navigation | SmartHub Central |
-| Identity, registration, sign-in, sessions and entitlements | SmartHub (separate; no Central integration) |
+| Identity, registration, sign-in, sessions and entitlements | SmartHub, separate and not integrated with Central |
 | Project-specific records, permissions and operations | The relevant project/service |
 | Build and signing of each application | The relevant project's controlled release process |
 | Approval and publication of public release metadata | Owner-approved release process |
@@ -24,6 +26,18 @@ SmartHub Central is an anonymous public presentation and verified-download site.
 5. A download link appears only for a published release with complete verified integrity metadata.
 6. Pending entries remain visible as pending and have no download URL or integrity values.
 
+## Catalogue provenance and freshness
+
+The public catalogue is a reviewed static projection, not a live API and not an authority. It records the exact SmartHub source repository, 40-character source commit, manifest schema/path and generated timestamp. The source validator rejects missing/invalid provenance, snapshots older than seven days and timestamps more than five minutes in the future. A stale snapshot must be refreshed through a reviewed source change; Central must not fetch identity or account APIs to refresh it.
+
+## Public link integrity
+
+Every project launch URL must use HTTPS and an exact origin in `assets/runtime-config.json`. Links are external-only and embedding remains disabled. Preview entries must carry a preview flag and an explicit preview/test/beta label. Destination validation is offline and deterministic; do not probe remote links during tests or runtime. Do not follow or silently trust arbitrary redirects.
+
+## Accessibility quality contracts
+
+Automated source tests cover landmarks, heading order, skip navigation, keyboard menu operation, visible focus, minimum target sizes, reduced motion, named controls, concise live-region announcements, contrast token pairs and narrow viewport reflow. These are regression guards, not a complete WCAG conformance claim. A separate human audit remains planned.
+
 ## Security requirements
 
 - No authentication, registration, login handoff, session bridge, token handling, account data, entitlement lookups or identity federation in Central.
@@ -36,18 +50,6 @@ SmartHub Central is an anonymous public presentation and verified-download site.
 - Use exact HTTPS origin allow-lists for external public project destinations; preview launches stay labelled and external.
 - Keep rendering XSS-safe with `textContent`/DOM creation; no untrusted `innerHTML` or `eval`.
 - Source tests are regression guards, not proof of production host configuration, artifact signing or complete WCAG conformance.
-
-## Static public catalogue
-
-The committed manifest is a reviewed public projection, not a live API and not an access grant. The projection omits account tiers, roles, entitlements and user data. The generated catalogue is non-authoritative and contains only approved public presentation fields. Do not add private/developer entries or account-specific visibility rules.
-
-## Delivery stages
-
-1. Anonymous responsive presentation and public catalogue.
-2. Public metadata provenance, schema and link-integrity checks.
-3. Verified release manifest, deterministic release index and honest pending states.
-4. Accessible public discovery and security regression coverage.
-5. Owner-gated production-host confirmation and real signed release publication.
 
 ## Explicit non-goals
 
