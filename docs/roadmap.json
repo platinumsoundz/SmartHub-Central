@@ -69,8 +69,8 @@
     {
       "id": "public-link-change-control",
       "title": "Controlled exact-origin allow-list change review, redirect policy documentation and offline fixture tests",
-      "status": "active",
-      "evidence": "Issue #44; scripts/public-link-change-control.mjs and scripts/public-link-change-control.test.mjs; npm run check:link-change-control. Proposal only: no network requests, redirects followed or runtime-config writes."
+      "status": "done",
+      "evidence": "Issue #44; scripts/public-link-change-control.mjs and scripts/public-link-change-control.test.mjs. Source-only proposal enforces exact review record shape, real RFC3339 calendar timestamp, finite proposal clock, exact HTTPS origins, duplicate/canonical-origin rules and no runtime writes. A ready proposal is still not owner approval or a runtime origin change."
     },
     {
       "id": "accessibility-audit-evidence",
@@ -80,20 +80,20 @@
     },
     {
       "id": "release-evidence-ingestion",
-      "title": "Auditable source-only import of real owner-approved signed release evidence; binary publication remains owner-gated",
-      "status": "active",
-      "evidence": "Issue #51; scripts/validate-release-manifest.mjs and scripts/release-manifest.test.mjs require exact GitHub Release tag, APK asset filename, full source commit SHA, owner-approval issue/PR reference and UTC verification timestamp for published entries. Pending entries keep all provenance null; no network or binary verification is claimed."
+      "title": "Source-only release manifest ingestion and provenance validator (actual signed release evidence remains separately owner-gated)",
+      "status": "done",
+      "evidence": "Issue #51; scripts/validate-release-manifest.mjs and scripts/release-manifest.test.mjs. Validates pending no-download nulls, exact release tag/asset/source SHA/owner issue-PR reference, strict UTC/date values, URL credential/query/fragment rejection, supersedes ordering, shared channel metadata and catalogue parity. No network or binary signature verification is claimed."
     },
     {
       "id": "catalogue-snapshot-diff-download-guard",
       "title": "Deterministic added/removed/changed classification between reviewed public snapshots with fail-closed download-integrity and provenance regression guard (source; no binaries)",
-      "status": "active",
+      "status": "done",
       "evidence": "Issue #55; scripts/catalogue-snapshot-diff.mjs, report CLI, mutation tests and check:snapshot-diff. Central remains anonymous-only; no release is published and no checksum, source origin or provenance is invented."
     },
     {
       "id": "public-link-redirect-fixture-guard",
       "title": "Offline exact-origin public-link fixture guard rejects redirect and open-redirect URL forms; anonymous-only, no network or runtime allow-list mutation",
-      "status": "active",
+      "status": "done",
       "evidence": "Issue #57; scripts/public-link-redirect-fixtures.mjs and mutation tests. Extends existing issue #44 allow-list change-control proposal with target URL admission fixtures; no redirects are followed."
     },
     {
@@ -101,6 +101,18 @@
       "title": "Anonymous-safe reviewed catalogue snapshot freshness banner; seven-day rule, invalid/missing dates and exact-origin-only external links",
       "status": "done",
       "evidence": "Issue #59; assets/catalogue-snapshot-staleness.mjs; scripts/check-catalogue-snapshot-staleness.mjs; scripts/catalogue-snapshot-staleness.test.mjs; docs/CATALOGUE_SNAPSHOT_STALENESS_BENCHMARK.md. Pure source contract; Central remains anonymous-only, no auth/account data, no publication or runtime hosting changes."
+    },
+    {
+      "id": "public-link-owner-approved-origin-change",
+      "title": "Actual public-link allow-list change after independent owner approval and destination/redirect verification",
+      "status": "owner-gated",
+      "evidence": "Source proposal and offline redirect fixtures are complete. This gate covers only the external owner decision and later runtime-config change; no current origin list is changed."
+    },
+    {
+      "id": "release-evidence-owner-approved-publication",
+      "title": "Ingest real owner-approved signed APK release evidence and publish matching public catalogue entry",
+      "status": "owner-gated",
+      "evidence": "Source validator is complete. Requires real signed release binaries, GitHub Release asset/tag, exact source commit, verified certificate SHA-256, owner approval reference, UTC verification and catalogue parity. No evidence or publication is fabricated."
     }
   ],
   "decisions": {
