@@ -1,74 +1,85 @@
 {
   "schema": "ecosystem-roadmap/v1",
   "repo": "SmartHub-Central",
-  "role": "Public front door: anonymous presentation/discovery and approved signed downloads only. Never auth, tokens, or identity.",
+  "role": "Anonymous public presentation and verified-download site only; no authentication, sessions, tokens, account data, entitlements or competing identity authority.",
   "packageId": null,
   "version": null,
   "legacyIds": [],
   "phases": [
-    "go-live-foundations",
-    "identity-federation",
-    "downloads-releases",
-    "product-depth",
-    "quality"
+    "anonymous-public-presentation",
+    "public-catalogue-integrity",
+    "verified-downloads-releases",
+    "quality-resilience",
+    "owner-gated-operations"
   ],
   "items": [
     {
+      "id": "anonymous-boundary",
+      "title": "Anonymous-only runtime and public presentation boundary; remove credentials, account UI, entitlement hooks and account-tier metadata",
+      "status": "active",
+      "evidence": "Issue #38 and branch work/38-central-anonymous-public-boundary; pending Muse review and local verification"
+    },
+    {
       "id": "production-branch",
-      "title": "Cloudflare production branch = main (owner); remove legacy tester binaries/v1 card",
+      "title": "Owner confirms Cloudflare Pages production branch and root directory; no provider changes by Central development",
       "status": "owner-gated"
     },
     {
       "id": "signed-downloads",
-      "title": "Signed-download pipeline source: release manifest (assets/release-manifest.json) -> validator -> manifest-driven catalogue UI; pending=no-download, published requires URL+SHA-256+signing hash+versionCode. Owner still builds/signs/publishes each APK",
+      "title": "Release manifest, strict validator and manifest-driven downloads; pending entries remain no-download, published requires URL, file SHA-256, signing certificate SHA-256 and versionCode",
       "status": "done",
-      "evidence": "scripts/validate-release-manifest.mjs + scripts/release-manifest.test.mjs (6 tests) + check:release-manifest in check:all; 4 canonical entries pending, 0 published"
-    },
-    {
-      "id": "release-channels",
-      "title": "Tester/stable channels in manifest + accessible channel filter, channel legend/metadata and release history in Downloads UI + generated release index (done source-side); owner publishing still pending",
-      "status": "active"
-    },
-    {
-      "id": "catalogue-accuracy",
-      "title": "Catalogue + manifest pin canonical package IDs/versions and cross-check each other; pending entries stay no-download until signed APKs exist",
-      "status": "done",
-      "evidence": "validate-release-manifest cross-checks catalogue package/version/versionCode/download; check:identity-catalogue + check:catalogue pass locally"
+      "evidence": "scripts/validate-release-manifest.mjs and scripts/release-manifest.test.mjs; four stable app entries currently pending, zero published"
     },
     {
       "id": "release-index",
-      "title": "Generated release index: deterministic assets/release-index.json derived from authoritative manifest, drift check in check:all; pending omits download fields, published requires URL+SHA-256+signing+versionCode. Owner still builds/signs/publishes each APK",
+      "title": "Deterministic release index generated from authoritative manifest and drift-checked; pending entries omit download fields",
       "status": "done",
-      "evidence": "scripts/release-index.mjs + scripts/check-release-index.mjs + scripts/release-index.test.mjs (4 tests pass locally); index generated from manifest, 4 pending, 0 published"
+      "evidence": "scripts/release-index.mjs, scripts/check-release-index.mjs and scripts/release-index.test.mjs; four pending, zero downloadable"
     },
     {
       "id": "catalogue-release-history",
-      "title": "Release history + channel metadata source: manifest channels/releasedAt/supersedes (pending null, never invented), shared assets/release-history.mjs derivation with pending blockers, Downloads history + channel legend, catalogue clear-search/filters; pending stays no-download, owner still builds/signs/publishes",
+      "title": "Release history, channel metadata, pending blockers, catalogue filters and clear-search",
       "status": "done",
-      "evidence": "assets/release-history.mjs + scripts/release-history.test.mjs (6 tests) in npm test; validator enforces channel metadata/history uniqueness; release index carries channelLabel/releasedAt/supersedes"
+      "evidence": "assets/release-history.mjs and scripts/release-history.test.mjs; pending dates remain null"
     },
     {
       "id": "release-readiness-guidance",
-      "title": "Release readiness + verify-before-install guidance source: shared assets/release-readiness.mjs ordered checklist/next owner step per entry, hash-verification guidance only for integrity-complete published entries (pending explicit no-download, tester warning kept), Downloads readiness status + per-card guidance, accessible catalogue sort (name/download-ready/category); benchmark notes vs OWASP MAS/Android signing/WCAG 2.2 in docs/BENCHMARK.md. Owner still builds/signs/publishes",
+      "title": "Ordered release-readiness guidance and verify-before-install instructions only for integrity-complete published entries",
       "status": "done",
-      "evidence": "assets/release-readiness.mjs + scripts/release-readiness.test.mjs (7 tests) in npm test; docs/BENCHMARK.md; 4 pending 0 downloadable"
+      "evidence": "assets/release-readiness.mjs and scripts/release-readiness.test.mjs"
     },
     {
       "id": "benchmark-headers-a11y",
-      "title": "Benchmark response-header hardening and accessible focus/target sizing (source)",
+      "title": "Security response-header source contracts and accessible focus/target sizing",
       "status": "done",
-      "evidence": "scripts/security-headers.test.mjs and scripts/accessibility.test.mjs; root and v1 headers matched; 44px button/footer links; 140px scroll padding; docs/BENCHMARK.md OWASP/WCAG 2.2 references"
+      "evidence": "scripts/security-headers.test.mjs, scripts/accessibility.test.mjs and docs/BENCHMARK.md; host delivery and full WCAG audit remain unverified"
     },
     {
-      "id": "benchmark-headers-a11y",
-      "title": "Benchmark response-header hardening and accessible focus/target sizing (source)",
-      "status": "done",
-      "evidence": "scripts/security-headers.test.mjs and scripts/accessibility.test.mjs; root and v1 headers matched; 44px button/footer links; 140px scroll padding; docs/BENCHMARK.md OWASP/WCAG 2.2 references"
+      "id": "catalogue-provenance-freshness",
+      "title": "Deterministic freshness and age contract for the reviewed public catalogue snapshot; no live account or identity API",
+      "status": "planned"
+    },
+    {
+      "id": "public-link-integrity",
+      "title": "Exact-origin HTTPS validation for public project links and external preview labelling",
+      "status": "planned"
+    },
+    {
+      "id": "release-evidence-ingestion",
+      "title": "Auditable source-only import of real owner-approved signed release evidence; binary publication remains owner-gated",
+      "status": "owner-gated"
+    },
+    {
+      "id": "accessibility-runtime-audit",
+      "title": "Automated keyboard, focus visibility, contrast and narrow-viewport regression coverage",
+      "status": "planned"
     }
   ],
   "decisions": {
-    "stripe": "live ASAP in source, fail-closed without live keys; owner dashboard/webhook to actually go live",
-    "registration": "open in source defaults; owner DB/Auth flips to actually open",
-    "games": "other agent lane; no game development here"
+    "identity": "Central has no identity role; SmartHub remains separate and is not integrated by Central",
+    "catalogue": "anonymous public presentation snapshot only; no account tiers or entitlements",
+    "downloads": "only real approved signed artefacts with complete integrity evidence; pending means no download",
+    "games": "out of scope; another agent lane",
+    "operations": "source-only; no deployments, migrations, secrets or live activation"
   }
 }
