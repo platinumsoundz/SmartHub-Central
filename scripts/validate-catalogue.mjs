@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const catalogue = readJson("../assets/catalogue.json");
-const runtime = readJson("../assets/runtime-config.json");
+
+export function validateCatalogue(catalogue, runtime) {
 
 assert.equal(catalogue.schemaVersion, 1, "catalogue schema version must be supported");
 assert.equal(catalogue.sourceStatus, "bootstrap-only", "the local catalogue must identify itself as a bootstrap snapshot");
@@ -24,6 +24,17 @@ const validateTrustedHttps = (value, label) => {
   const url = new URL(value);
   assert.equal(url.protocol, "https:", label + " must use HTTPS");
   assert.ok(runtime.trustedOrigins.includes(url.origin), label + " origin must be allow-listed");
+};
+// Central-hosted distribution (owner decision, 2026-12-12): approved APKs are
+// published as SmartHub-Central GitHub Releases. That exact repository path is
+// allowed for APK downloads without allow-listing all of github.com.
+const validateApkDownloadUrl = (value, label) => {
+  const url = new URL(value);
+  assert.equal(url.protocol, "https:", label + " must use HTTPS");
+  const centralHosted = url.origin === "https://github.com" &&
+    url.pathname.startsWith("/platinumsoundz/SmartHub-Central/releases/download/");
+  assert.ok(centralHosted || runtime.trustedOrigins.includes(url.origin),
+    label + " must be Central-hosted or on an allow-listed origin");
 };
 for (const project of catalogue.projects) {
   assert.match(project.id, /^[a-z0-9][a-z0-9-]*$/, "project IDs must be stable URL-safe identifiers");
@@ -47,7 +58,7 @@ for (const project of catalogue.projects) {
     assert.ok(project.android.version && Number.isInteger(project.android.versionCode) && project.android.versionCode > 0);
     assert.match(project.android.sha256 ?? "", /^[a-f0-9]{64}$/i, "APK SHA-256 must be present");
     assert.match(project.android.signingCertificateSha256 ?? "", /^[a-f0-9]{64}$/i, "signing certificate fingerprint must be present");
-    validateTrustedHttps(project.android.downloadUrl, "APK download");
+    validateApkDownloadUrl(project.android.downloadUrl, "APK download");
   }
   for (const [channel, statusKey, urlKey] of [["pwa", "status", "url"], ["ios", "status", "storeUrl"], ["desktop", "status", "downloadUrl"]]) {
     const entry = project[channel];
@@ -66,7 +77,7 @@ for (const release of catalogue.releases || []) {
   assert.ok(release.projectId && projectsById.has(release.projectId), "release must reference a listed project");
   const project = projectsById.get(release.projectId);
   assert.equal(release.projectName, project.name, "release display name must match its project");
-  validateTrustedHttps(release.downloadUrl, "release download");
+  validateApkDownloadUrl(release.downloadUrl, "release download");
   assert.match(release.sha256 ?? "", /^[a-f0-9]{64}$/i, "release SHA-256 must be present");
   assert.match(release.signingCertificateSha256 ?? "", /^[a-f0-9]{64}$/i, "release signing certificate fingerprint must be present");
   assert.match(release.sourceCommit ?? "", /^[a-f0-9]{40}$/i, "release must identify its exact source commit");
@@ -86,6 +97,14 @@ for (const release of catalogue.releases || []) {
     assert.equal(release.signingCertificateSha256, project.android.signingCertificateSha256, "release signing certificate must match the project's Android listing");
     assert.equal(release.debugSigned, project.android.debugSigned, "release signing status must match the project's Android listing");
     assert.equal(release.channel, project.android.distributionChannel, "release audience must match the project's Android listing");
+    assert.equal(release.sourceCommit, project.android.sourceCommit, "release source commit must match the project's Android listing");
+    assert.equal(release.notes, project.android.notes, "release notes must match the project's Android listing");
+    if (release.artifactSizeBytes !== undefined || project.android.artifactSizeBytes !== undefined) {
+      assert.equal(release.artifactSizeBytes, project.android.artifactSizeBytes, "release artifact size must match the project's Android listing");
+    }
+    if (release.minAndroidSdk !== undefined || project.android.minAndroidSdk !== undefined) {
+      assert.equal(release.minAndroidSdk, project.android.minAndroidSdk, "release minimum Android SDK must match the project's Android listing");
+    }
   }
   if (release.artifactSizeBytes !== undefined) {
     assert.ok(Number.isSafeInteger(release.artifactSizeBytes) && release.artifactSizeBytes > 0, "artifact size must be a positive safe integer");
@@ -95,7 +114,7 @@ for (const release of catalogue.releases || []) {
   }
 }
 
-for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl"]) {
+for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl", "registerUrl"]) {
   const value = runtime[key];
   if (value === null) continue;
   const url = new URL(value);
@@ -103,4 +122,11 @@ for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoin
   assert.ok(runtime.trustedOrigins.includes(url.origin), key + " origin must be allow-listed");
 }
 
-console.log("Central catalogue checks passed: " + catalogue.projects.length + " public project(s); no unverified launch or APK URLs.");
+}
+
+if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+  const catalogue = readJson("../assets/catalogue.json");
+  const runtime = readJson("../assets/runtime-config.json");
+  validateCatalogue(catalogue, runtime);
+  console.log("Central catalogue checks passed: " + catalogue.projects.length + " public project(s); no unverified launch or APK URLs.");
+}

@@ -2,8 +2,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const releaseValidator = readFileSync(new URL("./validate-catalogue.mjs", import.meta.url), "utf8");
-
 const catalogue = JSON.parse(readFileSync(new URL("../assets/catalogue.json", import.meta.url), "utf8"));
 const runtime = JSON.parse(readFileSync(new URL("../assets/runtime-config.json", import.meta.url), "utf8"));
 
@@ -39,10 +37,13 @@ test("developer catalogue stays unavailable until trusted entitlements are conne
   assert.equal(runtime.entitlementsEndpoint, null);
 });
 
-test("no live auth, catalogue, release or update endpoint is guessed", () => {
-  for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl"]) {
+test("auth handoff is exact and no catalogue, release or update endpoint is guessed", () => {
+  for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint"]) {
     assert.equal(runtime[key], null);
   }
+  assert.equal(runtime.signInUrl, "https://smarthub-central.vercel.app/login");
+  assert.equal(runtime.registerUrl, "https://smarthub-central.vercel.app/register");
+  assert.ok(runtime.trustedOrigins.includes("https://smarthub-central.vercel.app"));
   assert.ok(runtime.trustedOrigins.includes("https://sanctuary-home.vercel.app"));
   assert.ok(runtime.trustedOrigins.includes("https://smarthub-central-v1.pages.dev"));
 });
@@ -65,21 +66,116 @@ test("every public project has a unique stable id and Android package id", () =>
   assert.equal(new Set(packageIds).size, packageIds.length);
 });
 
+import { validateCatalogue } from "./validate-catalogue.mjs";
+import { applyVerifiedReleases, buildReleaseRecord, isVerifiableManifest } from "./sync-approved-releases.mjs";
 
-test("release validator binds every APK record to its public project metadata", () => {
-  assert.match(releaseValidator, /release must reference a listed project/);
-  assert.match(releaseValidator, /release display name must match its project/);
-  assert.match(releaseValidator, /release package ID must match the project's Android package/);
-  assert.match(releaseValidator, /release version code must match the project's Android listing/);
-  assert.match(releaseValidator, /release URL must match the project's Android listing/);
-  assert.match(releaseValidator, /release hash must match the project's Android listing/);
-  assert.match(releaseValidator, /release signing certificate must match the project's Android listing/);
+const clone = (value) => JSON.parse(JSON.stringify(value));
+
+test("behavioural: current catalogue passes release cross-checks", () => {
+  assert.doesNotThrow(() => validateCatalogue(clone(catalogue), clone(runtime)));
 });
 
-test("release validator requires source provenance and audience-safe signing status", () => {
-  assert.match(releaseValidator, /release must identify its exact source commit/);
-  assert.match(releaseValidator, /release notes must be present/);
-  assert.match(releaseValidator, /approved public releases must not be debug-signed/);
-  assert.match(releaseValidator, /artifact size must be a positive safe integer/);
-  assert.match(releaseValidator, /minimum Android SDK must be a supported API level/);
+test("behavioural: mismatched release hash is rejected", () => {
+  const fixture = clone(catalogue);
+  fixture.releases[0].sha256 = "0".repeat(64);
+  assert.throws(() => validateCatalogue(fixture, clone(runtime)), /release hash must match/);
+});
+
+test("behavioural: debug-signed release labelled approved is rejected", () => {
+  const fixture = clone(catalogue);
+  fixture.releases[0].status = "approved";
+  fixture.releases[0].channel = "public";
+  fixture.projects[0].android.distributionChannel = "public";
+  assert.throws(() => validateCatalogue(fixture, clone(runtime)), /must not be debug-signed/);
+});
+
+test("behavioural: missing or inexact source commit is rejected", () => {
+  for (const bad of [null, undefined, "abc123", "z".repeat(40)]) {
+    const fixture = clone(catalogue);
+    fixture.releases[0].sourceCommit = bad;
+    fixture.projects[0].android.sourceCommit = bad;
+    assert.throws(() => validateCatalogue(fixture, clone(runtime)), /exact source commit/);
+  }
+});
+
+test("behavioural: release referencing an unlisted project is rejected", () => {
+  const fixture = clone(catalogue);
+  fixture.releases[0].projectId = "not-listed";
+  assert.throws(() => validateCatalogue(fixture, clone(runtime)), /must reference a listed project/);
+});
+
+test("behavioural: channel and notes mismatches against the listing are rejected", () => {
+  const channelFixture = clone(catalogue);
+  channelFixture.releases[0].channel = "public";
+  assert.throws(() => validateCatalogue(channelFixture, clone(runtime)), /release audience must match|owner tester/);
+  const notesFixture = clone(catalogue);
+  notesFixture.releases[0].notes = "Different notes.";
+  assert.throws(() => validateCatalogue(notesFixture, clone(runtime)), /release notes must match/);
+});
+
+test("behavioural: invalid artifact size and minimum SDK are rejected", () => {
+  const sizeFixture = clone(catalogue);
+  sizeFixture.releases[0].artifactSizeBytes = -1;
+  sizeFixture.projects[0].android.artifactSizeBytes = -1;
+  assert.throws(() => validateCatalogue(sizeFixture, clone(runtime)), /artifact size must be a positive safe integer/);
+  const sdkFixture = clone(catalogue);
+  sdkFixture.releases[0].minAndroidSdk = 12;
+  sdkFixture.projects[0].android.minAndroidSdk = 12;
+  assert.throws(() => validateCatalogue(sdkFixture, clone(runtime)), /minimum Android SDK/);
+});
+
+test("behavioural: sync-script output passes the validator (canonical fields)", () => {
+  const manifest = {
+    status: "approved",
+    audience: "public",
+    platform: "android",
+    projectId: "sanctuary",
+    packageId: "com.guildsanctuary.app",
+    apkAssetName: "sanctuary.apk",
+    version: "2.0",
+    versionCode: 2,
+    sha256: "a".repeat(64),
+    signingCertificateSha256: "b".repeat(64),
+    sourceCommit: "c".repeat(40),
+    debugSigned: false,
+    releaseNotes: "Approved public release.",
+    minimumAndroidVersion: 26,
+  };
+  assert.equal(isVerifiableManifest(manifest), true);
+  const record = buildReleaseRecord(
+    manifest,
+    { published_at: "2026-12-12T00:00:00Z", body: "" },
+    { browser_download_url: "https://github.com/platinumsoundz/SmartHub-Central/releases/download/v2.0/sanctuary.apk", size: 123456 },
+    "a".repeat(64),
+    { signingCertificateSha256: "b".repeat(64) },
+  );
+  assert.equal(record.notes, "Approved public release.");
+  assert.equal(record.artifactSizeBytes, 123456);
+  assert.equal(record.minAndroidSdk, 26);
+  assert.equal(record.debugSigned, false);
+  assert.equal("releaseNotes" in record, false);
+  assert.equal("sizeBytes" in record, false);
+  assert.equal("minimumAndroidVersion" in record, false);
+
+  const fixture = clone(catalogue);
+  applyVerifiedReleases(fixture, [record], new Set(["sanctuary"]));
+  assert.equal(fixture.projects[0].android.distributionChannel, "public");
+  assert.equal(fixture.projects[0].android.debugSigned, false);
+  assert.equal(fixture.projects[0].android.notes, record.notes);
+  assert.doesNotThrow(() => validateCatalogue(fixture, clone(runtime)));
+});
+
+test("behavioural: sync rejects manifests without provenance, notes or release signing", () => {
+  const base = {
+    status: "approved", audience: "public", platform: "android",
+    projectId: "sanctuary", packageId: "com.guildsanctuary.app",
+    apkAssetName: "sanctuary.apk", version: "2.0", versionCode: 2,
+    sha256: "a".repeat(64), signingCertificateSha256: "b".repeat(64),
+    sourceCommit: "c".repeat(40), debugSigned: false, notes: "Notes.",
+  };
+  assert.equal(isVerifiableManifest(base), true);
+  assert.equal(isVerifiableManifest({ ...base, sourceCommit: null }), false);
+  assert.equal(isVerifiableManifest({ ...base, notes: "  " }), false);
+  assert.equal(isVerifiableManifest({ ...base, debugSigned: true }), false);
+  assert.equal(isVerifiableManifest({ ...base, debugSigned: undefined }), false);
 });
