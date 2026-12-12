@@ -22,8 +22,8 @@
     {
       "id": "provenance-links-a11y",
       "title": "Seven-day reviewed-snapshot freshness, exact-origin HTTPS external-link integrity and responsive/keyboard accessibility contracts",
-      "status": "active",
-      "evidence": "Issue #40; branch work/40-central-provenance-links-a11y; pending Muse review/local verification and exact-head Actions."
+      "status": "done",
+      "evidence": "Issue #40 / PR #41 merged to main as 9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e; exact-head public Actions run #14 passed (71 tests, catalogue/linkage/roadmap checks)."
     },
     {
       "id": "production-branch",
@@ -63,7 +63,8 @@
     {
       "id": "catalogue-provenance-refresh",
       "title": "Source-only reviewed public snapshot refresh workflow with commit evidence, diff summary and freshness review; no live identity API",
-      "status": "planned"
+      "status": "active",
+      "evidence": "Issue #42; branch work/42-catalogue-refresh-review-packet. Offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and pending/published release counts. Does not write or fetch snapshots."
     },
     {
       "id": "public-link-change-control",
