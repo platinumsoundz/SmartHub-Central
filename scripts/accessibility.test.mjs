@@ -152,7 +152,7 @@ test("load errors announce concisely, not full section contents", () => {
 });
 
 test("primary buttons and footer links retain 44px targets and bottom scroll padding", () => {
-  assert.match(styles, /\\.button\\{[^}]*min-height:44px/);
-  assert.match(styles, /\\.site-footer a\\{[^}]*min-height:44px/);
-  assert.match(styles, /html\\{[^}]*scroll-padding-bottom:140px/);
+  assert.ok(styles.includes('.button{display:inline-flex;align-items:center;gap:14px;min-height:44px;'));
+  assert.ok(styles.includes('.site-footer a{display:inline-flex;align-items:center;min-height:44px}'));
+  assert.ok(styles.includes('html{scroll-behavior:smooth;scroll-padding-bottom:140px}'));
 });
