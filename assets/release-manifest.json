@@ -30,7 +30,13 @@
       "signingCertificateSha256": null,
       "notes": "Latest source pending a signed, verified public build.",
       "releasedAt": null,
-      "supersedes": null
+      "supersedes": null,
+      "releaseTag": null,
+      "assetName": null,
+      "sourceCommit": null,
+      "ownerApprovalRef": null,
+      "verifiedAt": null,
+      "artifactSizeBytes": null
     },
     {
       "schema": "central-release/v1",
@@ -46,7 +52,13 @@
       "signingCertificateSha256": null,
       "notes": "Latest source pending host/Firebase/signing and a verified public build.",
       "releasedAt": null,
-      "supersedes": null
+      "supersedes": null,
+      "releaseTag": null,
+      "assetName": null,
+      "sourceCommit": null,
+      "ownerApprovalRef": null,
+      "verifiedAt": null,
+      "artifactSizeBytes": null
     },
     {
       "schema": "central-release/v1",
@@ -62,7 +74,13 @@
       "signingCertificateSha256": null,
       "notes": "Android version code not yet asserted; owner build/signing pending. Developer-only in the public catalogue until SmartHub entitlements verify.",
       "releasedAt": null,
-      "supersedes": null
+      "supersedes": null,
+      "releaseTag": null,
+      "assetName": null,
+      "sourceCommit": null,
+      "ownerApprovalRef": null,
+      "verifiedAt": null,
+      "artifactSizeBytes": null
     },
     {
       "schema": "central-release/v1",
@@ -78,7 +96,13 @@
       "signingCertificateSha256": null,
       "notes": "Android shell is device-gated (SmartHub PR #90); no download asserted.",
       "releasedAt": null,
-      "supersedes": null
+      "supersedes": null,
+      "releaseTag": null,
+      "assetName": null,
+      "sourceCommit": null,
+      "ownerApprovalRef": null,
+      "verifiedAt": null,
+      "artifactSizeBytes": null
     }
   ]
 }
