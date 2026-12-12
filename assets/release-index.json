@@ -1,0 +1,47 @@
+{
+  "schema": "central-release-index/v1",
+  "source": "assets/release-manifest.json",
+  "note": "Derived index — do not edit by hand. Regenerate with: npm run generate:release-index. Pending entries are no-download and omit downloadUrl/sha256/signingCertificateSha256 entirely.",
+  "entries": [
+    {
+      "app": "guild",
+      "name": "The Guild",
+      "packageId": "com.theguild.app",
+      "versionName": "1.1.1",
+      "versionCode": 3,
+      "channel": "stable",
+      "status": "pending",
+      "downloadable": false
+    },
+    {
+      "app": "platinum-studio",
+      "name": "Platinum Studio",
+      "packageId": "com.platinumstudio.app",
+      "versionName": "0.1.1",
+      "versionCode": null,
+      "channel": "stable",
+      "status": "pending",
+      "downloadable": false
+    },
+    {
+      "app": "sanctuary",
+      "name": "The Sanctuary",
+      "packageId": "com.thesanctuary.app",
+      "versionName": "1.0.8",
+      "versionCode": 9,
+      "channel": "stable",
+      "status": "pending",
+      "downloadable": false
+    },
+    {
+      "app": "smarthub",
+      "name": "SmartHub",
+      "packageId": "com.smarthub.app",
+      "versionName": "0.1.1",
+      "versionCode": null,
+      "channel": "stable",
+      "status": "pending",
+      "downloadable": false
+    }
+  ]
+}

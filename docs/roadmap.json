@@ -26,7 +26,7 @@
     },
     {
       "id": "release-channels",
-      "title": "Tester/stable channels in manifest + accessible channel filter in Downloads UI (done source-side); release index automation / owner publishing still pending",
+      "title": "Tester/stable channels in manifest + accessible channel filter in Downloads UI + generated release index (done source-side); owner publishing still pending",
       "status": "active"
     },
     {
@@ -34,6 +34,12 @@
       "title": "Catalogue + manifest pin canonical package IDs/versions and cross-check each other; pending entries stay no-download until signed APKs exist",
       "status": "done",
       "evidence": "validate-release-manifest cross-checks catalogue package/version/versionCode/download; check:identity-catalogue + check:catalogue pass locally"
+    },
+    {
+      "id": "release-index",
+      "title": "Generated release index: deterministic assets/release-index.json derived from authoritative manifest, drift check in check:all; pending omits download fields, published requires URL+SHA-256+signing+versionCode. Owner still builds/signs/publishes each APK",
+      "status": "done",
+      "evidence": "scripts/release-index.mjs + scripts/check-release-index.mjs + scripts/release-index.test.mjs (4 tests pass locally); index generated from manifest, 4 pending, 0 published"
     }
   ],
   "decisions": {
