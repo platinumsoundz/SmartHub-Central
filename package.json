@@ -8,6 +8,7 @@
     "test": "node --test scripts/*.test.mjs",
     "check:catalogue": "node scripts/validate-catalogue.mjs",
     "check:linkage": "node scripts/check-linkage.mjs",
-    "check:all": "npm run check:catalogue && npm run check:linkage && npm test"
+    "check:releases": "node scripts/check-releases.mjs",
+    "check:all": "npm run check:catalogue && npm run check:linkage && npm run check:releases && npm test"
   }
 }
