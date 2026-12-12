@@ -16,7 +16,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/store.css">
-  <script src="assets/app.js" defer></script>
+  <script type="module" src="assets/app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,6 +70,7 @@
       <div class="store-toolbar">
         <label class="store-search"><span class="visually-hidden">Search public apps</span><input id="project-search" type="search" placeholder="Search available apps" autocomplete="off" aria-describedby="project-results-status"></label>
         <label class="store-filter"><span class="visually-hidden">Filter by category</span><select id="project-category"><option value="all">All categories</option></select></label>
+        <button class="store-clear" id="project-clear" type="button" disabled>Clear search and filters</button>
       </div>
       <p class="visually-hidden" id="project-results-status" role="status" aria-live="polite">Loading the public app catalogue.</p>
       <div class="store-grid" id="project-grid">
@@ -92,6 +93,14 @@
       <p class="visually-hidden" id="release-status" role="status" aria-live="polite">Checking approved releases.</p>
       <div class="release-list" id="release-grid">
         <div class="store-empty">Checking approved releases…</div>
+      </div>
+      <div class="release-history" aria-labelledby="release-history-heading">
+        <h3 id="release-history-heading">Release history &amp; channels</h3>
+        <ul class="channel-legend" id="channel-legend"></ul>
+        <p class="visually-hidden" id="release-history-status" role="status" aria-live="polite">Checking release history.</p>
+        <div id="release-history-list">
+          <div class="release-empty">Checking release history…</div>
+        </div>
       </div>
     </section>
 

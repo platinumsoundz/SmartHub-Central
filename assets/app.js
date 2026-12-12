@@ -1,3 +1,7 @@
+import {
+  CHANNEL_METADATA, deriveReleaseHistory, summariseReleaseHistory,
+} from "./release-history.mjs";
+
 (() => {
   const byId = (id) => document.getElementById(id);
   const toggle = document.querySelector(".menu-toggle");
@@ -123,6 +127,8 @@
 
     grid.replaceChildren();
     if (count) count.textContent = filtered.length + " AVAILABLE";
+    const clear = byId("project-clear");
+    if (clear) clear.disabled = !search && category === "all";
     const status = byId("project-results-status");
     if (status) status.textContent = filtered.length === 0
       ? "No public apps match that search."
@@ -205,6 +211,7 @@
     const target = byId("release-grid");
     if (!target) return;
     if (Array.isArray(entries)) state.releaseEntries = entries;
+    renderReleaseHistory(state.releaseEntries);
     target.replaceChildren();
     const all = state.releaseEntries;
     const visible = all.filter((e) => state.releaseChannel === "all" || e.channel === state.releaseChannel);
@@ -239,6 +246,62 @@
         card.append(pending);
       }
       target.append(card);
+    }
+  }
+
+  // Release history (assets/release-history.mjs): grouped per app, newest
+  // first per channel, pending entries list their blockers and never get a
+  // download action here — downloads live only on published release cards.
+  function renderReleaseHistory(entries) {
+    const legend = byId("channel-legend");
+    if (legend) {
+      legend.replaceChildren(...Object.values(CHANNEL_METADATA).map((channel) => {
+        const item = element("li", "channel-legend-item");
+        item.append(element("strong", "", channel.label + " — " + channel.audience));
+        item.append(element("span", "", channel.description));
+        if (channel.warning) item.append(element("span", "channel-warning", channel.warning));
+        return item;
+      }));
+    }
+    const target = byId("release-history-list");
+    if (!target) return;
+    const visible = (Array.isArray(entries) ? entries : [])
+      .filter((e) => state.releaseChannel === "all" || e.channel === state.releaseChannel);
+    const summary = summariseReleaseHistory(visible);
+    setStatus("release-history-status", summary.summary);
+    target.replaceChildren();
+    if (visible.length === 0) {
+      target.append(element("div", "release-empty",
+        "No release history for this channel yet. Pending entries will appear here with their blockers; nothing is downloadable until the owner publishes a signed build."));
+      return;
+    }
+    for (const group of deriveReleaseHistory(visible)) {
+      const section = element("section", "release-history-group");
+      section.setAttribute("aria-label", group.name + " release history");
+      section.append(element("h4", "", group.name + (group.packageId ? " · " + group.packageId : "")));
+      const list = element("ol", "release-history-entries");
+      for (const entry of group.entries) {
+        const item = element("li", "release-history-entry");
+        const title = element("strong", "",
+          "v" + entry.versionName + (entry.versionCode ? " (" + entry.versionCode + ")" : "") +
+          " · " + entry.channelLabel + (entry.isLatest ? " · latest" : ""));
+        item.append(title);
+        if (entry.releasedAt) {
+          const time = element("time", "", entry.releasedAt);
+          time.dateTime = entry.releasedAt;
+          item.append(time);
+        } else {
+          item.append(element("span", "", "Release date not asserted"));
+        }
+        if (entry.supersedes) item.append(element("span", "", "Supersedes v" + entry.supersedes));
+        if (entry.channelWarning) item.append(element("span", "channel-warning", entry.channelWarning));
+        item.append(element("span", "", entry.downloadable
+          ? "Published with verified integrity — see the download card above."
+          : "Pending, no download: " + entry.blockers.join("; ") + "."));
+        list.append(item);
+      }
+      section.append(list);
+      target.append(section);
     }
   }
 
@@ -348,7 +411,9 @@
       if (grid) {
         grid.replaceChildren(element("p", "store-empty", "The public catalogue could not be loaded. Please try again later."));
       }
-      const status = byId("project-results-status");
+      const clear = byId("project-clear");
+    if (clear) clear.disabled = !search && category === "all";
+    const status = byId("project-results-status");
       if (status) status.textContent = "The public catalogue could not be loaded.";
       renderReleases([]);
       renderUpdates([]);
@@ -368,6 +433,14 @@
       renderReleases();
     });
   }
+  byId("project-clear")?.addEventListener("click", () => {
+    const searchInput = byId("project-search");
+    const categorySelect = byId("project-category");
+    if (searchInput) searchInput.value = "";
+    if (categorySelect) categorySelect.value = "all";
+    renderProjects();
+    searchInput?.focus();
+  });
   byId("project-search")?.addEventListener("input", renderProjects);
   byId("project-category")?.addEventListener("change", renderProjects);
   bootstrap();

@@ -26,7 +26,7 @@
     },
     {
       "id": "release-channels",
-      "title": "Tester/stable channels in manifest + accessible channel filter in Downloads UI + generated release index (done source-side); owner publishing still pending",
+      "title": "Tester/stable channels in manifest + accessible channel filter, channel legend/metadata and release history in Downloads UI + generated release index (done source-side); owner publishing still pending",
       "status": "active"
     },
     {
@@ -40,6 +40,12 @@
       "title": "Generated release index: deterministic assets/release-index.json derived from authoritative manifest, drift check in check:all; pending omits download fields, published requires URL+SHA-256+signing+versionCode. Owner still builds/signs/publishes each APK",
       "status": "done",
       "evidence": "scripts/release-index.mjs + scripts/check-release-index.mjs + scripts/release-index.test.mjs (4 tests pass locally); index generated from manifest, 4 pending, 0 published"
+    },
+    {
+      "id": "catalogue-release-history",
+      "title": "Release history + channel metadata source: manifest channels/releasedAt/supersedes (pending null, never invented), shared assets/release-history.mjs derivation with pending blockers, Downloads history + channel legend, catalogue clear-search/filters; pending stays no-download, owner still builds/signs/publishes",
+      "status": "done",
+      "evidence": "assets/release-history.mjs + scripts/release-history.test.mjs (6 tests) in npm test; validator enforces channel metadata/history uniqueness; release index carries channelLabel/releasedAt/supersedes"
     }
   ],
   "decisions": {

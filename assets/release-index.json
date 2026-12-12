@@ -10,6 +10,9 @@
       "versionName": "1.1.1",
       "versionCode": 3,
       "channel": "stable",
+      "channelLabel": "Stable",
+      "releasedAt": null,
+      "supersedes": null,
       "status": "pending",
       "downloadable": false
     },
@@ -20,6 +23,9 @@
       "versionName": "0.1.1",
       "versionCode": null,
       "channel": "stable",
+      "channelLabel": "Stable",
+      "releasedAt": null,
+      "supersedes": null,
       "status": "pending",
       "downloadable": false
     },
@@ -30,6 +36,9 @@
       "versionName": "1.0.8",
       "versionCode": 9,
       "channel": "stable",
+      "channelLabel": "Stable",
+      "releasedAt": null,
+      "supersedes": null,
       "status": "pending",
       "downloadable": false
     },
@@ -40,6 +49,9 @@
       "versionName": "0.1.1",
       "versionCode": null,
       "channel": "stable",
+      "channelLabel": "Stable",
+      "releasedAt": null,
+      "supersedes": null,
       "status": "pending",
       "downloadable": false
     }
