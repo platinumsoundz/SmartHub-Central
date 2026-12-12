@@ -21,7 +21,8 @@ Public front door: anonymous presentation/discovery and approved signed download
 ## Next items
 - `production-branch` (owner-gated): Cloudflare production branch = main (owner); remove legacy tester binaries/v1 card
 - `signed-downloads` (done, source): release manifest catalogue implemented — `assets/release-manifest.json` (4 canonical apps, all pending/no-download), schema hardened (pending integrity fields null; published requires downloadUrl + sha256 + signingCertificateSha256 + versionCode), `scripts/validate-release-manifest.mjs` + tests wired into `check:all`, Downloads UI renders the manifest. Owner still builds/signs/publishes each APK before any entry can become published.
-- `release-channels` (active): tester/stable channels exist in the manifest and the accessible Downloads channel filter; release index automation and owner publishing remain.
+- `release-channels` (active): tester/stable channels exist in the manifest, the accessible Downloads channel filter and the generated release index; owner publishing remains.
+- `release-index` (done, source): deterministic `assets/release-index.json` generated from the authoritative manifest (`npm run generate:release-index`), drift-checked in `check:all` (`check:release-index`, 4 tests); pending entries omit download fields entirely, published requires URL + SHA-256 + signing hash + versionCode. Owner still builds/signs/publishes each APK.
 - `catalogue-accuracy` (done, source): catalogue and manifest pin canonical package IDs/versions and are cross-validated; pending stays no-download.
 
 ## Saved questions (end)
