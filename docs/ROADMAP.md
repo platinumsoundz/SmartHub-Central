@@ -59,3 +59,6 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 
 
 - `accessibility-audit-evidence` (expanded, issue #47): adds `scripts/check-accessibility.mjs` and mutation tests for static interactive names, image alternatives, document language, heading progression, visible focus, responsive breakpoints/viewport and CSS token contrast across root and V1 surfaces. `docs/ACCESSIBILITY_AUDIT_EVIDENCE.md` records WCAG 2.2 review criteria and keyboard walkthrough. Human keyboard, screen-reader, rendered contrast and responsive checks remain UNVERIFIED; no conformance claim.
+
+
+- `release-provenance-gate` (active; issue #51): published release entries now require traceable GitHub Release tag, exact APK asset filename, source commit SHA, Central issue/PR owner-approval reference, UTC verification timestamp and positive artifact size. Pending entries remain provenance-free/no-download. This validates metadata shape only; remote asset existence and approval content still require human evidence review. No APKs or release artefacts are created or published.
