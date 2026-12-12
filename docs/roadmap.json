@@ -52,6 +52,18 @@
       "title": "Release readiness + verify-before-install guidance source: shared assets/release-readiness.mjs ordered checklist/next owner step per entry, hash-verification guidance only for integrity-complete published entries (pending explicit no-download, tester warning kept), Downloads readiness status + per-card guidance, accessible catalogue sort (name/download-ready/category); benchmark notes vs OWASP MAS/Android signing/WCAG 2.2 in docs/BENCHMARK.md. Owner still builds/signs/publishes",
       "status": "done",
       "evidence": "assets/release-readiness.mjs + scripts/release-readiness.test.mjs (7 tests) in npm test; docs/BENCHMARK.md; 4 pending 0 downloadable"
+    },
+    {
+      "id": "benchmark-headers-a11y",
+      "title": "Benchmark response-header hardening and accessible focus/target sizing (source)",
+      "status": "done",
+      "evidence": "scripts/security-headers.test.mjs and scripts/accessibility.test.mjs; root and v1 headers matched; 44px button/footer links; 140px scroll padding; docs/BENCHMARK.md OWASP/WCAG 2.2 references"
+    },
+    {
+      "id": "benchmark-headers-a11y",
+      "title": "Benchmark response-header hardening and accessible focus/target sizing (source)",
+      "status": "done",
+      "evidence": "scripts/security-headers.test.mjs and scripts/accessibility.test.mjs; root and v1 headers matched; 44px button/footer links; 140px scroll padding; docs/BENCHMARK.md OWASP/WCAG 2.2 references"
     }
   ],
   "decisions": {
