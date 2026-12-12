@@ -68,7 +68,7 @@
       <div class="store-grid" id="project-grid">
         <p class="store-empty">Loading the public app catalogue…</p>
       </div>
-      <div class="developer-note" id="developer-catalogue-note" role="status">
+      <div class="developer-note" id="developer-catalogue-note">
         <span class="developer-note-icon" aria-hidden="true">⌑</span>
         <div><strong>Developer project library</strong><p>SmartHub's authenticated catalogue and entitlement service is not connected yet. Developer-only projects stay hidden until that service confirms access.</p></div>
       </div>
@@ -77,14 +77,15 @@
 
     <section class="download-band" id="downloads" aria-labelledby="downloads-heading">
       <div><p class="eyebrow">VERIFIED APP RELEASES</p><h2 id="downloads-heading">Downloads & versions.</h2><p>Approved production releases and clearly labelled owner-testing builds are listed here with package identity, signing certificate and file hash. Tester builds are not production releases.</p></div>
-      <div class="release-list" id="release-grid" aria-live="polite">
+      <p class="visually-hidden" id="release-status" role="status" aria-live="polite">Checking approved releases.</p>
+      <div class="release-list" id="release-grid">
         <div class="store-empty">Checking approved releases…</div>
       </div>
     </section>
 
     <section class="section device-section" id="device" aria-labelledby="device-heading">
       <div class="section-heading"><div><p class="eyebrow">YOUR DEVICE</p><h2 id="device-heading">Installed apps & updates</h2><p class="section-lede">Web modules can update independently. Android app updates are handed to the Android installer.</p></div></div>
-      <div class="update-manager" id="installed-apps" role="status">
+      <div class="update-manager" id="installed-apps">
         <span class="update-manager-icon" aria-hidden="true">↻</span>
         <div><strong>Device update checks are not connected yet</strong><p>The Central Android shell needs its native installed-app bridge before it can compare installed versions with approved releases. No update is being claimed as available.</p></div>
       </div>
@@ -93,6 +94,7 @@
 
     <section class="section updates-section" id="updates" aria-labelledby="updates-heading">
       <div class="section-heading"><div><p class="eyebrow">FROM ACROSS THE ECOSYSTEM</p><h2 id="updates-heading">What's new</h2><p class="section-lede">Release notes and announcements from connected projects.</p></div></div>
+      <p class="visually-hidden" id="updates-status" role="status" aria-live="polite">Checking project updates.</p>
       <div class="update-list" id="updates-list">
         <div class="empty-update"><span aria-hidden="true">✧</span><div><strong>Project updates are not connected yet</strong><p>Updates will appear here when trusted project feeds are available.</p></div></div>
       </div>
