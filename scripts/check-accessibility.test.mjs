@@ -46,7 +46,7 @@ test("mutation: unnamed interactive element fails closed", () => {
 });
 
 test("mutation: skipped heading level fails closed", () => {
-  const errors = auditAccessibility(mutate("index.html", "<h2>Apps & projects</h2>", "<h3>Apps & projects</h3>"));
+  const errors = auditAccessibility(mutate("index.html", "<h2 id=\"projects-heading\">Apps & projects</h2>", "<h3 id=\"projects-heading\">Apps & projects</h3>"));
   assert.ok(errors.some((error) => error.includes("heading order skips")));
 });
 
