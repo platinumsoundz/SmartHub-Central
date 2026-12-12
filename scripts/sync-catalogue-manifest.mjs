@@ -4,7 +4,7 @@
 //
 // The manifest is the single source for public project metadata. Central
 // owns only presentation plus release records: the existing Sanctuary
-// Android pending listing, releases, updates and developerCatalogue state
+// Android pending listing, releases, updates and publicScope state
 // are preserved exactly — this script never touches APK records
 // (tester/debug APK withdrawn 2026-12-12; public-only).
 import { readFileSync, writeFileSync } from "node:fs";
@@ -20,10 +20,9 @@ export function applyManifest(manifest, existing) {
       name: entry.name,
       category: entry.category,
       description: entry.description,
-      // Catalogue visibility is public presentation only; accessTier is a
-      // label, never an authorization decision (Central is anonymous).
+      // Only public presentation fields are projected; no account tiers,
+      // entitlements or identity metadata enter the Central catalogue.
       intendedAudience: "public",
-      accessTier: entry.accessTier,
       status: entry.status,
       web: {
         status: entry.launch.preview ? "preview" : "verified",
@@ -68,7 +67,10 @@ export function applyManifest(manifest, existing) {
     projects,
     releases: existing.releases ?? [],
     updates: existing.updates ?? [],
-    developerCatalogue: existing.developerCatalogue,
+    publicScope: existing.publicScope ?? {
+      status: "public-only",
+      message: "Only approved public project summaries are included; no account or entitlement data is requested or stored."
+    },
   };
 }
 
