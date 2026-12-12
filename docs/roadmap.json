@@ -89,6 +89,12 @@
       "title": "Deterministic added/removed/changed classification between reviewed public snapshots with fail-closed download-integrity and provenance regression guard (source; no binaries)",
       "status": "active",
       "evidence": "Issue #55; scripts/catalogue-snapshot-diff.mjs, report CLI, mutation tests and check:snapshot-diff. Central remains anonymous-only; no release is published and no checksum, source origin or provenance is invented."
+    },
+    {
+      "id": "public-link-redirect-fixture-guard",
+      "title": "Offline exact-origin public-link fixture guard rejects redirect and open-redirect URL forms; anonymous-only, no network or runtime allow-list mutation",
+      "status": "active",
+      "evidence": "Issue #57; scripts/public-link-redirect-fixtures.mjs and mutation tests. Extends existing issue #44 allow-list change-control proposal with target URL admission fixtures; no redirects are followed."
     }
   ],
   "decisions": {
