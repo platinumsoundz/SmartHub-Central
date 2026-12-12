@@ -17,6 +17,8 @@
     "check:roadmap": "node scripts/check-roadmap.mjs",
     "check:release-manifest": "node scripts/validate-release-manifest.mjs",
     "generate:release-index": "node scripts/release-index.mjs",
-    "check:release-index": "node scripts/check-release-index.mjs"
+    "check:release-index": "node scripts/check-release-index.mjs",
+    "check:provenance": "node scripts/provenance.test.mjs",
+    "check:public-links": "node scripts/public-link-integrity.test.mjs"
   }
 }
