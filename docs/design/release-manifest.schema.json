@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Central release manifest v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "app",
+    "packageId",
+    "versionName",
+    "versionCode",
+    "channel",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "central-release/v1"
+    },
+    "app": {
+      "type": "string"
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^com\\.[a-z0-9.]+$"
+    },
+    "versionName": {
+      "type": "string"
+    },
+    "versionCode": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "channel": {
+      "enum": [
+        "tester",
+        "stable"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "published"
+      ]
+    },
+    "downloadUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "published"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "downloadUrl",
+          "sha256"
+        ],
+        "properties": {
+          "downloadUrl": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

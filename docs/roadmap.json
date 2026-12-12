@@ -1,0 +1,42 @@
+{
+  "schema": "ecosystem-roadmap/v1",
+  "repo": "SmartHub-Central",
+  "role": "Public front door: anonymous presentation/discovery and approved signed downloads only. Never auth, tokens, or identity.",
+  "packageId": null,
+  "version": null,
+  "legacyIds": [],
+  "phases": [
+    "go-live-foundations",
+    "identity-federation",
+    "downloads-releases",
+    "product-depth",
+    "quality"
+  ],
+  "items": [
+    {
+      "id": "production-branch",
+      "title": "Cloudflare production branch = main (owner); remove legacy tester binaries/v1 card",
+      "status": "owner-gated"
+    },
+    {
+      "id": "signed-downloads",
+      "title": "Signed-download pipeline: release manifest -> SHA-256 checksum -> catalogue; no download without checksum",
+      "status": "planned"
+    },
+    {
+      "id": "release-channels",
+      "title": "Tester/stable release channels + release index automation",
+      "status": "planned"
+    },
+    {
+      "id": "catalogue-accuracy",
+      "title": "Catalogue pins canonical package IDs/versions; pending entries stay no-download until signed APKs exist",
+      "status": "active"
+    }
+  ],
+  "decisions": {
+    "stripe": "live ASAP in source, fail-closed without live keys; owner dashboard/webhook to actually go live",
+    "registration": "open in source defaults; owner DB/Auth flips to actually open",
+    "games": "other agent lane; no game development here"
+  }
+}
