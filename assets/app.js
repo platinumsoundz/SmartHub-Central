@@ -134,12 +134,12 @@
       }
 
       if (androidReady) {
-        actions.append(makeAction("Download standalone Android APK", android.downloadUrl, "store-action"));
+        actions.append(makeAction(android.distributionChannel === "owner-tester" ? "Download Sanctuary tester APK" : "Download standalone Android APK", android.downloadUrl, "store-action"));
       } else {
         actions.append(element("span", "store-action is-disabled", "Standalone Android APK pending verification"));
       }
       card.append(actions);
-      card.append(element("p", "store-card-footnote", "Access to project features is enforced by the project service, not this card."));
+      card.append(element("p", android.distributionChannel === "owner-tester" ? "store-card-footnote store-tester-warning" : "store-card-footnote", android.distributionChannel === "owner-tester" ? "TESTER BUILD ONLY — debug-signed and intended for owner testing, not public production use. Android may ask you to confirm installation." : "Access to project features is enforced by the project service, not this card."));
       grid.append(card);
     }
   }
@@ -153,7 +153,7 @@
       const integrityVerified = /^[a-f0-9]{64}$/i.test(release.sha256 || "") && /^[a-f0-9]{64}$/i.test(release.signingCertificateSha256 || "");
       const versionVerified = typeof release.version === "string" && release.version.length > 0 &&
         (platform !== "android" || (Number.isInteger(release.versionCode) && release.versionCode > 0 && typeof release.packageId === "string" && release.packageId.includes(".")));
-      return release.status === "approved" && ["android", "windows", "macos", "linux"].includes(platform) &&
+      return (release.status === "approved" || (release.status === "tester" && release.channel === "owner-tester" && release.debugSigned === true)) && ["android", "windows", "macos", "linux"].includes(platform) &&
         safeHttpsUrl(release.downloadUrl) && integrityVerified && versionVerified;
     }) : [];
 
@@ -166,9 +166,9 @@
       const card = element("article", "release-card");
       const details = element("div", "release-card-details");
       details.append(element("strong", "", release.projectName + " · v" + release.version));
-      details.append(element("small", "", "Verified release · " + (release.channel || "public")));
+      details.append(element("small", "", release.status === "tester" ? "TESTER BUILD · Debug-signed · not a production release" : "Verified release · " + (release.channel || "public")));
       card.append(details);
-      card.append(makeAction(release.platform === "android" || !release.platform ? "Download Android APK" : "Download " + String(release.platform).toUpperCase() + " build", release.downloadUrl, "store-action store-action-primary"));
+      card.append(makeAction(release.status === "tester" ? "Download tester APK" : (release.platform === "android" || !release.platform ? "Download Android APK" : "Download " + String(release.platform).toUpperCase() + " build"), release.downloadUrl, "store-action store-action-primary"));
       target.append(card);
     }
   }
@@ -249,20 +249,22 @@
         }
       }
 
-      for (const link of document.querySelectorAll("[data-signin-link]")) {
-        if (state.config.signInUrl && safeHttpsUrl(state.config.signInUrl)) {
-          link.href = safeHttpsUrl(state.config.signInUrl);
-          link.target = "_self";
-        } else {
-          link.addEventListener("click", (event) => {
-            event.preventDefault();
-            notice("SmartHub sign-in is not connected yet. Central will use the canonical SmartHub sign-in flow once its real session contract is confirmed.");
-          });
+      for (const [selector, configKey, label] of [["[data-signin-link]", "signInUrl", "sign-in"], ["[data-register-link]", "registerUrl", "registration"]]) {
+        for (const link of document.querySelectorAll(selector)) {
+          if (state.config[configKey] && safeHttpsUrl(state.config[configKey])) {
+            link.href = safeHttpsUrl(state.config[configKey]);
+            link.target = "_self";
+          } else {
+            link.addEventListener("click", (event) => {
+              event.preventDefault();
+              notice("SmartHub " + label + " is not connected yet. Central will use the canonical SmartHub flow once it is confirmed.");
+            });
+          }
         }
       }
 
       if (!state.config.entitlementsEndpoint || !state.config.catalogueEndpoint) {
-        notice("Central is running in public bootstrap mode. Restricted projects, sign-in and release feeds remain disabled until trusted SmartHub services are connected.");
+        notice("Central is running in public bootstrap mode. Sign-in hands off to SmartHub; restricted projects and release feeds remain disabled until trusted SmartHub services are connected.");
       }
     } catch (error) {
       const grid = byId("project-grid");

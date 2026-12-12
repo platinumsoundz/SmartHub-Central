@@ -6,7 +6,7 @@ This is a lightweight, static ecosystem link directory intended for immediate in
 
 - Cloudflare Pages project: `smarthub-central-v1`
 - Source repository: `platinumsoundz/SmartHub-Central` (private)
-- Production branch for this temporary V1 site: `feature/central-v1-testing-page`
+- Production branch for this temporary V1 site: `feature/central-v1-testing-page` (per repo evidence; C4 reconciles this page onto `main` — the owner must confirm the Cloudflare production branch/root directory before assuming `main` is live)
 - Root directory: `/v1`
 - Build command: none
 - Output directory: `.`

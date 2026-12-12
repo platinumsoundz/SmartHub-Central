@@ -17,12 +17,16 @@
       },
       "android": {
         "packageId": "com.guildsanctuary.app",
-        "releaseStatus": "not-published",
-        "version": null,
-        "versionCode": null,
-        "downloadUrl": null,
-        "sha256": null,
-        "signingCertificateSha256": null
+        "releaseStatus": "available",
+        "version": "1.0",
+        "versionCode": 1,
+        "downloadUrl": "https://smarthub-central-v1.pages.dev/downloads/sanctuary-android-tester.apk",
+        "sha256": "551c817dac45ff96a4892faad5a5022bc9f47e320b3cd153ddde6d1ea7b200fa",
+        "signingCertificateSha256": "354e6a87d409612c215abd505124bdefcece5824ed97a6835c38fce5c90fe7b6",
+        "distributionChannel": "owner-tester",
+        "debugSigned": true,
+        "sourceCommit": "58a93975384fe4340915a0786fbe9fe6ce8d5be9",
+        "releaseNotes": "Owner testing build. Debug-signed; not a production release. This package can update the existing test installation signed with the same PC debug certificate."
       },
       "pwa": {
         "status": "not-verified",
@@ -40,11 +44,27 @@
       }
     }
   ],
-  "releases": [],
+  "releases": [
+    {
+      "projectId": "sanctuary",
+      "projectName": "The Sanctuary",
+      "platform": "android",
+      "status": "tester",
+      "channel": "owner-tester",
+      "debugSigned": true,
+      "version": "1.0",
+      "versionCode": 1,
+      "packageId": "com.guildsanctuary.app",
+      "downloadUrl": "https://smarthub-central-v1.pages.dev/downloads/sanctuary-android-tester.apk",
+      "sha256": "551c817dac45ff96a4892faad5a5022bc9f47e320b3cd153ddde6d1ea7b200fa",
+      "signingCertificateSha256": "354e6a87d409612c215abd505124bdefcece5824ed97a6835c38fce5c90fe7b6",
+      "sourceCommit": "58a93975384fe4340915a0786fbe9fe6ce8d5be9",
+      "notes": "Owner testing build. Debug-signed; not a production release. This package can update the existing test installation signed with the same PC debug certificate."
+    }
+  ],
   "updates": [],
   "developerCatalogue": {
     "status": "not-connected",
     "message": "Approved developer projects will appear after SmartHub's authenticated catalogue and entitlement service is connected."
-  },
-  "checkedAt": "2026-12-08T13:10:11.890Z"
+  }
 }

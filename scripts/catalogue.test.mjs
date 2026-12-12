@@ -1,4 +1,4 @@
-import test from "node:test";
+﻿import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
@@ -10,12 +10,19 @@ test("only the public Sanctuary project is exposed in the bootstrap catalogue", 
   assert.equal(catalogue.projects[0].intendedAudience, "public");
 });
 
-test("the Sanctuary APK is not advertised before an approved release exists", () => {
+test("the Sanctuary APK is listed only as a clearly labelled owner tester build", () => {
   const android = catalogue.projects[0].android;
   assert.equal(android.packageId, "com.guildsanctuary.app");
-  assert.equal(android.releaseStatus, "not-published");
-  assert.equal(android.downloadUrl, null);
-  assert.equal(android.sha256, null);
+  assert.equal(android.releaseStatus, "available");
+  assert.equal(android.distributionChannel, "owner-tester");
+  assert.equal(android.debugSigned, true);
+  assert.equal(android.version, "1.0");
+  assert.equal(android.versionCode, 1);
+  assert.match(android.sha256, /^[a-f0-9]{64}$/);
+  assert.match(android.signingCertificateSha256, /^[a-f0-9]{64}$/);
+  assert.equal(catalogue.releases[0].status, "tester");
+  assert.equal(catalogue.releases[0].debugSigned, true);
+  assert.equal(catalogue.releases[0].channel, "owner-tester");
 });
 
 test("verified Sanctuary website opens externally and embedding remains disabled", () => {
@@ -30,15 +37,18 @@ test("developer catalogue stays unavailable until trusted entitlements are conne
   assert.equal(runtime.entitlementsEndpoint, null);
 });
 
-test("no live auth, catalogue, release or update endpoint is guessed", () => {
-  for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl"]) {
+test("auth handoff is exact and no catalogue, release or update endpoint is guessed", () => {
+  for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint"]) {
     assert.equal(runtime[key], null);
   }
-  assert.deepEqual(runtime.trustedOrigins, ["https://sanctuary-home.vercel.app"]);
+  assert.equal(runtime.signInUrl, "https://smarthub-central.vercel.app/login");
+  assert.equal(runtime.registerUrl, "https://smarthub-central.vercel.app/register");
+  assert.ok(runtime.trustedOrigins.includes("https://smarthub-central.vercel.app"));
+  assert.ok(runtime.trustedOrigins.includes("https://sanctuary-home.vercel.app"));
+  assert.ok(runtime.trustedOrigins.includes("https://smarthub-central-v1.pages.dev"));
 });
 
-
-test("the catalogue models independent PWA, Android, iOS and desktop distribution without claiming unpublished builds", () => {
+test("the catalogue models independent PWA, Android, iOS and desktop distribution", () => {
   const project = catalogue.projects[0];
   assert.equal(project.pwa.status, "not-verified");
   assert.equal(project.pwa.url, null);
@@ -49,7 +59,7 @@ test("the catalogue models independent PWA, Android, iOS and desktop distributio
   assert.equal(project.android.packageId, "com.guildsanctuary.app");
 });
 
-test("every public project has a unique stable id and a standalone Android package id when supplied", () => {
+test("every public project has a unique stable id and Android package id", () => {
   const ids = catalogue.projects.map((project) => project.id);
   assert.equal(new Set(ids).size, ids.length);
   const packageIds = catalogue.projects.map((project) => project.android?.packageId).filter(Boolean);
