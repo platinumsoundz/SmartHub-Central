@@ -2,66 +2,53 @@
 
 ## Purpose
 
-SmartHub Central is the ecosystem's public presentation layer and consistent entry point. It is not a replacement for the SmartHub application or backend.
+SmartHub Central is an anonymous public presentation and verified-download site. It publishes reviewed public project summaries, external public destinations, release information and approved downloads. It is not an application backend, identity provider, account portal or authorization service.
 
 ## Ownership boundaries
 
 | Capability | Owner |
 |---|---|
-| Public landing pages, navigation and visual design | SmartHub Central |
-| Project directory presentation | Central UI, with catalogue data from a trusted source |
-| Shared accounts and authentication | SmartHub |
-| Identity and shared profiles | SmartHub |
-| Entitlements and cross-project access decisions | SmartHub authorization services |
-| Project-specific records and permissions | The relevant project/service |
-| APK build and signing | The relevant project's controlled build pipeline |
-| Release metadata and public binary distribution | Approved release process |
+| Anonymous public landing page, catalogue presentation and navigation | SmartHub Central |
+| Identity, registration, sign-in, sessions and entitlements | SmartHub (separate; no Central integration) |
+| Project-specific records, permissions and operations | The relevant project/service |
+| Build and signing of each application | The relevant project's controlled release process |
+| Approval and publication of public release metadata | Owner-approved release process |
+| File and signing-integrity checks in the public catalogue | Central source validators |
 
-## Required request flow
+## Anonymous request model
 
-1. A visitor opens Central. Public content can render without signing in.
-2. When a user chooses to sign in, Central redirects to the canonical SmartHub authentication flow.
-3. SmartHub establishes the session using its supported secure mechanism.
-4. Central requests the user's permitted navigation and entitlements from a trusted SmartHub endpoint.
-5. The UI displays the permitted options, but every protected API and download independently checks authorization on the server.
-6. Project services continue to enforce project-scoped access for their own data.
+1. A visitor opens Central without signing in.
+2. Central reads only same-origin static public catalogue and release files.
+3. Browser requests explicitly omit credentials; no session, cookie, token, user identifier or entitlement response is requested.
+4. Public project links open externally and are presentation only. The destination project is responsible for its own access controls.
+5. A download link appears only for a published release with complete verified integrity metadata.
+6. Pending entries remain visible as pending and have no download URL or integrity values.
 
 ## Security requirements
 
-- Frontend visibility is not authorization.
-- Never embed Supabase service-role keys, GitHub tokens, signing keys, private API credentials or other secrets in this repository or its browser bundle.
-- Do not copy SmartHub's authentication implementation into Central.
-- Prefer a same-site session or a documented OAuth/OIDC flow with secure, HttpOnly cookies where supported by the existing SmartHub infrastructure.
-- Validate redirect destinations and use exact allow-lists for trusted origins.
-- Public release assets must be explicitly approved for public distribution.
-- Do not expose private project source, internal workflow logs, draft builds or restricted release metadata through public endpoints.
-- Do not change production authentication, database, RLS, storage or grants as part of frontend scaffolding.
+- No authentication, registration, login handoff, session bridge, token handling, account data, entitlement lookups or identity federation in Central.
+- No browser credentialed fetches; static data requests use `credentials: "omit"`.
+- No user-specific or restricted project data in the public catalogue.
+- Frontend visibility is not authorization; project services enforce their own access controls.
+- Never embed service-role keys, GitHub tokens, signing keys, private API credentials or other secrets.
+- Public downloads require exact package identity, version, HTTPS URL, APK SHA-256 and signing-certificate SHA-256; published state is owner-approved.
+- Pending metadata must not contain a download URL, file hash or signing hash.
+- Use exact HTTPS origin allow-lists for external public project destinations; preview launches stay labelled and external.
+- Keep rendering XSS-safe with `textContent`/DOM creation; no untrusted `innerHTML` or `eval`.
+- Source tests are regression guards, not proof of production host configuration, artifact signing or complete WCAG conformance.
 
-## Integration contract to agree with SmartHub
+## Static public catalogue
 
-Before wiring live services, inspect the current SmartHub implementation and document:
-
-- canonical public application origin and authentication entry point;
-- supported callback/redirect URLs and session transport;
-- endpoint for public project catalogue data;
-- authenticated endpoint for current-user entitlements/navigation;
-- endpoint or manifest for approved public release metadata;
-- CORS, CSRF, cookie and origin requirements;
-- error and unauthenticated response behavior.
-
-Do not invent endpoint paths or assume that a frontend-only role check is secure.
+The committed manifest is a reviewed public projection, not a live API and not an access grant. The projection omits account tiers, roles, entitlements and user data. The generated catalogue is non-authoritative and contains only approved public presentation fields. Do not add private/developer entries or account-specific visibility rules.
 
 ## Delivery stages
 
-1. Static responsive Central shell (this repository's initial scope).
-2. Confirm SmartHub's existing authentication and authorization contracts.
-3. Connect the canonical sign-in and session flow without duplicating infrastructure.
-4. Load project catalogue and entitlement-aware navigation.
-5. Connect approved release metadata and download links.
-6. Add update feeds and project-specific landing pages.
-7. Add automated checks for broken links, public-data leakage and authorization regressions.
+1. Anonymous responsive presentation and public catalogue.
+2. Public metadata provenance, schema and link-integrity checks.
+3. Verified release manifest, deterministic release index and honest pending states.
+4. Accessible public discovery and security regression coverage.
+5. Owner-gated production-host confirmation and real signed release publication.
 
+## Explicit non-goals
 
-## Independent app coexistence
-
-Central is a catalogue and launcher, not a monolithic container for every product. Each project can provide a website, installable PWA, standalone Android package, App Store listing or desktop installer independently. The catalogue displays only verified channels. Android package IDs must be unique across projects; signing continuity is required for in-place updates of each individual app. Cross-project sign-in is a separate SmartHub identity integration and must not couple project storage or permissions.
+Central does not authenticate visitors, manage accounts, federate identity, check entitlements, process payments, embed sibling apps, operate project APIs or make access decisions. It does not host unverified builds.
