@@ -80,7 +80,7 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
       assert.match(entry.assetFilename ?? "", APK_FILENAME, `${label}: published requires an exact APK asset filename`);
       assert.match(entry.sourceCommitSha ?? "", HEX40, `${label}: published requires a full source commit SHA`);
       assert.match(entry.ownerApprovalRef ?? "", OWNER_APPROVAL_URL, `${label}: published requires a GitHub issue/PR owner-approval reference`);
-      assert.ok(typeof entry.verifiedAt === "string" && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$/.test(entry.verifiedAt) && Number.isFinite(Date.parse(entry.verifiedAt)), `${label}: published requires a UTC verification timestamp`);
+      assert.ok(typeof entry.verifiedAt === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(entry.verifiedAt) && Number.isFinite(Date.parse(entry.verifiedAt)), `${label}: published requires a UTC verification timestamp`);
       const url = new URL(entry.downloadUrl);
       assert.ok(url.pathname.endsWith(`/releases/download/${entry.githubReleaseTag}/${entry.assetFilename}`), `${label}: download URL must identify the exact recorded release tag and APK asset`);
       assert.equal(url.protocol, "https:", `${label}: published download must use HTTPS`);
