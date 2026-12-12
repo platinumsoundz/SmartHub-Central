@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { validateCatalogueProvenance } from "./catalogue-provenance.mjs";
+import { validatePublicProjectLinks } from "./public-link-integrity.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 
@@ -11,7 +13,7 @@ if (catalogue.sourceStatus === "reviewed-manifest-snapshot") {
   // Batch C3: provenance ties the snapshot to SmartHub's registry commit.
   assert.equal(catalogue.provenance?.sourceRepository, "platinumsoundz/SmartHub", "manifest snapshot must record its SmartHub source");
   assert.match(catalogue.provenance?.sourceCommit ?? "", /^[a-f0-9]{40}$/i, "manifest snapshot must record the exact source commit");
-  assert.ok(!Number.isNaN(Date.parse(catalogue.provenance?.generatedAt ?? "")), "manifest snapshot must record generatedAt");
+  validateCatalogueProvenance(catalogue.provenance);
 }
 assert.equal(catalogue.authoritative, false, "the static catalogue must never claim to be authoritative");
 assert.ok(Array.isArray(catalogue.projects), "catalogue projects must be an array");
@@ -23,6 +25,8 @@ for (const origin of runtime.trustedOrigins) {
   assert.equal(parsed.protocol, "https:", "trusted origins must use HTTPS");
   assert.equal(parsed.origin, origin, "trusted origins must contain only exact origins, without paths");
 }
+
+validatePublicProjectLinks(catalogue.projects, runtime.trustedOrigins);
 
 const ids = new Set();
 const androidPackageIds = new Set();
