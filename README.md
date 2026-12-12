@@ -29,7 +29,7 @@ The current frontend does not authenticate users itself, read live permissions, 
 
 Central never receives passwords, sessions or access tokens. Basic SmartHub accounts get Sanctuary + The Guild (Guild via labelled external preview launch until a canonical Guild origin is verified); restricted catalogue entries still require a trusted SmartHub entitlements response.
 
-Licence: no licence file yet — decision pending with the owner; default copyright (all rights reserved) applies meanwhile. The public Sanctuary owner-tester APK's status is pending a co-owner (Ashley) decision; see AGENTS.md.
+Licence: proprietary — all rights reserved (owner decision, 2026-12-12); see [LICENSE](LICENSE). The public Sanctuary owner-tester APK's status is pending a co-owner (Ashley) decision; see AGENTS.md.
 
 ## Local preview
 

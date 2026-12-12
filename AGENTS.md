@@ -63,7 +63,7 @@ never wildcards or guessed URLs. Unconfigured endpoints stay `null`.
   2026-12-12); Guild launches externally via its preview origin until a
   canonical Guild production origin is verified — do not embed it or add
   preview origins to allowlists as if canonical.
-- Licence: none yet; decision pending with the owner. Default copyright
-  (all rights reserved) applies. Do not add a licence without approval.
+- Licence: proprietary, all rights reserved (owner decision, 2026-12-12);
+  see `LICENSE`. Do not change the licence without owner approval.
 - Before opening a PR, run `npm run check:all` and report exact results.
   Never claim checks, builds, or deployments passed unless actually run.
