@@ -13,18 +13,76 @@
     "owner-gated-operations"
   ],
   "items": [
-    {"id":"anonymous-boundary","title":"Anonymous-only runtime and public presentation boundary; remove credentials, account UI, entitlement hooks and account-tier metadata","status":"done","evidence":"Issue #38 / PR #39 merged as c1b17577b41c80332bd76015683545f179ce709a; exact-head Actions run #11 passed 56 tests."},
-    {"id":"provenance-links-a11y","title":"Seven-day reviewed-snapshot freshness, exact-origin HTTPS external-link integrity and responsive/keyboard accessibility contracts","status":"done","evidence":"Issue #40 / PR #41 merged to main as 9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e; exact-head public Actions run #14 passed (71 tests, catalogue/linkage/roadmap checks)."},
-    {"id":"production-branch","title":"Owner confirms Cloudflare Pages production branch and root directory; no provider changes by Central development","status":"owner-gated"},
-    {"id":"signed-downloads","title":"Release manifest, strict validator and manifest-driven downloads; pending entries remain no-download, published requires URL, file SHA-256, signing certificate SHA-256 and versionCode","status":"done","evidence":"scripts/validate-release-manifest.mjs and scripts/release-manifest.test.mjs; four stable app entries currently pending, zero published."},
-    {"id":"release-index","title":"Deterministic release index generated from authoritative manifest and drift-checked; pending entries omit download fields","status":"done","evidence":"scripts/release-index.mjs, scripts/check-release-index.mjs and scripts/release-index.test.mjs; four pending, zero downloadable."},
-    {"id":"catalogue-release-history","title":"Release history, channel metadata, pending blockers, catalogue filters and clear-search","status":"done","evidence":"assets/release-history.mjs and scripts/release-history.test.mjs; pending dates remain null."},
-    {"id":"release-readiness-guidance","title":"Ordered release-readiness guidance and verify-before-install instructions only for integrity-complete published entries","status":"done","evidence":"assets/release-readiness.mjs and scripts/release-readiness.test.mjs."},
-    {"id":"benchmark-headers-a11y","title":"Security response-header source contracts and accessible focus/target sizing","status":"done","evidence":"scripts/security-headers.test.mjs and scripts/accessibility.test.mjs; host delivery and full WCAG audit remain unverified."},
-    {"id":"catalogue-provenance-refresh","title":"Source-only reviewed public snapshot refresh workflow with commit evidence, diff summary and freshness review; no live identity API","status":"active","evidence":"Issue #42; branch work/42-catalogue-refresh-review-packet. Offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and pending/published release counts. Does not write or fetch snapshots."},
-    {"id":"public-link-change-control","title":"Controlled exact-origin allow-list change review, redirect policy documentation and offline fixture tests","status":"active","evidence":"Issue #44; scripts/public-link-change-control.mjs and scripts/public-link-change-control.test.mjs; npm run check:link-change-control. Proposal only: no network requests, redirects followed or runtime-config writes."},
-    {"id":"accessibility-audit-evidence","title":"Human WCAG review checklist, keyboard walkthrough evidence and reproducible contrast/responsive checks; no conformance claim without audit","status":"active","evidence":"Issue #47; scripts/check-accessibility.mjs and scripts/check-accessibility.test.mjs calculate contrast from checked-in CSS token values and verify source structure. docs/ACCESSIBILITY_AUDIT_EVIDENCE.md records WCAG 2.2 SC checklist and keyboard walkthrough; human evidence remains UNVERIFIED/pending. No conformance claim."},
-    {"id":"release-evidence-ingestion","title":"Auditable source-only import of real owner-approved signed release evidence; binary publication remains owner-gated","status":"owner-gated"}
+    {
+      "id": "anonymous-boundary",
+      "title": "Anonymous-only runtime and public presentation boundary; remove credentials, account UI, entitlement hooks and account-tier metadata",
+      "status": "done",
+      "evidence": "Issue #38 / PR #39 merged as c1b17577b41c80332bd76015683545f179ce709a; exact-head Actions run #11 passed 56 tests."
+    },
+    {
+      "id": "provenance-links-a11y",
+      "title": "Seven-day reviewed-snapshot freshness, exact-origin HTTPS external-link integrity and responsive/keyboard accessibility contracts",
+      "status": "done",
+      "evidence": "Issue #40 / PR #41 merged to main as 9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e; exact-head public Actions run #14 passed (71 tests, catalogue/linkage/roadmap checks)."
+    },
+    {
+      "id": "production-branch",
+      "title": "Owner confirms Cloudflare Pages production branch and root directory; no provider changes by Central development",
+      "status": "owner-gated"
+    },
+    {
+      "id": "signed-downloads",
+      "title": "Release manifest, strict validator and manifest-driven downloads; pending entries remain no-download, published requires URL, file SHA-256, signing certificate SHA-256 and versionCode",
+      "status": "done",
+      "evidence": "scripts/validate-release-manifest.mjs and scripts/release-manifest.test.mjs; four stable app entries currently pending, zero published."
+    },
+    {
+      "id": "release-index",
+      "title": "Deterministic release index generated from authoritative manifest and drift-checked; pending entries omit download fields",
+      "status": "done",
+      "evidence": "scripts/release-index.mjs, scripts/check-release-index.mjs and scripts/release-index.test.mjs; four pending, zero downloadable."
+    },
+    {
+      "id": "catalogue-release-history",
+      "title": "Release history, channel metadata, pending blockers, catalogue filters and clear-search",
+      "status": "done",
+      "evidence": "assets/release-history.mjs and scripts/release-history.test.mjs; pending dates remain null."
+    },
+    {
+      "id": "release-readiness-guidance",
+      "title": "Ordered release-readiness guidance and verify-before-install instructions only for integrity-complete published entries",
+      "status": "done",
+      "evidence": "assets/release-readiness.mjs and scripts/release-readiness.test.mjs."
+    },
+    {
+      "id": "benchmark-headers-a11y",
+      "title": "Security response-header source contracts and accessible focus/target sizing",
+      "status": "done",
+      "evidence": "scripts/security-headers.test.mjs and scripts/accessibility.test.mjs; host delivery and full WCAG audit remain unverified."
+    },
+    {
+      "id": "catalogue-provenance-refresh",
+      "title": "Source-only reviewed public snapshot refresh workflow with commit evidence, diff summary and freshness review; no live identity API",
+      "status": "active",
+      "evidence": "Issue #42; branch work/42-catalogue-refresh-review-packet. Offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and pending/published release counts. Does not write or fetch snapshots."
+    },
+    {
+      "id": "public-link-change-control",
+      "title": "Controlled exact-origin allow-list change review, redirect policy documentation and offline fixture tests",
+      "status": "active",
+      "evidence": "Issue #44; scripts/public-link-change-control.mjs and scripts/public-link-change-control.test.mjs; npm run check:link-change-control. Proposal only: no network requests, redirects followed or runtime-config writes."
+    },
+    {
+      "id": "accessibility-audit-evidence",
+      "title": "Human WCAG review checklist, keyboard walkthrough evidence and reproducible contrast/responsive checks; no conformance claim without audit",
+      "status": "active",
+      "evidence": "Issue #47; scripts/check-accessibility.mjs and scripts/check-accessibility.test.mjs calculate contrast from checked-in CSS token values and verify source structure. docs/ACCESSIBILITY_AUDIT_EVIDENCE.md records WCAG 2.2 SC checklist and keyboard walkthrough; human evidence remains UNVERIFIED/pending. No conformance claim."
+    },
+    {
+      "id": "release-evidence-ingestion",
+      "title": "Auditable source-only import of real owner-approved signed release evidence; binary publication remains owner-gated",
+      "status": "owner-gated"
+    }
   ],
   "decisions": {
     "identity": "Central has no identity role; SmartHub remains separate and is not integrated by Central",
