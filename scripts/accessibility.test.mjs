@@ -150,3 +150,9 @@ test("load errors announce concisely, not full section contents", () => {
     assert.ok(match[1].length <= 90, `notice too long: ${match[1]}`);
   }
 });
+
+test("primary buttons and footer links retain 44px targets and bottom scroll padding", () => {
+  assert.match(styles, /\\.button\\{[^}]*min-height:44px/);
+  assert.match(styles, /\\.site-footer a\\{[^}]*min-height:44px/);
+  assert.match(styles, /html\\{[^}]*scroll-padding-bottom:140px/);
+});
