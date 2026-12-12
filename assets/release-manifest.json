@@ -1,6 +1,20 @@
 {
   "schema": "central-release-manifest/v1",
   "note": "Pending entries are no-download: downloadUrl/sha256/signingCertificateSha256 stay null until the owner publishes a signed APK with its SHA-256. Published requires all three plus a positive versionCode (enforced by scripts/validate-release-manifest.mjs and docs/design/release-manifest.schema.json).",
+  "channels": {
+    "stable": {
+      "label": "Stable",
+      "audience": "Everyone",
+      "description": "Owner-signed public releases with a verified SHA-256 and signing certificate.",
+      "warning": null
+    },
+    "tester": {
+      "label": "Tester",
+      "audience": "Owner-labelled testers only",
+      "description": "Pre-release builds for testing. Tester builds are never presented as stable.",
+      "warning": "Tester build — not a stable public release. Install only if the owner labelled it for you."
+    }
+  },
   "entries": [
     {
       "schema": "central-release/v1",
@@ -14,7 +28,9 @@
       "downloadUrl": null,
       "sha256": null,
       "signingCertificateSha256": null,
-      "notes": "Latest source pending a signed, verified public build."
+      "notes": "Latest source pending a signed, verified public build.",
+      "releasedAt": null,
+      "supersedes": null
     },
     {
       "schema": "central-release/v1",
@@ -28,7 +44,9 @@
       "downloadUrl": null,
       "sha256": null,
       "signingCertificateSha256": null,
-      "notes": "Latest source pending host/Firebase/signing and a verified public build."
+      "notes": "Latest source pending host/Firebase/signing and a verified public build.",
+      "releasedAt": null,
+      "supersedes": null
     },
     {
       "schema": "central-release/v1",
@@ -42,7 +60,9 @@
       "downloadUrl": null,
       "sha256": null,
       "signingCertificateSha256": null,
-      "notes": "Android version code not yet asserted; owner build/signing pending. Developer-only in the public catalogue until SmartHub entitlements verify."
+      "notes": "Android version code not yet asserted; owner build/signing pending. Developer-only in the public catalogue until SmartHub entitlements verify.",
+      "releasedAt": null,
+      "supersedes": null
     },
     {
       "schema": "central-release/v1",
@@ -56,7 +76,9 @@
       "downloadUrl": null,
       "sha256": null,
       "signingCertificateSha256": null,
-      "notes": "Android shell is device-gated (SmartHub PR #90); no download asserted."
+      "notes": "Android shell is device-gated (SmartHub PR #90); no download asserted.",
+      "releasedAt": null,
+      "supersedes": null
     }
   ]
 }

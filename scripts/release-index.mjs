@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { validateReleaseManifest } from "./validate-release-manifest.mjs";
+import { CHANNEL_METADATA } from "../assets/release-history.mjs";
 
 export const RELEASE_INDEX_SCHEMA = "central-release-index/v1";
 const CHANNEL_ORDER = { stable: 0, tester: 1 };
@@ -29,6 +30,9 @@ export function buildReleaseIndex(manifest, catalogue, runtime) {
         versionName: entry.versionName,
         versionCode: entry.versionCode,
         channel: entry.channel,
+        channelLabel: CHANNEL_METADATA[entry.channel].label,
+        releasedAt: entry.releasedAt ?? null,
+        supersedes: entry.supersedes ?? null,
         status: entry.status,
         downloadable: entry.status === "published",
       };

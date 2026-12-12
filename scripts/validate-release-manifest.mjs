@@ -5,6 +5,7 @@
 // Cross-checks the public catalogue so manifest and catalogue cannot drift.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { CHANNEL_METADATA } from "../assets/release-history.mjs";
 
 export const CANONICAL_APPS = {
   sanctuary: "com.thesanctuary.app",
@@ -20,7 +21,23 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
   assert.equal(manifest.schema, "central-release-manifest/v1", "manifest schema must be central-release-manifest/v1");
   assert.ok(Array.isArray(manifest.entries) && manifest.entries.length > 0, "manifest entries must be a non-empty array");
   assert.ok(!LEGACY_IDS.some((id) => JSON.stringify(manifest).includes(id)), "manifest must not carry a legacy package ID");
+  // Channel metadata is part of the manifest contract and must match the
+  // shared UI/test metadata, so tester can never be relabelled as stable.
+  assert.deepEqual(manifest.channels, CHANNEL_METADATA,
+    "manifest channels must match assets/release-history.mjs CHANNEL_METADATA");
   const seen = new Set();
+  // Release history: several versions per app+channel are allowed; the
+  // catalogue cross-check applies to the latest stable entry per app.
+  const latestStable = new Map();
+  for (const entry of manifest.entries) {
+    if (entry.channel !== "stable") continue;
+    const current = latestStable.get(entry.app);
+    const newer = !current ||
+      (entry.versionCode ?? -1) > (current.versionCode ?? -1) ||
+      ((entry.versionCode ?? -1) === (current.versionCode ?? -1) &&
+        String(entry.versionName).localeCompare(String(current.versionName), undefined, { numeric: true }) > 0);
+    if (newer) latestStable.set(entry.app, entry);
+  }
   const byId = new Map((catalogue?.projects ?? []).map((p) => [p.id, p]));
   for (const entry of manifest.entries) {
     const label = `${entry.app}/${entry.channel}`;
@@ -30,8 +47,19 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
     assert.match(entry.versionName ?? "", /^[0-9]+\.[0-9]+\.[0-9]+$/, `${label}: versionName must be semver-like`);
     assert.ok(["tester", "stable"].includes(entry.channel), `${label}: channel must be tester or stable`);
     assert.ok(["pending", "published"].includes(entry.status), `${label}: status must be pending or published`);
-    assert.ok(!seen.has(label), `${label}: duplicate app+channel entry`);
-    seen.add(label);
+    const historyKey = `${label}/${entry.versionName}`;
+    assert.ok(!seen.has(historyKey), `${label}: duplicate app+channel+version entry`);
+    seen.add(historyKey);
+    assert.ok(entry.releasedAt === null || entry.releasedAt === undefined ||
+      /^\d{4}-\d{2}-\d{2}$/.test(entry.releasedAt),
+      `${label}: releasedAt must be null (unasserted) or an ISO date`);
+    if (entry.status === "pending") {
+      assert.equal(entry.releasedAt ?? null, null,
+        `${label}: pending releasedAt must be null, never invented`);
+    }
+    assert.ok(entry.supersedes === null || entry.supersedes === undefined ||
+      (/^[0-9]+\.[0-9]+\.[0-9]+$/.test(entry.supersedes) && entry.supersedes !== entry.versionName),
+      `${label}: supersedes must be null or an earlier semver-like version`);
     if (entry.status === "pending") {
       assert.equal(entry.downloadUrl, null, `${label}: pending is no-download (downloadUrl must be null)`);
       assert.equal(entry.sha256, null, `${label}: pending sha256 must be null, never invented`);
@@ -55,7 +83,7 @@ export function validateReleaseManifest(manifest, catalogue, runtime) {
     const project = byId.get(entry.app);
     if (project?.android?.packageId) {
       assert.equal(entry.packageId, project.android.packageId, `${label}: packageId must match catalogue`);
-      if (entry.channel === "stable") {
+      if (entry.channel === "stable" && latestStable.get(entry.app) === entry) {
         assert.equal(entry.versionName, project.android.version, `${label}: version must match catalogue latest`);
         if (entry.versionCode !== null && project.android.versionCode !== null) {
           assert.equal(entry.versionCode, project.android.versionCode, `${label}: versionCode must match catalogue`);
