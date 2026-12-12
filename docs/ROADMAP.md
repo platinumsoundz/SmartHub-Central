@@ -72,3 +72,8 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 ## Active source package — issue #55
 
 - `catalogue-snapshot-diff-download-guard`: deterministic offline classification of added, removed and changed project/release entries between two supplied reviewed snapshots. The guard rejects a previously downloadable release losing its SHA-256, signing-certificate digest, version code or reviewed URL, and rejects a new downloadable entry without complete integrity fields and matching snapshot provenance. Pending entries remain no-download. The report never writes files, fetches a sibling API, publishes a release or creates a binary. Check: `npm run check:snapshot-diff`; report: `npm run report:snapshot-diff -- --before <snapshot.json> --after <snapshot.json>`.
+
+
+## Active source extension — issue #57
+
+- `public-link-redirect-fixture-guard`: extends the existing issue #44 public-link change-control package with offline URL admission fixtures. Only HTTPS targets whose exact origin is explicitly allow-listed pass. Credentials, protocol-relative/backslash forms, malformed encodings, redirect-like query keys and URL-valued redirect parameters fail closed. No network request is made and no redirect is followed. Check: `npm run check:public-link-redirect-fixtures`. Central remains anonymous-only; no runtime configuration is mutated.
