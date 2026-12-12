@@ -47,3 +47,9 @@ test("rejects future review timestamps and removals absent from the current list
   assert.ok(buildPublicLinkChangeProposal({ ...input, review: { ...review, reviewedAt: "2027-01-01T00:00:00.000Z" } }).blockers.some((x) => /future/.test(x)));
   assert.ok(buildPublicLinkChangeProposal({ ...input, add: [], remove: [guild] }).blockers.some((x) => /does not exist/.test(x)));
 });
+
+test("mutation: invalid proposal clock, extra review fields and impossible review dates block readiness", () => {
+  assert.ok(buildPublicLinkChangeProposal({ ...input, now: Number.NaN }).blockers.some((x) => /finite timestamp/.test(x)));
+  assert.ok(buildPublicLinkChangeProposal({ ...input, review: { ...review, internal: true } }).blockers.some((x) => /exactly reviewer/.test(x)));
+  assert.ok(buildPublicLinkChangeProposal({ ...input, review: { ...review, reviewedAt: "2026-02-30T12:00:00Z" } }).blockers.some((x) => /real RFC3339/.test(x)));
+});
