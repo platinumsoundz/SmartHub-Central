@@ -31,8 +31,13 @@ test("published entry without SHA-256 is rejected", () => {
 
 test("published entry on an untrusted origin is rejected", () => {
   const fixture = clone(manifest);
-  Object.assign(fixture.entries[0], { status: "published", sha256: "a".repeat(64),
-    signingCertificateSha256: "b".repeat(64), downloadUrl: "https://example.invalid/app.apk" });
+  Object.assign(fixture.entries[0], {
+    status: "published", sha256: "a".repeat(64), signingCertificateSha256: "b".repeat(64),
+    githubReleaseTag: "v1.0.8", assetFilename: "sanctuary-1.0.8.apk", sourceCommitSha: "c".repeat(40),
+    ownerApprovalRef: "https://github.com/platinumsoundz/The-Sanctuary/issues/999",
+    verifiedAt: "2026-12-12T20:00:00Z",
+    downloadUrl: "https://example.invalid/releases/download/v1.0.8/sanctuary-1.0.8.apk"
+  });
   assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /Central-hosted or on an allow-listed origin/);
 });
 
