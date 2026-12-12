@@ -28,9 +28,8 @@ for (const stale of ["com.guildsanctuary.app", "com.platinumsoundz.guild", "com.
   assert.ok(!JSON.stringify(catalogue).includes(stale), `catalogue must not carry ${stale}`);
 }
 
-// Public catalogue is exactly the manifest projects; developer-only and
-// non-app entries (Studio, Assets library, Cards) stay omitted until
-// SmartHub's authenticated catalogue/entitlements service is verified.
+// Public catalogue is exactly the reviewed public manifest; private and
+// developer-only entries are intentionally absent from this anonymous site.
 assert.deepEqual(
   catalogue.projects.map((project) => project.id),
   ["smarthub", "smarthub-central", "sanctuary", "guild"],
