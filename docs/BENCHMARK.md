@@ -54,3 +54,24 @@ Next.js/Supabase/Stripe/FCM/Capacitor patterns belong to SmartHub and the
 product apps, not Central (anonymous presentation/downloads only, no auth
 or tokens — see `AGENTS.md`). Those benchmarks are noted for the SmartHub
 benchmark pass after round 3.
+
+
+## Security response headers and accessibility targets (2026-12-12)
+
+- OWASP secure-header practice: keep the Content Security Policy restrictive
+  (self-hosted scripts/styles, no unsafe-inline/eval, no wildcard sources,
+  and frame-ancestors none); add same-origin Cross-Origin-Resource-Policy
+  and disable legacy cross-domain policy files. Apply the same policy to
+  the root site and the /v1 surface so route depth cannot weaken headers.
+  References: OWASP Secure Headers Project,
+  https://owasp.org/www-project-secure-headers/ ; OWASP CSP Cheat Sheet,
+  https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+- WCAG 2.2 AA target sizing: 24×24 CSS px minimum under SC 2.5.8; this
+  project deliberately uses 44px minimum for primary buttons and footer
+  links, with bottom scroll padding to keep focused/anchored content clear.
+  References: W3C WCAG 2.2 SC 2.5.8,
+  https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html ;
+  W3C WCAG 2.2 SC 2.4.11,
+  https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
+- Source assertions are regression guards, not a penetration test or a
+  complete WCAG conformance audit.
