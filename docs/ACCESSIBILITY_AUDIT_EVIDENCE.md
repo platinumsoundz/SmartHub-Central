@@ -6,7 +6,7 @@
 
 - Surfaces in scope: the root Central catalogue (index.html with assets/styles.css and assets/store.css) and the legacy V1 testing directory (v1/index.html, v1/styles.css, v1/releases.js).
 - Automated command: npm run check:accessibility; included in npm run check:all and public CI.
-- The script checks static interactive-name sources, image alt attributes, document language, static heading progression, visible focus rules, CSS token contrast calculated from checked-in custom-property values, viewport metadata and responsive width breakpoints.
+- The existing scripts check static interactive-name sources, image alt attributes, document language, static heading progression, visible focus rules, CSS token contrast, viewport metadata and responsive width breakpoints. The separate check:accessibility-evidence extension also checks skip links/landmarks, keyboard-native controls, positive tabindex, source-detectable Tab traps, 320 CSS-pixel responsive source rules, primary target-size declarations and reduced-motion overrides.
 - Source results are not a browser rendering test, screen-reader test, keyboard audit, mobile/device test, hosted-page audit, or WCAG conformance assessment.
 - No external audit service, browser automation, network probe, identity endpoint, or new dependency is introduced.
 
@@ -86,3 +86,8 @@ Run separately on the root catalogue and V1 testing directory. Start at the top 
 W3C, [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/). Success-criterion numbers above refer to the normative WCAG 2.2 specification. Techniques and Understanding documents are informative guidance, not substitutes for evaluating the criteria.
 
 **No WCAG 2.2 AA conformance claim is made.** This evidence record remains incomplete until the human review is performed and findings are resolved or explicitly accepted by the responsible reviewer.
+
+
+## Additional keyboard and responsive source evidence (issue #52)
+
+check:accessibility-evidence runs scripts/accessibility-keyboard-responsive.test.mjs and scripts/accessibility-keyboard-responsive.mjs. It verifies source-level skip-link/landmark structure on root and V1, visible focus declarations, native keyboard control patterns, absence of positive tabindex, absence of a detectable Tab focus loop, 320 CSS-pixel responsive breakpoints/single-column rules, 44px primary target declarations (above WCAG 2.2 SC 2.5.8's 24px minimum), and prefers-reduced-motion overrides. These are source assertions only, not rendered viewport/keyboard/assistive-technology evidence. **Human WCAG audit remains UNVERIFIED; no conformance claim.** See KEYBOARD_RESPONSIVE_ACCESSIBILITY_BENCHMARK.md.

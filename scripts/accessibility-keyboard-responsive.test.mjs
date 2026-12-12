@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { SOURCES, auditKeyboardResponsive } from "./accessibility-keyboard-responsive.mjs";
+const mutate=(path,from,to)=>{const next={...SOURCES};assert.ok(next[path].includes(from),"fixture anchor missing: "+from);next[path]=next[path].replace(from,to);return next;};
+test("current root and V1 source provide skip links and semantic landmarks",()=>assert.deepEqual(auditKeyboardResponsive(SOURCES),[]));
+test("mutation: missing skip link fails",()=>assert.ok(auditKeyboardResponsive(mutate("index.html",'class="skip-link" href="#main"','class="skip-link" href="#missing"')).some(x=>x.includes("skip link"))));
+test("mutation: missing main landmark fails",()=>assert.ok(auditKeyboardResponsive(mutate("index.html",'<main id="main" tabindex="-1">','<div id="main">')).some(x=>x.includes("landmarks"))));
+test("mutation: positive tabindex fails",()=>assert.ok(auditKeyboardResponsive(mutate("index.html",'<a class="brand"','<a tabindex="2" class="brand"')).some(x=>x.includes("positive tabindex"))));
+test("mutation: custom div button role fails",()=>assert.ok(auditKeyboardResponsive(mutate("index.html","</body>",'<div role="button">Open</div></body>')).some(x=>x.includes("non-native interactive"))));
+test("mutation: source-detectable Tab focus trap fails",()=>{const next={...SOURCES};next["assets/app.js"] += "\ndocument.addEventListener(\"keydown\",event=>{if(event.key===\"Tab\"){event.preventDefault();firstElement.focus();lastElement.focus();}});";assert.ok(auditKeyboardResponsive(next).some(x=>x.includes("Tab focus trap")));});
+test("mutation: missing visible focus fails",()=>assert.ok(auditKeyboardResponsive(mutate("assets/styles.css",":focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}",":focus-visible{outline:none}")).some(x=>x.includes("visible focus"))));
+test("mutation: missing 320px responsive single-column rule fails",()=>assert.ok(auditKeyboardResponsive(mutate("assets/store.css","@media(max-width:680px){.store-toolbar{grid-template-columns:1fr}","@media(max-width:680px){.store-toolbar{grid-template-columns:2fr}")).some(x=>x.includes("320 CSS px"))));
+test("mutation: undersized primary menu target fails",()=>assert.ok(auditKeyboardResponsive(mutate("assets/styles.css",".menu-toggle{min-width:44px;min-height:44px;cursor:pointer}",".menu-toggle{min-width:20px;min-height:20px;cursor:pointer}")).some(x=>x.includes("Primary targets"))));
+test("mutation: missing reduced-motion override fails",()=>assert.ok(auditKeyboardResponsive(mutate("v1/styles.css","@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}","")).some(x=>x.includes("reduced-motion"))));
