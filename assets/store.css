@@ -39,3 +39,8 @@
 .platform-available{color:#91e5c1}.platform-pending{color:#8b9bb1}.platform-available:before{content:"? ";color:#91e5c1}.platform-pending:before{content:"? ";color:#8295ad}
 
 .store-tester-warning{color:#f1cf8b;border-top:1px solid #b89a5a55;margin-top:12px;padding-top:12px}
+
+/* Accessibility polish (2026-12-12): target size and release heading. */
+.store-action{min-height:44px;gap:6px}
+.store-action.is-disabled{cursor:not-allowed}
+.release-card-details h3{font-size:.86rem;margin:0}

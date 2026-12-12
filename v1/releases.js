@@ -32,10 +32,13 @@
       for (const release of releases) {
         const card = make('article', 'verified-release-card');
         const copy = make('div', 'verified-release-copy');
-        copy.append(make('strong', '', release.projectName + ' · v' + release.version));
+        copy.append(make('h4', 'verified-release-title', release.projectName + ' · v' + release.version));
         copy.append(make('small', '', 'Verified public APK · ' + release.packageId + ' · version code ' + release.versionCode));
         if (release.releaseNotes) copy.append(make('p', '', release.releaseNotes));
-        const link = make('a', 'button primary', 'Download verified APK ↓');
+        const link = make('a', 'button primary', 'Download verified APK ');
+        const glyph = make('span', '', '↓');
+        glyph.setAttribute('aria-hidden', 'true');
+        link.append(glyph, make('span', 'visually-hidden', '(opens in a new tab)'));
         link.href = release.downloadUrl;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';

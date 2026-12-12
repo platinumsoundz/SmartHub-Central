@@ -10,6 +10,13 @@
       toggle.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("open", open);
     });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        toggle.setAttribute("aria-expanded", "false");
+        nav.classList.remove("open");
+        toggle.focus();
+      }
+    });
     nav.addEventListener("click", (event) => {
       if (event.target.closest("a")) {
         toggle.setAttribute("aria-expanded", "false");
@@ -24,8 +31,9 @@
   function notice(message) {
     const target = byId("central-notice");
     if (!target) return;
-    target.textContent = message;
     target.hidden = false;
+    target.textContent = "";
+    requestAnimationFrame(() => { target.textContent = message; });
   }
 
   async function readJson(url) {
@@ -58,11 +66,18 @@
 
   function makeAction(label, href, className) {
     const safeUrl = safeHttpsUrl(href);
-    if (!safeUrl) return element("span", "store-action is-disabled", label + " unavailable");
+    if (!safeUrl) {
+      const disabled = element("span", "store-action is-disabled", label + " unavailable");
+      disabled.setAttribute("aria-disabled", "true");
+      return disabled;
+    }
     const link = element("a", className || "store-action", label);
     link.href = safeUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    const glyph = element("span", "", "↗");
+    glyph.setAttribute("aria-hidden", "true");
+    link.append(glyph, element("span", "visually-hidden", "(opens in a new tab)"));
     return link;
   }
 
@@ -81,6 +96,10 @@
 
     grid.replaceChildren();
     if (count) count.textContent = filtered.length + " AVAILABLE";
+    const status = byId("project-results-status");
+    if (status) status.textContent = filtered.length === 0
+      ? "No public apps match that search."
+      : filtered.length + (filtered.length === 1 ? " public app" : " public apps") + " shown.";
 
     if (filtered.length === 0) {
       grid.append(element("p", "store-empty", "No public apps match that search."));
@@ -165,7 +184,7 @@
     for (const release of approved) {
       const card = element("article", "release-card");
       const details = element("div", "release-card-details");
-      details.append(element("strong", "", release.projectName + " · v" + release.version));
+      details.append(element("h3", "release-card-title", release.projectName + " · v" + release.version));
       details.append(element("small", "", release.status === "tester" ? "TESTER BUILD · Debug-signed · not a production release" : "Verified release · " + (release.channel || "public")));
       card.append(details);
       card.append(makeAction(release.status === "tester" ? "Download tester APK" : (release.platform === "android" || !release.platform ? "Download Android APK" : "Download " + String(release.platform).toUpperCase() + " build"), release.downloadUrl, "store-action store-action-primary"));
@@ -179,7 +198,9 @@
     target.replaceChildren();
     if (!Array.isArray(updates) || updates.length === 0) {
       const empty = element("div", "empty-update");
-      empty.append(element("span", "", "✧"));
+      const glyph = element("span", "", "✧");
+      glyph.setAttribute("aria-hidden", "true");
+      empty.append(glyph);
       const copy = element("div");
       copy.append(element("strong", "", "Project updates are not connected yet"));
       copy.append(element("p", "", "Release notes and announcements will appear here when trusted project feeds are available."));
@@ -193,7 +214,11 @@
       item.append(element("small", "store-category", update.projectName || "Ecosystem update"));
       item.append(element("h3", "", update.title || "Project update"));
       item.append(element("p", "", update.summary || ""));
-      if (update.publishedAt) item.append(element("time", "update-date", update.publishedAt));
+      if (update.publishedAt) {
+        const time = element("time", "update-date", update.publishedAt);
+        if (!Number.isNaN(Date.parse(update.publishedAt))) time.dateTime = update.publishedAt;
+        item.append(time);
+      }
       target.append(item);
     }
   }
@@ -271,6 +296,8 @@
       if (grid) {
         grid.replaceChildren(element("p", "store-empty", "The public catalogue could not be loaded. Please try again later."));
       }
+      const status = byId("project-results-status");
+      if (status) status.textContent = "The public catalogue could not be loaded.";
       renderReleases([]);
       renderUpdates([]);
       notice("Central could not load its catalogue. No project access or release availability has been assumed.");
