@@ -25,6 +25,6 @@
     "check:link-change-control": "node --test scripts/public-link-change-control.test.mjs",
     "check:accessibility-audit": "node --test scripts/accessibility-contrast-audit.test.mjs && node scripts/accessibility-contrast-audit.mjs",
     "check:accessibility": "node scripts/check-accessibility.mjs",
-    "check:release-provenance": "node --test scripts/release-provenance.test.mjs"
+    "check:release-provenance": "node scripts/check-release-provenance.mjs && node --test scripts/release-provenance.test.mjs"
   }
 }
