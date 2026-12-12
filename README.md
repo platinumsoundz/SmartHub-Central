@@ -29,7 +29,7 @@ The current frontend does not authenticate users itself, read live permissions, 
 
 Central never receives passwords, sessions or access tokens. Basic SmartHub accounts get Sanctuary + The Guild (Guild via labelled external preview launch until a canonical Guild origin is verified); restricted catalogue entries still require a trusted SmartHub entitlements response.
 
-Licence: proprietary — all rights reserved (owner decision, 2026-12-12); see [LICENSE](LICENSE). The Sanctuary owner-tester/debug APK was withdrawn from the catalogue on 2026-12-12 (Ash-authorized): Sanctuary Android (`com.thesanctuary.app`, source v1.0.7) and The Guild Android (`com.theguild.app`, source v1.1.0, web preview only) stay pending until signed builds are verified and published by the owner. See docs/ECOSYSTEM_IDENTITY_AND_CATALOGUE.md for the canonical SmartHub/Central split and catalogue accuracy rules.
+Licence: proprietary — all rights reserved (owner decision, 2026-12-12); see [LICENSE](LICENSE). The Sanctuary owner-tester/debug APK was withdrawn from the catalogue on 2026-12-12 (Ash-authorized): Sanctuary Android (`com.thesanctuary.app`, source v1.0.8/code 9) and The Guild Android (`com.theguild.app`, source v1.1.1/code 3, web preview only) stay pending until signed builds are verified and published by the owner. See docs/ECOSYSTEM_IDENTITY_AND_CATALOGUE.md for the canonical SmartHub/Central split and catalogue accuracy rules.
 
 ## Local preview
 

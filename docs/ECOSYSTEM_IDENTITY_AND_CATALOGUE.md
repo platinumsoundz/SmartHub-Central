@@ -32,9 +32,9 @@ not deploy until the owner confirms the Cloudflare production branch/root.
 | --- | --- | --- | --- |
 | SmartHub | Public, sign-in/account centre | Not published; package ID not asserted | Identity authority; owner to verify Play ID before any shell release |
 | SmartHub Central | Public front door | Not published | This site |
-| The Sanctuary | Basic tier, verified external web launch | `com.thesanctuary.app`, **pending** (source v1.0.7) | Owner-tester/debug APK withdrawn 2026-12-12; public-only, no tester groups |
-| The Guild | Basic tier, labelled external **preview** web launch | `com.theguild.app`, **pending** in catalogue + release allowlist, no download asserted (source v1.1.0) | Own non-spiritual identity; The 5 Sleeves Game is a Coming Soon library listing inside Guild only, not playable and not a Central catalogue entry |
-| Platinum Studio | Omitted (developer-only) | `com.platinumsoundz.platinumstudio` in release allowlist only | Appears only via SmartHub's authenticated catalogue once verified |
+| The Sanctuary | Basic tier, verified external web launch | `com.thesanctuary.app`, **pending** (source v1.0.8/code 9) | Owner-tester/debug APK withdrawn 2026-12-12; public-only, no tester groups |
+| The Guild | Basic tier, labelled external **preview** web launch | `com.theguild.app`, **pending** in catalogue + release allowlist, no download asserted (source v1.1.1/code 3) | Own non-spiritual identity; The 5 Sleeves Game is a Coming Soon library listing inside Guild only, not playable and not a Central catalogue entry |
+| Platinum Studio | Omitted (developer-only) | `com.platinumstudio.app` in release allowlist only | Appears only via SmartHub's authenticated catalogue once verified |
 | Platinum Assets | Omitted | — | Shared asset library, not an app |
 | Cards & Puzzles | Omitted (developer-only) | — | Developer-only per SmartHub registry |
 

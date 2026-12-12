@@ -27,9 +27,9 @@
         "preview": false
       },
       "android": {
-        "packageId": null,
+        "packageId": "com.smarthub.app",
         "releaseStatus": "not-published",
-        "version": null,
+        "version": "0.1.1",
         "versionCode": null,
         "downloadUrl": null,
         "sha256": null,
@@ -37,7 +37,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Canonical package com.smarthub.app (Ash 2026-12-12); bundled shell draft pending device retest, no download asserted."
       },
       "pwa": {
         "status": "not-verified",
@@ -117,15 +117,15 @@
       "android": {
         "packageId": "com.thesanctuary.app",
         "releaseStatus": "pending",
-        "version": null,
-        "versionCode": null,
+        "version": "1.0.8",
+        "versionCode": 9,
         "downloadUrl": null,
         "sha256": null,
         "signingCertificateSha256": null,
         "distributionChannel": "public",
         "debugSigned": false,
         "sourceCommit": null,
-        "notes": "Public standalone APK pending a signed, verified build (Sanctuary source v1.0.7). No tester or debug-signed APK is advertised."
+        "notes": "Latest source v1.0.8/code 9 pending a signed, verified public build. Tester slot: owner-labelled tester APK may be listed here with SHA-256 once built; no download asserted yet."
       },
       "pwa": {
         "status": "not-verified",
@@ -161,15 +161,15 @@
       "android": {
         "packageId": "com.theguild.app",
         "releaseStatus": "pending",
-        "version": null,
-        "versionCode": null,
+        "version": "1.1.1",
+        "versionCode": 3,
         "downloadUrl": null,
         "sha256": null,
         "signingCertificateSha256": null,
         "distributionChannel": "public",
         "debugSigned": false,
         "sourceCommit": null,
-        "notes": "Public standalone APK pending a signed, verified build (Guild source v1.1.0). No tester or debug-signed APK is advertised."
+        "notes": "Latest source v1.1.1/code 3 pending a signed, verified public build. Tester slot: owner-labelled tester APK may be listed here with SHA-256 once built; no download asserted yet."
       },
       "pwa": {
         "status": "not-verified",

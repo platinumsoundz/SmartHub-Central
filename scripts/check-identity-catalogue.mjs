@@ -11,20 +11,20 @@ const runtime = JSON.parse(read("../assets/runtime-config.json"));
 const sync = read("./sync-approved-releases.mjs");
 const index = read("../index.html");
 
-// Canonical release allowlist IDs (owner Play-availability checks still
-// required before any publication; SmartHub's own ID is not asserted here
-// until the owner verifies it).
+// Canonical release allowlist IDs (Ash 2026-12-12; owner Play-availability
+// checks still required before any publication).
 for (const [id, packageId] of [
   ["sanctuary", "com.thesanctuary.app"],
   ["guild", "com.theguild.app"],
-  ["platinum-studio", "com.platinumsoundz.platinumstudio"],
+  ["platinum-studio", "com.platinumstudio.app"],
+  ["smarthub", "com.smarthub.app"],
 ]) {
   assert.ok(
     sync.includes(`['${id}', { name:`) && sync.includes(`packageId: '${packageId}'`),
     `sync allowlist must pin ${id} to ${packageId}`,
   );
 }
-for (const stale of ["com.guildsanctuary.app", "com.platinumsoundz.guild"]) {
+for (const stale of ["com.guildsanctuary.app", "com.platinumsoundz.guild", "com.platinumsoundz.platinumstudio", "org.eu.smartecohub.app"]) {
   assert.ok(!sync.includes(stale), `stale package ID ${stale} must not return`);
   assert.ok(!JSON.stringify(catalogue).includes(stale), `catalogue must not carry ${stale}`);
 }
