@@ -29,13 +29,16 @@ Pending release entries remain no-download. A published entry requires a real ap
 
 - `provenance-links-a11y` (done): issue #40 / PR #41 merged to main as `9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e`. Exact-head public Actions run #14 passed 71 tests plus catalogue, linkage and roadmap checks.
 
+## Completed source packages
+
+- `catalogue-provenance-refresh` (done, source; issue #42 / PR #43): merged offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and release state. It does not fetch SmartHub, write snapshots or publish releases.
+- `public-link-change-control` (done, source; issue #44 / PR #45): merged offline exact-origin allow-list change proposal with reviewer, rationale, issue and exact-proposal approval evidence. It does not probe destinations, follow redirects or mutate the runtime allow-list.
+
 ## Next Central queue
 
-1. `catalogue-provenance-refresh` (active, issue #42): offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and release state; never connect to a live identity/account API. The packet does not write or publish a snapshot.
-2. `public-link-change-control` (active, issue #44): deterministic offline proposal for exact-origin additions/removals; explicit reviewer, rationale, issue and approval record; no network probing, redirect following or runtime-config mutation.
-3. `accessibility-audit-evidence`: keyboard walkthrough evidence template, automated contrast calculations for actual token pairs, responsive snapshots if available and a human WCAG review checklist. Source tests are not a WCAG conformance claim.
-4. `release-evidence-ingestion` (owner-gated): auditable source-only import of real owner-approved release evidence; never create or publish binaries from placeholder data.
-5. `production-branch` (owner-gated): owner confirms Cloudflare Pages production branch and root directory. Existing source evidence says live site may use `feature/central-v1-testing-page` with root `/v1`; do not change provider settings or deploy.
+1. `accessibility-audit-evidence` (next source package): keyboard walkthrough evidence template, reproducible contrast calculations for actual token pairs, responsive snapshots where available and a human WCAG review checklist. Automated checks are not a WCAG conformance claim.
+2. `release-evidence-ingestion` (owner-gated): auditable source-only import of real owner-approved release evidence; binary publication remains owner-gated.
+3. `production-branch` (owner-gated): owner confirms Cloudflare Pages production branch and root directory. Existing source evidence says live site may use `feature/central-v1-testing-page` with root `/v1`; do not change provider settings or deploy.
 
 ## Six-repository development programme
 
