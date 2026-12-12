@@ -7,6 +7,10 @@ const data = JSON.parse(readFileSync(new URL('../docs/roadmap.json', import.meta
 const fail = [];
 if (data.schema !== 'ecosystem-roadmap/v1') fail.push('schema');
 if (!data.repo || !data.role) fail.push('repo/role');
+if (!/anonymous public presentation.*verified-download/i.test(data.role)) fail.push('anonymous-only role');
+if ((data.phases ?? []).some((phase) => /identity|federation|entitlement|account/i.test(phase))) fail.push('forbidden identity/account phase');
+if (data.decisions?.identity !== 'Central has no identity role; SmartHub remains separate and is not integrated by Central') fail.push('identity boundary decision');
+if (data.decisions?.downloads !== 'only real approved signed artefacts with complete integrity evidence; pending means no download') fail.push('verified-download decision');
 if (!Array.isArray(data.items) || data.items.length < 3) fail.push('items>=3');
 for (const it of data.items ?? []) {
   if (!it.id || !it.title || !['active','planned','gated','owner-gated','done'].includes(it.status)) fail.push(`item ${it.id}`);
