@@ -9,6 +9,8 @@
     "check:catalogue": "node scripts/validate-catalogue.mjs",
     "check:linkage": "node scripts/check-linkage.mjs",
     "check:releases": "node scripts/check-releases.mjs",
-    "check:all": "npm run check:catalogue && npm run check:linkage && npm run check:releases && npm test"
+    "check:all": "npm run check:catalogue && npm run check:catalogue-manifest && npm run check:linkage && npm run check:releases && npm test",
+    "check:catalogue-manifest": "node scripts/check-catalogue-manifest.mjs",
+    "sync:catalogue-manifest": "node scripts/sync-catalogue-manifest.mjs"
   }
 }

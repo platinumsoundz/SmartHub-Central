@@ -5,13 +5,19 @@ import { readFileSync } from "node:fs";
 const catalogue = JSON.parse(readFileSync(new URL("../assets/catalogue.json", import.meta.url), "utf8"));
 const runtime = JSON.parse(readFileSync(new URL("../assets/runtime-config.json", import.meta.url), "utf8"));
 
-test("only the public Sanctuary project is exposed in the bootstrap catalogue", () => {
-  assert.deepEqual(catalogue.projects.map((project) => project.id), ["sanctuary"]);
-  assert.equal(catalogue.projects[0].intendedAudience, "public");
+test("only manifest public projects are exposed in the catalogue (C3)", () => {
+  assert.deepEqual(catalogue.projects.map((project) => project.id), ["smarthub", "smarthub-central", "sanctuary", "guild"]);
+  assert.ok(catalogue.projects.every((project) => project.intendedAudience === "public"));
+  assert.equal(catalogue.sourceStatus, "reviewed-manifest-snapshot");
+  assert.equal(catalogue.authoritative, false);
+  const guild = catalogue.projects.find((project) => project.id === "guild");
+  assert.equal(guild.accessTier, "basic");
+  assert.equal(guild.web.status, "preview");
+  assert.equal(guild.android.packageId, null);
 });
 
 test("the Sanctuary APK is listed only as a clearly labelled owner tester build", () => {
-  const android = catalogue.projects[0].android;
+  const android = catalogue.projects.find((project) => project.id === "sanctuary").android;
   assert.equal(android.packageId, "com.guildsanctuary.app");
   assert.equal(android.releaseStatus, "available");
   assert.equal(android.distributionChannel, "owner-tester");
@@ -26,7 +32,7 @@ test("the Sanctuary APK is listed only as a clearly labelled owner tester build"
 });
 
 test("verified Sanctuary website opens externally and embedding remains disabled", () => {
-  const web = catalogue.projects[0].web;
+  const web = catalogue.projects.find((project) => project.id === "sanctuary").web;
   assert.equal(web.status, "verified");
   assert.equal(web.url, "https://sanctuary-home.vercel.app");
   assert.equal(web.embedAllowed, false);
@@ -49,7 +55,7 @@ test("auth handoff is exact and no catalogue, release or update endpoint is gues
 });
 
 test("the catalogue models independent PWA, Android, iOS and desktop distribution", () => {
-  const project = catalogue.projects[0];
+  const project = catalogue.projects.find((project) => project.id === "sanctuary");
   assert.equal(project.pwa.status, "not-verified");
   assert.equal(project.pwa.url, null);
   assert.equal(project.ios.status, "not-published");
@@ -85,7 +91,7 @@ test("behavioural: debug-signed release labelled approved is rejected", () => {
   const fixture = clone(catalogue);
   fixture.releases[0].status = "approved";
   fixture.releases[0].channel = "public";
-  fixture.projects[0].android.distributionChannel = "public";
+  fixture.projects.find((project) => project.id === "sanctuary").android.distributionChannel = "public";
   assert.throws(() => validateCatalogue(fixture, clone(runtime)), /must not be debug-signed/);
 });
 
@@ -93,7 +99,7 @@ test("behavioural: missing or inexact source commit is rejected", () => {
   for (const bad of [null, undefined, "abc123", "z".repeat(40)]) {
     const fixture = clone(catalogue);
     fixture.releases[0].sourceCommit = bad;
-    fixture.projects[0].android.sourceCommit = bad;
+    fixture.projects.find((project) => project.id === "sanctuary").android.sourceCommit = bad;
     assert.throws(() => validateCatalogue(fixture, clone(runtime)), /exact source commit/);
   }
 });
@@ -116,11 +122,11 @@ test("behavioural: channel and notes mismatches against the listing are rejected
 test("behavioural: invalid artifact size and minimum SDK are rejected", () => {
   const sizeFixture = clone(catalogue);
   sizeFixture.releases[0].artifactSizeBytes = -1;
-  sizeFixture.projects[0].android.artifactSizeBytes = -1;
+  sizeFixture.projects.find((project) => project.id === "sanctuary").android.artifactSizeBytes = -1;
   assert.throws(() => validateCatalogue(sizeFixture, clone(runtime)), /artifact size must be a positive safe integer/);
   const sdkFixture = clone(catalogue);
   sdkFixture.releases[0].minAndroidSdk = 12;
-  sdkFixture.projects[0].android.minAndroidSdk = 12;
+  sdkFixture.projects.find((project) => project.id === "sanctuary").android.minAndroidSdk = 12;
   assert.throws(() => validateCatalogue(sdkFixture, clone(runtime)), /minimum Android SDK/);
 });
 
@@ -159,9 +165,9 @@ test("behavioural: sync-script output passes the validator (canonical fields)", 
 
   const fixture = clone(catalogue);
   applyVerifiedReleases(fixture, [record], new Set(["sanctuary"]));
-  assert.equal(fixture.projects[0].android.distributionChannel, "public");
-  assert.equal(fixture.projects[0].android.debugSigned, false);
-  assert.equal(fixture.projects[0].android.notes, record.notes);
+  assert.equal(fixture.projects.find((project) => project.id === "sanctuary").android.distributionChannel, "public");
+  assert.equal(fixture.projects.find((project) => project.id === "sanctuary").android.debugSigned, false);
+  assert.equal(fixture.projects.find((project) => project.id === "sanctuary").android.notes, record.notes);
   assert.doesNotThrow(() => validateCatalogue(fixture, clone(runtime)));
 });
 

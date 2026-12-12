@@ -15,7 +15,9 @@ Central must not make authorization decisions on its own. Hiding a link or downl
 
 ## Current status
 
-The static Central shell now has a manifest-driven public catalogue, release and update surfaces, a local preview server, and checks that prevent unverified links or APKs from being advertised. The bootstrap catalogue exposes only the public Sanctuary entry. Developer-only projects remain hidden until SmartHub's authenticated catalogue and entitlement service is implemented and verified.
+The static Central shell now has a manifest-driven public catalogue, release and update surfaces, a local preview server, and checks that prevent unverified links or APKs from being advertised. The public catalogue is a reviewed manifest snapshot exported from SmartHub's project registry (batch C3): SmartHub, SmartHub Central, The Sanctuary and The Guild (external preview launch, labelled preview). Developer-only projects are omitted entirely until SmartHub's authenticated catalogue and entitlement service is implemented and verified.
+
+Catalogue update flow: edit the registry in SmartHub (`src/lib/project-registry.ts`, `publicCatalogue` opt-in), run SmartHub's `scripts/export-central-catalogue.mjs`, copy the manifest to `assets/central-catalogue-manifest.json` here by PR, then run `npm run sync:catalogue-manifest` to regenerate `assets/catalogue.json` (release records are preserved). `npm run check:all` fails on manifest/catalogue drift. The snapshot is `authoritative: false` — presentation data only, never an access grant.
 
 The current frontend does not authenticate users itself, read live permissions, inspect installed Android apps or publish APKs. Sign-in and registration hand off to SmartHub (below); catalogue, entitlement, release and update endpoints are not configured yet.
 

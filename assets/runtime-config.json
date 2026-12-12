@@ -3,7 +3,8 @@
   "trustedOrigins": [
     "https://sanctuary-home.vercel.app",
     "https://smarthub-central-v1.pages.dev",
-    "https://smarthub-central.vercel.app"
+    "https://smarthub-central.vercel.app",
+    "https://guild-world.vercel.app"
   ],
   "catalogueEndpoint": null,
   "entitlementsEndpoint": null,

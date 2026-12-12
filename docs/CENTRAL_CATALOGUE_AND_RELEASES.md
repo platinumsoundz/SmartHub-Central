@@ -2,7 +2,7 @@
 
 ## Current implementation status
 
-The browser frontend reads a versioned local bootstrap catalogue. This is presentation data only; it is explicitly non-authoritative and contains only the public Sanctuary entry. The Sanctuary website destination `https://sanctuary-home.vercel.app` returned HTTP 200 on 7 December 2026 and is allow-listed for external launch; embedding remains disabled. Developer-only project names and metadata are not shipped in the public static catalogue.
+The browser frontend reads a versioned local catalogue generated from the reviewed SmartHub manifest snapshot (`assets/central-catalogue-manifest.json`, batch C3; provenance recorded in `assets/catalogue.json`). This is presentation data only; it is explicitly non-authoritative and contains the public entries SmartHub, SmartHub Central, The Sanctuary and The Guild (labelled external preview). Update flow: edit SmartHub's registry, re-export the manifest there, PR it here, run `npm run sync:catalogue-manifest`; `check:catalogue-manifest` fails on drift and release records are preserved by the sync. The Sanctuary website destination `https://sanctuary-home.vercel.app` returned HTTP 200 on 7 December 2026 and is allow-listed for external launch; embedding remains disabled. Developer-only project names and metadata are not shipped in the public static catalogue.
 
 SmartHub sign-in and registration handoffs are configured (see "Origins" in README.md): Central links to SmartHub's `/login` and `/register` and receives no password, session or access token. Catalogue, entitlement, release and update endpoints remain `null` — those contracts are not verified deployed APIs, and Central does not invent URLs for them.
 
@@ -100,4 +100,4 @@ A project may publish more than one independent delivery option without being fo
 
 The Central card presents each channel separately. A website being available does not imply an APK, PWA, iOS or desktop build exists. Missing builds are labelled pending rather than linking to debug or stale artifacts. Projects remain independently owned and can be installed side by side; SmartHub identity is shared only through the approved account integration and does not merge project data.
 
-The current public bootstrap still exposes only Sanctuary. Its website is verified; no signed public APK, verified PWA installation, iOS listing or desktop package is currently registered. Developer projects must arrive from the authenticated SmartHub catalogue, not be copied into this public manifest.
+The current public catalogue exposes SmartHub, SmartHub Central, Sanctuary and Guild (preview). No signed public APK, verified PWA installation, iOS listing or desktop package is currently registered; the Sanctuary owner-tester APK remains labelled tester-only pending Ashley's decision. Developer projects must arrive from the authenticated SmartHub catalogue, not be copied into this public manifest.
