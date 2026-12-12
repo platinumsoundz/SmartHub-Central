@@ -34,7 +34,7 @@ Pending release entries remain no-download. A published entry requires a real ap
 1. `catalogue-provenance-refresh` (active, issue #42): offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and release state; never connect to a live identity/account API. The packet does not write or publish a snapshot.
 2. `public-link-change-control` (active, issue #44): deterministic offline proposal for exact-origin additions/removals; explicit reviewer, rationale, issue and approval record; no network probing, redirect following or runtime-config mutation.
 3. `accessibility-audit-evidence` (active, issue #47): deterministic WCAG relative-luminance calculations for six opaque foreground/background token pairs, with human keyboard/screen-reader and responsive review still outstanding. See `docs/ACCESSIBILITY_CONTRAST_AUDIT_2026-12-12.md`; this is not a WCAG conformance claim.
-4. `release-evidence-ingestion` (owner-gated): auditable source-only import of real owner-approved release evidence; never create or publish binaries from placeholder data.
+4. `release-evidence-ingestion` (active, issue #51): source validator requires a real GitHub Release tag, exact APK asset filename, full source commit SHA, owner-approval issue/PR reference and UTC verification timestamp before publication; pending remains no-download and all evidence fields null. The validator does not fetch GitHub releases or prove external assets/approval exist.
 5. `production-branch` (owner-gated): owner confirms Cloudflare Pages production branch and root directory. Existing source evidence says live site may use `feature/central-v1-testing-page` with root `/v1`; do not change provider settings or deploy.
 
 ## Six-repository development programme
@@ -64,3 +64,6 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 ## Active accessibility source extension (issue #52)
 
 - accessibility-audit-evidence remains **active**. The additional source contract and mutation tests are registered as check:accessibility-evidence and included in check:all. It checks skip links and landmarks, keyboard-native interactive elements, positive tabindex, source-detectable Tab traps, visible focus, responsive CSS applying at 320 CSS px, target-size declarations and reduced-motion overrides. This is source evidence only; no rendered 320px test, keyboard walkthrough or assistive-technology review is claimed. Human WCAG 2.2 audit remains **UNVERIFIED**. Pending Central release entries remain pending/no-download; anonymous-only boundary unchanged. See docs/ACCESSIBILITY_AUDIT_EVIDENCE.md and docs/KEYBOARD_RESPONSIVE_ACCESSIBILITY_BENCHMARK.md.
+
+
+- `release-evidence-ingestion` (active, source; issue #51): `assets/release-manifest.json` records nullable provenance fields; `scripts/validate-release-manifest.mjs`, `scripts/release-manifest.test.mjs` and `docs/design/release-manifest.schema.json` enforce the metadata contract. Pending entries remain no-download; source checks do not verify external release existence or owner approval authenticity.

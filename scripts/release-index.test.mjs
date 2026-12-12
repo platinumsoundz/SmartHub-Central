@@ -31,8 +31,12 @@ test("published entry carries the full integrity set; incomplete published is re
   const fixture = clone(manifest);
   const cat = clone(catalogue);
   const url = "https://github.com/platinumsoundz/SmartHub-Central/releases/download/sanctuary-v1.0.8/app.apk";
-  Object.assign(fixture.entries[0], { status: "published", downloadUrl: url,
-    sha256: "a".repeat(64), signingCertificateSha256: "b".repeat(64) });
+  Object.assign(fixture.entries[0], {
+    status: "published", downloadUrl: url, sha256: "a".repeat(64), signingCertificateSha256: "b".repeat(64),
+    githubReleaseTag: "sanctuary-v1.0.8", assetFilename: "app.apk", sourceCommitSha: "c".repeat(40),
+    ownerApprovalRef: "https://github.com/platinumsoundz/The-Sanctuary/issues/999",
+    verifiedAt: "2026-12-12T20:00:00Z"
+  });
   const project = cat.projects.find((p) => p.id === "sanctuary");
   if (project?.android) Object.assign(project.android,
     { releaseStatus: "available", downloadUrl: url, sha256: "a".repeat(64) });

@@ -31,8 +31,13 @@ test("published entry without SHA-256 is rejected", () => {
 
 test("published entry on an untrusted origin is rejected", () => {
   const fixture = clone(manifest);
-  Object.assign(fixture.entries[0], { status: "published", sha256: "a".repeat(64),
-    signingCertificateSha256: "b".repeat(64), downloadUrl: "https://example.invalid/app.apk" });
+  Object.assign(fixture.entries[0], {
+    status: "published", sha256: "a".repeat(64), signingCertificateSha256: "b".repeat(64),
+    githubReleaseTag: "v1.0.8", assetFilename: "sanctuary-1.0.8.apk", sourceCommitSha: "c".repeat(40),
+    ownerApprovalRef: "https://github.com/platinumsoundz/The-Sanctuary/issues/999",
+    verifiedAt: "2026-12-12T20:00:00Z",
+    downloadUrl: "https://example.invalid/releases/download/v1.0.8/sanctuary-1.0.8.apk"
+  });
   assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /Central-hosted or on an allow-listed origin/);
 });
 
@@ -49,4 +54,46 @@ test("manifest/catalogue version drift is rejected", () => {
   const fixture = clone(manifest);
   fixture.entries.find((e) => e.app === "guild").versionName = "9.9.9";
   assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /version must match catalogue/);
+});
+
+test("pending provenance is explicitly null and cannot be partially asserted", () => {
+  for (const field of ["githubReleaseTag", "assetFilename", "sourceCommitSha", "ownerApprovalRef", "verifiedAt"]) {
+    const fixture = clone(manifest);
+    fixture.entries[0][field] = "unverified";
+    assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), new RegExp("pending " + field));
+  }
+});
+
+test("published release provenance rejects malformed metadata", () => {
+  const fields = [["githubReleaseTag", "../v1"], ["assetFilename", "../app.apk"], ["sourceCommitSha", "c".repeat(7)],
+    ["ownerApprovalRef", "https://example.invalid/approval"], ["verifiedAt", "yesterday"]];
+  for (const [field, value] of fields) {
+    const fixture = clone(manifest);
+    Object.assign(fixture.entries[0], {
+      status: "published", versionCode: 9, sha256: "a".repeat(64), signingCertificateSha256: "b".repeat(64),
+      githubReleaseTag: "v1.0.8", assetFilename: "sanctuary-1.0.8.apk", sourceCommitSha: "c".repeat(40),
+      ownerApprovalRef: "https://github.com/platinumsoundz/The-Sanctuary/issues/999",
+      verifiedAt: "2026-12-12T20:00:00Z",
+      downloadUrl: "https://github.com/platinumsoundz/SmartHub-Central/releases/download/v1.0.8/sanctuary-1.0.8.apk"
+    });
+    fixture.entries[0][field] = value;
+    assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)));
+  }
+});
+
+test("complete published provenance shape is accepted when catalogue evidence agrees", () => {
+  const fixture = clone(manifest);
+  const catalogueFixture = clone(catalogue);
+  const entry = fixture.entries[0];
+  const downloadUrl = "https://github.com/platinumsoundz/SmartHub-Central/releases/download/v1.0.8/sanctuary-1.0.8.apk";
+  Object.assign(entry, {
+    status: "published", versionCode: 9, sha256: "a".repeat(64), signingCertificateSha256: "b".repeat(64),
+    githubReleaseTag: "v1.0.8", assetFilename: "sanctuary-1.0.8.apk", sourceCommitSha: "c".repeat(40),
+    ownerApprovalRef: "https://github.com/platinumsoundz/The-Sanctuary/issues/999",
+    verifiedAt: "2026-12-12T20:00:00Z", downloadUrl
+  });
+  const project = catalogueFixture.projects.find((item) => item.id === "sanctuary");
+  Object.assign(project.android, { releaseStatus: "available", downloadUrl, sha256: entry.sha256, versionCode: 9 });
+  const accepted = validateReleaseManifest(fixture, catalogueFixture, clone(runtime));
+  assert.equal(accepted[0].githubReleaseTag, "v1.0.8");
 });
