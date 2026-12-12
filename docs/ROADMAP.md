@@ -77,3 +77,8 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 ## Active source extension — issue #57
 
 - `public-link-redirect-fixture-guard`: extends the existing issue #44 public-link change-control package with offline URL admission fixtures. Only HTTPS targets whose exact origin is explicitly allow-listed pass. Credentials, protocol-relative/backslash forms, malformed encodings, redirect-like query keys and URL-valued redirect parameters fail closed. No network request is made and no redirect is followed. Check: `npm run check:public-link-redirect-fixtures`. Central remains anonymous-only; no runtime configuration is mutated.
+
+
+## Completed source package — issue #59
+
+- `catalogue-snapshot-staleness-banner` (done, source-only): reviewed snapshot age is evaluated against the seven-day freshness rule; missing, malformed, future or stale timestamps produce an anonymous-safe notice; only HTTPS links whose origins exactly match the supplied trusted-origin allow-list are returned. No authentication/account fields or identity data are accepted. Commands: `npm run check:catalogue-snapshot-staleness` and `npm run test:catalogue-snapshot-staleness`. No deploy or catalogue publication.

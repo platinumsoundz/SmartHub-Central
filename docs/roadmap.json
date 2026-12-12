@@ -95,6 +95,12 @@
       "title": "Offline exact-origin public-link fixture guard rejects redirect and open-redirect URL forms; anonymous-only, no network or runtime allow-list mutation",
       "status": "active",
       "evidence": "Issue #57; scripts/public-link-redirect-fixtures.mjs and mutation tests. Extends existing issue #44 allow-list change-control proposal with target URL admission fixtures; no redirects are followed."
+    },
+    {
+      "id": "catalogue-snapshot-staleness-banner",
+      "title": "Anonymous-safe reviewed catalogue snapshot freshness banner; seven-day rule, invalid/missing dates and exact-origin-only external links",
+      "status": "done",
+      "evidence": "Issue #59; assets/catalogue-snapshot-staleness.mjs; scripts/check-catalogue-snapshot-staleness.mjs; scripts/catalogue-snapshot-staleness.test.mjs; docs/CATALOGUE_SNAPSHOT_STALENESS_BENCHMARK.md. Pure source contract; Central remains anonymous-only, no auth/account data, no publication or runtime hosting changes."
     }
   ],
   "decisions": {
