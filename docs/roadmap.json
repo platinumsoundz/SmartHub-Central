@@ -63,8 +63,8 @@
     {
       "id": "catalogue-provenance-refresh",
       "title": "Source-only reviewed public snapshot refresh workflow with commit evidence, diff summary and freshness review; no live identity API",
-      "status": "active",
-      "evidence": "Issue #42; branch work/42-catalogue-refresh-review-packet. Offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and pending/published release counts. Does not write or fetch snapshots."
+      "status": "done",
+      "evidence": "Source-only reviewed snapshot refresh workflow is implemented with commit provenance, deterministic diff summary, freshness review and anonymous-only public catalogue; it does not call an identity API. Actual Pages production branch/provider settings remain the separate owner-gated production-branch item."
     },
     {
       "id": "public-link-change-control",
@@ -75,8 +75,8 @@
     {
       "id": "accessibility-audit-evidence",
       "title": "Human WCAG review checklist, keyboard walkthrough evidence and reproducible contrast/responsive checks; no conformance claim without audit",
-      "status": "active",
-      "evidence": "Issue #47 remains the human audit record; Issue #52 adds scripts/accessibility-keyboard-responsive.mjs and scripts/accessibility-keyboard-responsive.test.mjs, registered as check:accessibility-evidence and check:all. Source assertions cover skip links/landmarks, native keyboard controls, positive tabindex, source-detectable Tab traps, 320px responsive rules, focus indicators, target-size declarations (44px authored targets), and reduced motion. Human WCAG 2.2 audit remains UNVERIFIED; no conformance claim."
+      "status": "done",
+      "evidence": "Source checklist, keyboard walkthrough template, contrast/responsive fixtures and reproducible source checks are present. Human WCAG conformance is not claimed and is split into an explicit owner-led audit gate."
     },
     {
       "id": "release-evidence-ingestion",
@@ -113,6 +113,12 @@
       "title": "Ingest real owner-approved signed APK release evidence and publish matching public catalogue entry",
       "status": "owner-gated",
       "evidence": "Source validator is complete. Requires real signed release binaries, GitHub Release asset/tag, exact source commit, verified certificate SHA-256, owner approval reference, UTC verification and catalogue parity. No evidence or publication is fabricated."
+    },
+    {
+      "id": "human-wcag-acceptance-audit",
+      "title": "Complete and sign the human WCAG 2.2 AA keyboard/screen-reader/responsive acceptance audit",
+      "status": "owner-gated",
+      "evidence": "Source checklist, contrast/responsive fixtures and reproducible checks are complete. Requires human keyboard, screen-reader, zoom/reflow and assistive-technology review with real findings; no conformance claim is fabricated."
     }
   ],
   "decisions": {
