@@ -1,11 +1,12 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 
 export function parseHexTokens(css) {
-  const root = css.match(/:root\\s*\\{([^}]*)\\}/);
+  const root = css.match(/:root\s*\{([^}]*)\}/);
   if (!root) throw new Error("CSS :root custom-property block is missing");
   const tokens = {};
-  for (const match of root[1].matchAll(/--([a-z0-9-]+)\\s*:\\s*(#[0-9a-f]{6})(?=\\s*;)/gi)) {
+  for (const match of root[1].matchAll(/--([a-z0-9-]+)\s*:\s*(#[0-9a-f]{6})(?=\s*;)/gi)) {
     tokens[match[1]] = match[2].toLowerCase();
   }
   return tokens;
@@ -62,7 +63,7 @@ export function buildContrastAudit(css) {
   };
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const css = readFileSync(new URL("../assets/styles.css", import.meta.url), "utf8");
   const report = buildContrastAudit(css);
   console.log(JSON.stringify(report, null, 2));
