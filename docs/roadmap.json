@@ -81,7 +81,8 @@
     {
       "id": "release-evidence-ingestion",
       "title": "Auditable source-only import of real owner-approved signed release evidence; binary publication remains owner-gated",
-      "status": "owner-gated"
+      "status": "active",
+      "evidence": "Issue #51; scripts/validate-release-manifest.mjs and scripts/release-manifest.test.mjs require exact GitHub Release tag, APK asset filename, full source commit SHA, owner-approval issue/PR reference and UTC verification timestamp for published entries. Pending entries keep all provenance null; no network or binary verification is claimed."
     }
   ],
   "decisions": {
