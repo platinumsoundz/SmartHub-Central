@@ -50,13 +50,17 @@ assert.equal(sanctuary.android.downloadUrl, null);
 assert.deepEqual(catalogue.releases, [], "no APK is advertised until a signed public build is verified");
 assert.ok(catalogue.releases.every((r) => r.status === "approved" && r.debugSigned === false));
 
-// Guild: basic tier, labelled external web preview, no Android package or
-// download asserted until its signed APK is published and verified.
+// Guild: basic tier, labelled external web preview, canonical Android
+// package pending public-only (mirrors Sanctuary), no download asserted
+// until its signed APK is published and verified.
 const guild = catalogue.projects.find((p) => p.id === "guild");
 assert.equal(guild.web.status, "preview");
 assert.equal(guild.web.preview, true);
 assert.equal(guild.web.embedAllowed, false);
-assert.equal(guild.android.packageId, null);
+assert.equal(guild.android.packageId, "com.theguild.app");
+assert.equal(guild.android.releaseStatus, "pending");
+assert.equal(guild.android.distributionChannel, "public");
+assert.equal(guild.android.debugSigned, false);
 assert.equal(guild.android.downloadUrl, null);
 
 // Auth hand-off only: exact SmartHub login/register, no guessed endpoints,

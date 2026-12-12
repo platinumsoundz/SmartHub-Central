@@ -13,7 +13,9 @@ test("only manifest public projects are exposed in the catalogue (C3)", () => {
   const guild = catalogue.projects.find((project) => project.id === "guild");
   assert.equal(guild.accessTier, "basic");
   assert.equal(guild.web.status, "preview");
-  assert.equal(guild.android.packageId, null);
+  assert.equal(guild.android.packageId, "com.theguild.app");
+  assert.equal(guild.android.releaseStatus, "pending");
+  assert.equal(guild.android.downloadUrl, null);
 });
 
 test("Sanctuary uses its standalone package and no tester APK is advertised", () => {

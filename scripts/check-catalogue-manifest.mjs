@@ -46,7 +46,9 @@ const guild = catalogue.projects.find((project) => project.id === "guild");
 assert.equal(guild.web.status, "preview", "Guild web launch must stay labelled preview");
 assert.equal(guild.web.preview, true);
 assert.equal(guild.web.embedAllowed, false);
-assert.equal(guild.android.packageId, null, "Guild package ID is parked and must not be asserted");
+assert.equal(guild.android.packageId, "com.theguild.app", "Guild canonical package ID pending, mirroring Sanctuary");
+assert.equal(guild.android.releaseStatus, "pending", "Guild Android must stay pending until signed APK verified");
+assert.equal(guild.android.downloadUrl, null, "Guild Android download must not be asserted");
 const basicIds = catalogue.projects.filter((project) => project.accessTier === "basic").map((project) => project.id).sort();
 assert.deepEqual(basicIds, ["guild", "sanctuary"], "basic tier must mirror Sanctuary + Guild");
 

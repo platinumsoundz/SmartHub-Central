@@ -159,17 +159,17 @@
         "preview": true
       },
       "android": {
-        "packageId": null,
-        "releaseStatus": "not-published",
+        "packageId": "com.theguild.app",
+        "releaseStatus": "pending",
         "version": null,
         "versionCode": null,
         "downloadUrl": null,
         "sha256": null,
         "signingCertificateSha256": null,
-        "distributionChannel": null,
-        "debugSigned": null,
+        "distributionChannel": "public",
+        "debugSigned": false,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Public standalone APK pending a signed, verified build (Guild source v1.1.0). No tester or debug-signed APK is advertised."
       },
       "pwa": {
         "status": "not-verified",
