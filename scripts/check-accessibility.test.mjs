@@ -60,6 +60,11 @@ test("mutation: low-contrast foreground token fails closed with computed ratio",
   assert.ok(errors.some((error) => error.includes("--muted on --bg") && error.includes("requires 4.5:1")));
 });
 
+test("mutation: low-contrast panel surface token fails closed", () => {
+  const errors = auditAccessibility(mutate("assets/styles.css", "--panel:#101d30", "--panel:#9aabc1"));
+  assert.ok(errors.some((error) => error.includes("--muted on --panel") && error.includes("requires 4.5:1")));
+});
+
 test("mutation: missing responsive viewport fails closed", () => {
   const errors = auditAccessibility(mutate("v1/index.html", '<meta name="viewport" content="width=device-width, initial-scale=1">', ""));
   assert.ok(errors.some((error) => error.includes("meta viewport is missing")));

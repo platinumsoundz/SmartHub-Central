@@ -10,6 +10,21 @@
 - Source results are not a browser rendering test, screen-reader test, keyboard audit, mobile/device test, hosted-page audit, or WCAG conformance assessment.
 - No external audit service, browser automation, network probe, identity endpoint, or new dependency is introduced.
 
+### Current root stylesheet opaque-token calculations
+
+These values are reproducible from the root CSS custom-property values using the source checker. Ratios are rounded to two decimals; they are source-token calculations, not rendered-page measurements.
+
+| Foreground token | Background token | Ratio | Normal text threshold |
+|---|---|---:|---|
+| --text #f2f6fc | --bg #08111f | 17.44:1 | 4.5:1 — passes |
+| --text #f2f6fc | --panel #101d30 | 15.61:1 | 4.5:1 — passes |
+| --muted #9aabc1 | --bg #08111f | 8.08:1 | 4.5:1 — passes |
+| --muted #9aabc1 | --panel #101d30 | 7.23:1 | 4.5:1 — passes |
+| --blue #69a9ff | --bg #08111f | 7.85:1 | 4.5:1 — passes |
+| --cyan #73e0db | --bg #08111f | 12.08:1 | 4.5:1 — passes |
+
+The checker also evaluates the other declared surface tokens (including panel2) and the corresponding tokens in the V1 stylesheet. It applies the stricter 4.5:1 text threshold and separately reports the 3:1 large-text/UI minimum. Gradients, alpha compositing, borders and runtime states still require rendered human inspection.
+
 ## Human WCAG 2.2 review checklist
 
 Complete each row on the actual public pages and record browser/OS, viewport/zoom, assistive technology (if used), date, reviewer, result, and reproducible evidence. Do not change UNVERIFIED to PASS without a recorded observation. If not applicable, explain why and retain the evidence.

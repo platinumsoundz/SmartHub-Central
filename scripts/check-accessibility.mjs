@@ -178,8 +178,7 @@ export function auditAccessibility(sources) {
     if (!tokens) continue;
     const foregrounds = FOREGROUND_TOKENS.filter((name) =>
       tokens[name] && new RegExp("var\\(\\s*--" + name + "\\s*\\)").test(css));
-    const backgrounds = BACKGROUND_TOKENS.filter((name) =>
-      tokens[name] && new RegExp("(?:background|background-color)\\s*:[^;{}]*var\\(\\s*--" + name + "\\s*\\)").test(css));
+    const backgrounds = BACKGROUND_TOKENS.filter((name) => tokens[name]); // Audit every declared surface token, including currently unused aliases.
     add(errors, foregrounds.length > 0, cssPath + ": no supported foreground colour tokens are used in CSS.");
     add(errors, backgrounds.length > 0, cssPath + ": no supported background colour tokens are used in CSS.");
     for (const foreground of foregrounds) {
