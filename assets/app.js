@@ -1,6 +1,10 @@
 import {
   CHANNEL_METADATA, deriveReleaseHistory, summariseReleaseHistory,
 } from "./release-history.mjs";
+import {
+  deriveInstallGuidance, deriveReleaseReadiness,
+  sortCatalogueProjects, summariseReleaseReadiness,
+} from "./release-readiness.mjs";
 
 (() => {
   const byId = (id) => document.getElementById(id);
@@ -119,16 +123,24 @@ import {
     const category = byId("project-category")?.value ?? "all";
     if (!grid) return;
 
-    const filtered = state.projects.filter((project) => {
+    const sort = byId("project-sort")?.value ?? "name";
+    const isDownloadReady = (project) => {
+      const android = project.android;
+      return (android?.releaseStatus === "available" && !!safeHttpsUrl(android.downloadUrl) &&
+        /^[a-f0-9]{64}$/i.test(android.sha256 || "") &&
+        /^[a-f0-9]{64}$/i.test(android.signingCertificateSha256 || "")) ||
+        (project.desktop?.status === "available" && !!safeHttpsUrl(project.desktop.downloadUrl));
+    };
+    const filtered = sortCatalogueProjects(state.projects.filter((project) => {
       const matchesSearch = !search || [project.name, project.category, project.description].join(" ").toLowerCase().includes(search);
       const matchesCategory = category === "all" || project.category === category;
       return matchesSearch && matchesCategory;
-    });
+    }), sort, isDownloadReady);
 
     grid.replaceChildren();
     if (count) count.textContent = filtered.length + " AVAILABLE";
     const clear = byId("project-clear");
-    if (clear) clear.disabled = !search && category === "all";
+    if (clear) clear.disabled = !search && category === "all" && sort === "name";
     const status = byId("project-results-status");
     if (status) status.textContent = filtered.length === 0
       ? "No public apps match that search."
@@ -220,6 +232,8 @@ import {
       target.append(element("div", "release-empty", "There are no approved public APK releases yet. Debug builds and temporary CI artifacts are not public downloads."));
       return;
     }
+    const readiness = summariseReleaseReadiness(visible);
+    setStatus("release-readiness-status", readiness.summary);
     const downloads = visible.filter(isPublishedDownload).length;
     setStatus("release-status", visible.length + (visible.length === 1 ? " release" : " releases") +
       " listed, " + downloads + (downloads === 1 ? " download" : " downloads") + " available.");
@@ -237,6 +251,16 @@ import {
         ? "Published · " + entry.channel + " · " + entry.packageId + " · SHA-256 " + entry.sha256.slice(0, 12) + "…"
         : "Pending · " + entry.channel + " · " + entry.packageId + " · no download yet"));
       if (entry.notes) details.append(element("small", "", entry.notes));
+      const entryReadiness = deriveReleaseReadiness(entry);
+      details.append(element("small", "release-readiness-line",
+        "Release readiness: " + entryReadiness.doneCount + "/" + entryReadiness.totalSteps +
+        " steps asserted" + (entryReadiness.nextOwnerStep
+          ? " · Next owner step: " + entryReadiness.nextOwnerStep : "")));
+      const guidance = deriveInstallGuidance(entry);
+      const guidanceList = element("ul", "release-guidance");
+      guidanceList.setAttribute("aria-label", guidance.heading);
+      for (const step of guidance.steps) guidanceList.append(element("li", "", step));
+      details.append(guidanceList);
       card.append(details);
       if (published) {
         card.append(makeAction("Download Android APK", entry.downloadUrl, "store-action store-action-primary", true));
@@ -412,7 +436,7 @@ import {
         grid.replaceChildren(element("p", "store-empty", "The public catalogue could not be loaded. Please try again later."));
       }
       const clear = byId("project-clear");
-    if (clear) clear.disabled = !search && category === "all";
+    if (clear) clear.disabled = !search && category === "all" && sort === "name";
     const status = byId("project-results-status");
       if (status) status.textContent = "The public catalogue could not be loaded.";
       renderReleases([]);
@@ -438,10 +462,13 @@ import {
     const categorySelect = byId("project-category");
     if (searchInput) searchInput.value = "";
     if (categorySelect) categorySelect.value = "all";
+    const sortSelect = byId("project-sort");
+    if (sortSelect) sortSelect.value = "name";
     renderProjects();
     searchInput?.focus();
   });
   byId("project-search")?.addEventListener("input", renderProjects);
   byId("project-category")?.addEventListener("change", renderProjects);
+  byId("project-sort")?.addEventListener("change", renderProjects);
   bootstrap();
 })();

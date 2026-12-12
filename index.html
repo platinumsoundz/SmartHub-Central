@@ -70,6 +70,7 @@
       <div class="store-toolbar">
         <label class="store-search"><span class="visually-hidden">Search public apps</span><input id="project-search" type="search" placeholder="Search available apps" autocomplete="off" aria-describedby="project-results-status"></label>
         <label class="store-filter"><span class="visually-hidden">Filter by category</span><select id="project-category"><option value="all">All categories</option></select></label>
+        <label class="store-filter"><span class="visually-hidden">Sort public apps</span><select id="project-sort" aria-describedby="project-results-status"><option value="name">Sort: name</option><option value="download-ready">Sort: download-ready first</option><option value="category">Sort: category</option></select></label>
         <button class="store-clear" id="project-clear" type="button" disabled>Clear search and filters</button>
       </div>
       <p class="visually-hidden" id="project-results-status" role="status" aria-live="polite">Loading the public app catalogue.</p>
@@ -84,13 +85,14 @@
     </section>
 
     <section class="download-band" id="downloads" aria-labelledby="downloads-heading">
-      <div><p class="eyebrow">VERIFIED APP RELEASES</p><h2 id="downloads-heading">Downloads & versions.</h2><p>Releases come from the release manifest: only published entries with a download URL, SHA-256 and signing certificate get a download. Pending entries stay marked pending with no download; tester builds are labelled by channel and never presented as stable.</p></div>
+      <div><p class="eyebrow">VERIFIED APP RELEASES</p><h2 id="downloads-heading">Downloads & versions.</h2><p>Releases come from the release manifest: only published entries with a download URL, SHA-256 and signing certificate get a download. Pending entries stay marked pending with no download; tester builds are labelled by channel and never presented as stable. Each card shows its release-readiness steps and, once published, verify-before-install hashes. Benchmark notes: docs/BENCHMARK.md in the repository.</p></div>
       <div class="release-channel-filter" role="group" aria-label="Filter releases by channel">
         <button type="button" data-release-channel="all" aria-pressed="true">All channels</button>
         <button type="button" data-release-channel="stable" aria-pressed="false">Stable</button>
         <button type="button" data-release-channel="tester" aria-pressed="false">Tester</button>
       </div>
       <p class="visually-hidden" id="release-status" role="status" aria-live="polite">Checking approved releases.</p>
+      <p class="release-readiness-status" id="release-readiness-status" role="status" aria-live="polite">Checking release readiness.</p>
       <div class="release-list" id="release-grid">
         <div class="store-empty">Checking approved releases…</div>
       </div>
