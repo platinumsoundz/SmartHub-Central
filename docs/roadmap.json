@@ -63,19 +63,20 @@
     {
       "id": "catalogue-provenance-refresh",
       "title": "Source-only reviewed public snapshot refresh workflow with commit evidence, diff summary and freshness review; no live identity API",
-      "status": "active",
-      "evidence": "Issue #42; branch work/42-catalogue-refresh-review-packet. Offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and pending/published release counts. Does not write or fetch snapshots."
+      "status": "done",
+      "evidence": "Issue #42 / PR #43 merged to main; scripts/propose-catalogue-refresh.mjs and scripts/catalogue-refresh-proposal.mjs create a deterministic offline review packet with exact recorded provenance and three SHA-256 digests. No remote fetch, snapshot write or release publication."
     },
     {
       "id": "public-link-change-control",
       "title": "Controlled exact-origin allow-list change review, redirect policy documentation and offline fixture tests",
-      "status": "active",
-      "evidence": "Issue #44; scripts/public-link-change-control.mjs and scripts/public-link-change-control.test.mjs; npm run check:link-change-control. Proposal only: no network requests, redirects followed or runtime-config writes."
+      "status": "done",
+      "evidence": "Issue #44 / PR #45 merged to main; scripts/public-link-change-control.mjs and its regression tests validate exact-origin allow-list proposals with reviewer/rationale/issue/approval evidence. No network probing, redirect following or runtime allow-list mutation."
     },
     {
       "id": "accessibility-audit-evidence",
       "title": "Human WCAG review checklist, keyboard walkthrough evidence and reproducible contrast/responsive checks; no conformance claim without audit",
-      "status": "planned"
+      "status": "active",
+      "evidence": "Next source package after merged PRs #43/#45; human WCAG audit remains separate and no conformance claim is permitted from source tests alone."
     },
     {
       "id": "release-evidence-ingestion",
