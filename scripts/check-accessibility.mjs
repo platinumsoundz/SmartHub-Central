@@ -55,8 +55,8 @@ function parseMarkup(html) {
       continue;
     }
     const value = token.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">");
-    for (const node of stack) {
-      if (node.attrs?.["aria-hidden"] !== "true" && !("hidden" in (node.attrs ?? {}))) node.text += value;
+    if (!stack.some((node) => node.attrs?.["aria-hidden"] === "true" || "hidden" in (node.attrs ?? {}))) {
+      for (const node of stack) node.text += value;
     }
   }
   return { root, ids };
@@ -66,7 +66,7 @@ function allNodes(node) {
   return [node, ...node.children.flatMap(allNodes)];
 }
 
-function nameFor(node, ids) {
+function nameFor(node, ids, nodes) {
   const ariaLabel = node.attrs["aria-label"]?.trim();
   if (ariaLabel) return ariaLabel;
   const labelledBy = node.attrs["aria-labelledby"]?.trim();
@@ -77,7 +77,7 @@ function nameFor(node, ids) {
   if (node.text.trim()) return node.text.trim();
   if (node.tag === "input" || node.tag === "select" || node.tag === "textarea") {
     const id = node.attrs.id;
-    const explicit = id && allNodes(node.parent ?? { children: [] }).find((candidate) =>
+    const explicit = id && nodes.find((candidate) =>
       candidate.tag === "label" && candidate.attrs.for === id);
     if (explicit?.text.trim()) return explicit.text.trim();
     for (let parent = node.parent; parent; parent = parent.parent) {
@@ -145,7 +145,7 @@ export function auditAccessibility(sources) {
       const isInteractive = (INTERACTIVE.has(node.tag) && !(node.tag === "input" && node.attrs.type === "hidden")) ||
         ["button", "link", "checkbox", "switch", "tab", "menuitem"].includes(role) ||
         Object.hasOwn(node.attrs, "contenteditable");
-      if (isInteractive) add(errors, Boolean(nameFor(node, ids)),
+      if (isInteractive) add(errors, Boolean(nameFor(node, ids, nodes)),
         page + ": unnamed interactive element <" + node.tag + "> (WCAG 4.1.2; use text, aria-label or aria-labelledby).");
       if (node.attrs["aria-labelledby"]) {
         for (const id of node.attrs["aria-labelledby"].trim().split(/\s+/)) {
