@@ -29,7 +29,7 @@ test('root and v1 publish identical strict security headers', () => {
   }
   assert.deepEqual(csp.get('frame-ancestors'), ["'none'"]);
   assert.deepEqual(csp.get('object-src'), ["'none'"]);
-  assert.ok(csp.get('img-src').every((source) => source === "'self'" || source === 'data:'));
+  assert.deepEqual(csp.get('img-src'), ["'self'"]);
   assert.ok(csp.get('base-uri').every((source) => source === "'self'"));
   assert.ok(csp.get('form-action').every((source) => source === "'self'"));
   assert.doesNotMatch(h.get('Content-Security-Policy'), /unsafe-inline|unsafe-eval|\*/i);
