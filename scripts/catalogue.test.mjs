@@ -37,10 +37,13 @@ test("developer catalogue stays unavailable until trusted entitlements are conne
   assert.equal(runtime.entitlementsEndpoint, null);
 });
 
-test("no live auth, catalogue, release or update endpoint is guessed", () => {
-  for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl"]) {
+test("auth handoff is exact and no catalogue, release or update endpoint is guessed", () => {
+  for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint"]) {
     assert.equal(runtime[key], null);
   }
+  assert.equal(runtime.signInUrl, "https://smarthub-central.vercel.app/login");
+  assert.equal(runtime.registerUrl, "https://smarthub-central.vercel.app/register");
+  assert.ok(runtime.trustedOrigins.includes("https://smarthub-central.vercel.app"));
   assert.ok(runtime.trustedOrigins.includes("https://sanctuary-home.vercel.app"));
   assert.ok(runtime.trustedOrigins.includes("https://smarthub-central-v1.pages.dev"));
 });

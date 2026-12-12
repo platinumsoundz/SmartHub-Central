@@ -249,20 +249,22 @@
         }
       }
 
-      for (const link of document.querySelectorAll("[data-signin-link]")) {
-        if (state.config.signInUrl && safeHttpsUrl(state.config.signInUrl)) {
-          link.href = safeHttpsUrl(state.config.signInUrl);
-          link.target = "_self";
-        } else {
-          link.addEventListener("click", (event) => {
-            event.preventDefault();
-            notice("SmartHub sign-in is not connected yet. Central will use the canonical SmartHub sign-in flow once its real session contract is confirmed.");
-          });
+      for (const [selector, configKey, label] of [["[data-signin-link]", "signInUrl", "sign-in"], ["[data-register-link]", "registerUrl", "registration"]]) {
+        for (const link of document.querySelectorAll(selector)) {
+          if (state.config[configKey] && safeHttpsUrl(state.config[configKey])) {
+            link.href = safeHttpsUrl(state.config[configKey]);
+            link.target = "_self";
+          } else {
+            link.addEventListener("click", (event) => {
+              event.preventDefault();
+              notice("SmartHub " + label + " is not connected yet. Central will use the canonical SmartHub flow once it is confirmed.");
+            });
+          }
         }
       }
 
       if (!state.config.entitlementsEndpoint || !state.config.catalogueEndpoint) {
-        notice("Central is running in public bootstrap mode. Restricted projects, sign-in and release feeds remain disabled until trusted SmartHub services are connected.");
+        notice("Central is running in public bootstrap mode. Sign-in hands off to SmartHub; restricted projects and release feeds remain disabled until trusted SmartHub services are connected.");
       }
     } catch (error) {
       const grid = byId("project-grid");

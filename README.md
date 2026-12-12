@@ -17,7 +17,17 @@ Central must not make authorization decisions on its own. Hiding a link or downl
 
 The static Central shell now has a manifest-driven public catalogue, release and update surfaces, a local preview server, and checks that prevent unverified links or APKs from being advertised. The bootstrap catalogue exposes only the public Sanctuary entry. Developer-only projects remain hidden until SmartHub's authenticated catalogue and entitlement service is implemented and verified.
 
-The current frontend does not yet authenticate users, read live permissions, inspect installed Android apps or publish APKs. No production SmartHub endpoints are configured.
+The current frontend does not authenticate users itself, read live permissions, inspect installed Android apps or publish APKs. Sign-in and registration hand off to SmartHub (below); catalogue, entitlement, release and update endpoints are not configured yet.
+
+## Origins — which is which
+
+- **SmartHub Central (this public site):** `https://smarthub-central-v1.pages.dev` (Cloudflare Pages). Per repo evidence the live site is served from the unmerged draft branch `feature/central-v1-testing-page`, not `main`; merging that branch and deploying from `main` is a pending owner decision, so changes on `main` are not automatically live.
+- **SmartHub (authenticated app):** `https://smarthub-central.vercel.app` (Vercel), with `/login` and `/register`. Despite the name, this origin is SmartHub itself, **not** Central. Do not wire Central links to it except for the sign-in/register handoff, and do not treat it as Central in allowlists.
+- **The Sanctuary:** `https://sanctuary-home.vercel.app`, external launch only.
+
+Central never receives passwords, sessions or access tokens. Basic SmartHub accounts get Sanctuary + The Guild (Guild via labelled external preview launch until a canonical Guild origin is verified); restricted catalogue entries still require a trusted SmartHub entitlements response.
+
+Licence: no licence file yet — decision pending with the owner; default copyright (all rights reserved) applies meanwhile. The public Sanctuary owner-tester APK's status is pending a co-owner (Ashley) decision; see AGENTS.md.
 
 ## Local preview
 
@@ -26,13 +36,14 @@ From this directory run:
 - npm run dev — serves Central at http://127.0.0.1:4173
 - npm test — runs the catalogue contract tests
 - npm run check:catalogue — validates public catalogue and release metadata
+- npm run check:all — catalogue + linkage checks + tests
 
 Node.js is the only local runtime dependency; no package installation is required.
 
 ## Planned integration
 
-1. Confirm SmartHub's implemented authentication, session and entitlement contracts.
-2. Configure exact trusted origins and the documented SmartHub catalogue endpoint.
+1. ~~Confirm SmartHub's implemented authentication flow~~ — sign-in/register link handoff configured 12 December 2026; session/entitlement contracts still to confirm.
+2. Configure the documented SmartHub catalogue endpoint (exact trusted origins for auth handoff are configured).
 3. Load developer project entries only from a server-derived response for the current session.
 4. Connect approved release metadata and the Android installed-app/update bridge.
 5. Enable in-app web modules only after origin, CSP, cookie, navigation and native-bridge reviews.

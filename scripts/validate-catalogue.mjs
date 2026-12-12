@@ -71,7 +71,7 @@ for (const release of catalogue.releases || []) {
   }
 }
 
-for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl"]) {
+for (const key of ["catalogueEndpoint", "entitlementsEndpoint", "releasesEndpoint", "updatesEndpoint", "signInUrl", "registerUrl"]) {
   const value = runtime[key];
   if (value === null) continue;
   const url = new URL(value);
