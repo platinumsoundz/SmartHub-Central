@@ -4,9 +4,9 @@
 //
 // The manifest is the single source for public project metadata. Central
 // owns only presentation plus release records: the existing Sanctuary
-// Android tester listing, releases, updates and developerCatalogue state
+// Android pending listing, releases, updates and developerCatalogue state
 // are preserved exactly — this script never touches APK records
-// (tester APK fate is pending Ashley's decision).
+// (tester/debug APK withdrawn 2026-12-12; public-only).
 import { readFileSync, writeFileSync } from "node:fs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -33,7 +33,7 @@ export function applyManifest(manifest, existing) {
         embedAllowed: false,
         preview: entry.launch.preview,
       },
-      // Preserve any existing Android listing (Sanctuary tester record)
+      // Preserve any existing Android listing (e.g. Sanctuary pending record)
       // byte-for-byte; new entries assert no package ID or download.
       android: prior?.android ?? {
         packageId: null,

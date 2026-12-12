@@ -29,7 +29,7 @@ The current frontend does not authenticate users itself, read live permissions, 
 
 Central never receives passwords, sessions or access tokens. Basic SmartHub accounts get Sanctuary + The Guild (Guild via labelled external preview launch until a canonical Guild origin is verified); restricted catalogue entries still require a trusted SmartHub entitlements response.
 
-Licence: proprietary — all rights reserved (owner decision, 2026-12-12); see [LICENSE](LICENSE). The public Sanctuary owner-tester APK's status is pending a co-owner (Ashley) decision; see AGENTS.md.
+Licence: proprietary — all rights reserved (owner decision, 2026-12-12); see [LICENSE](LICENSE). The Sanctuary owner-tester/debug APK was withdrawn from the catalogue on 2026-12-12 (Ash-authorized): Sanctuary Android (`com.thesanctuary.app`, source v1.0.7) and The Guild Android (`com.theguild.app`, source v1.1.0, web preview only) stay pending until signed builds are verified and published by the owner. See docs/ECOSYSTEM_IDENTITY_AND_CATALOGUE.md for the canonical SmartHub/Central split and catalogue accuracy rules.
 
 ## Local preview
 
@@ -38,7 +38,10 @@ From this directory run:
 - npm run dev — serves Central at http://127.0.0.1:4173
 - npm test — runs the catalogue contract tests
 - npm run check:catalogue — validates public catalogue and release metadata
-- npm run check:all — catalogue + linkage checks + tests
+- npm run check:identity-catalogue — canonical package IDs, public/basic/developer-only catalogue accuracy
+- npm run check:all — catalogue + manifest + identity-catalogue + linkage + releases checks + tests
+
+Environment variable names (release-sync tooling only; never commit values) are listed in `.env.example`.
 
 Node.js is the only local runtime dependency; no package installation is required.
 

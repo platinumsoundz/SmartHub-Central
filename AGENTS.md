@@ -17,10 +17,11 @@ world-readable forever, including in git history.
 - **Each project** owns its own application code, data, and authorization.
   Hiding a link in Central is UX, not security.
 - The Sanctuary is co-owned (Ashley is lead developer/co-owner).
-  Sanctuary-touching changes — including the public owner-tester APK, whose
-  fate is **pending Ashley's decision** — need Ashley's explicit approval.
-  Existing policy stands meanwhile: debug APKs must not be uploaded here, and
-  no new APK/binary may be added without that approval.
+  Sanctuary-touching changes need Ashley's explicit approval. The public
+  owner-tester/debug APK was withdrawn from the catalogue on 2026-12-12
+  (Ash-authorized); Sanctuary Android stays pending/public-only
+  (`com.thesanctuary.app`) until a signed build is verified. Debug APKs must
+  not be uploaded here, and no new APK/binary may be added without approval.
 
 ## Origins — naming collision
 
