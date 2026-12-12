@@ -83,6 +83,12 @@
       "title": "Auditable source-only import of real owner-approved signed release evidence; binary publication remains owner-gated",
       "status": "active",
       "evidence": "Issue #51; scripts/validate-release-manifest.mjs and scripts/release-manifest.test.mjs require exact GitHub Release tag, APK asset filename, full source commit SHA, owner-approval issue/PR reference and UTC verification timestamp for published entries. Pending entries keep all provenance null; no network or binary verification is claimed."
+    },
+    {
+      "id": "catalogue-snapshot-diff-download-guard",
+      "title": "Deterministic added/removed/changed classification between reviewed public snapshots with fail-closed download-integrity and provenance regression guard (source; no binaries)",
+      "status": "active",
+      "evidence": "Issue #55; scripts/catalogue-snapshot-diff.mjs, report CLI, mutation tests and check:snapshot-diff. Central remains anonymous-only; no release is published and no checksum, source origin or provenance is invented."
     }
   ],
   "decisions": {

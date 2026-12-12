@@ -67,3 +67,8 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 
 
 - `release-evidence-ingestion` (active, source; issue #51): `assets/release-manifest.json` records nullable provenance fields; `scripts/validate-release-manifest.mjs`, `scripts/release-manifest.test.mjs` and `docs/design/release-manifest.schema.json` enforce the metadata contract. Pending entries remain no-download; source checks do not verify external release existence or owner approval authenticity.
+
+
+## Active source package — issue #55
+
+- `catalogue-snapshot-diff-download-guard`: deterministic offline classification of added, removed and changed project/release entries between two supplied reviewed snapshots. The guard rejects a previously downloadable release losing its SHA-256, signing-certificate digest, version code or reviewed URL, and rejects a new downloadable entry without complete integrity fields and matching snapshot provenance. Pending entries remain no-download. The report never writes files, fetches a sibling API, publishes a release or creates a binary. Check: `npm run check:snapshot-diff`; report: `npm run report:snapshot-diff -- --before <snapshot.json> --after <snapshot.json>`.
