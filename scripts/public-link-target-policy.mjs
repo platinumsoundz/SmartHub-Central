@@ -13,6 +13,9 @@ export function validatePublicLinkTarget(value, allowedOrigins) {
   let url;
   try { url = new URL(value); } catch { return { ok: false, reason: "invalid-url" }; }
   if (url.protocol !== "https:" || url.username || url.password) return { ok: false, reason: "unsafe-url" };
+  let decodedPath;
+  try { decodedPath = decodeURIComponent(url.pathname); } catch { return { ok: false, reason: "invalid-path-encoding" }; }
+  if (decodedPath.includes("\\") || decodedPath.startsWith("//")) return { ok: false, reason: "unsafe-path" };
   const origins = new Set();
   for (const origin of allowedOrigins) {
     if (typeof origin !== "string") return { ok: false, reason: "invalid-allowlist" };
