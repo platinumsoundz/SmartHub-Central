@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { validatePublicCataloguePrivacy } from "../assets/public-catalogue-privacy.mjs";
+const current=JSON.parse(readFileSync(new URL("../assets/catalogue.json",import.meta.url),"utf8"));
+const clone=value=>structuredClone(value);
+test("current public catalogue contains no nested private account properties",()=>assert.deepEqual(validatePublicCataloguePrivacy(current),{ok:true,errors:[]}));
+test("mutation: nested project identifiers and roles fail closed",()=>{const value=clone(current);value.projects[0].metadata={owner_user_id:"private",access_role:"admin"};const result=validatePublicCataloguePrivacy(value);assert.equal(result.ok,false);assert.ok(result.errors.some(error=>/owner_user_id/.test(error)));assert.ok(result.errors.some(error=>/access_role/.test(error)));});
+test("mutation: nested release credentials and session tokens fail closed",()=>{const value=clone(current);value.releases=[{provenance:{accessToken:"private",session_id:"private"}}];const result=validatePublicCataloguePrivacy(value);assert.equal(result.ok,false);assert.equal(result.errors.length,2);});
+test("mutation: arrays are traversed and harmless public metadata remains valid",()=>{const value=clone(current);value.projects[0].publicNotes=[{label:"Public preview",documentationUrl:"https://example.com/docs"}];assert.deepEqual(validatePublicCataloguePrivacy(value),{ok:true,errors:[]});});
+test("mutation: invalid top-level shapes fail closed",()=>{assert.equal(validatePublicCataloguePrivacy(null).ok,false);assert.equal(validatePublicCataloguePrivacy([]).ok,false);});
