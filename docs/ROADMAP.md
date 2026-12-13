@@ -97,19 +97,19 @@ These three entries are deliberately separate from source-development completion
 - `accessibility-evidence-freshness` (done, source-only): `assets/accessibility-evidence-freshness.mjs` validates a strict anonymous evidence register with route, WCAG criterion, automated/manual method, explicit date, generic reviewer role and pass/fail/unverified result. It uses a caller-supplied as-of date, rejects evidence older than 180 days, and rejects missing/unknown fields, future dates, unsafe routes and named reviewer identities. A current manual record is labelled `MANUAL_EVIDENCE_RECORDED`; automated evidence cannot create that state, and `humanVerified` remains false in all cases. Checks: `npm run check:accessibility-evidence-freshness` and `npm run test:accessibility-evidence-freshness`. Existing issue #47/#52 accessibility audit evidence remains the underlying checklist and source-audit work; this package adds only a separate register-freshness contract. Central remains anonymous presentation/downloads only; no authentication, account data, APK binaries, network access, publication or deployment.
 
 
-## Completed source package source package — issue #67
+## Completed source package — issue #67
 
-- `public-catalogue-privacy-boundary`: recursively inspect every public catalogue property, including nested project and release objects, and fail closed on private identity/account, role, permission, entitlement, session, credential or secret fields. Checker and mutation tests are registered in `check:all`. This protects the anonymous presentation projection only; it does not connect to SmartHub identity or inspect live APIs. Benchmark: `docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md`.
-
-
-## Completed source package source package — issue #69
-
-- `catalogue-provenance-strict-contract`: validate the anonymous snapshot's exact SmartHub source repository, 40-character commit SHA, canonical UTC generation time, manifest schema version and repository-relative manifest path. Reject authoritative/public-scope drift. Checker and mutation tests are registered in `check:all`. No network fetch, identity integration, publication or deployment. Benchmark: `docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md`.
+- `public-catalogue-privacy-boundary` (done, source-only; merged PR #68, #72): recursively inspect every public catalogue property, including nested project and release objects, and fail closed on private identity/account, role, permission, entitlement, session, credential or secret fields. Checker and mutation tests are registered in `check:all`. This protects the anonymous presentation projection only; it does not connect to SmartHub identity or inspect live APIs. Benchmark: `docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md`.
 
 
-## Completed source package source package — issue #57
+## Completed source package — issue #69
 
-- `exact-origin-redirect-target-guard`: public links must use HTTPS and an exact allow-listed origin; credentials, protocol-relative/backslash paths, malformed percent-encoding and redirect-style query parameters/values fail closed. Offline only; no redirect is followed and no allow-list is changed. Checker and mutation tests: `npm run check:exact-origin-redirect`. Benchmark: `docs/EXACT_ORIGIN_REDIRECT_BENCHMARK.md`.
+- `catalogue-provenance-strict-contract` (done, source-only; merged PR #70): validate the anonymous snapshot's exact SmartHub source repository, 40-character commit SHA, canonical UTC generation time, manifest schema version and repository-relative manifest path. Reject authoritative/public-scope drift. Checker and mutation tests are registered in `check:all`. No network fetch, identity integration, publication or deployment. Benchmark: `docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md`.
+
+
+## Completed source package — issue #57
+
+- `exact-origin-redirect-target-guard` (done, source-only; merged PR #57): public links must use HTTPS and an exact allow-listed origin; credentials, protocol-relative/backslash paths, malformed percent-encoding and redirect-style query parameters/values fail closed. Offline only; no redirect is followed and no allow-list is changed. Checker and mutation tests: `npm run check:exact-origin-redirect`. Benchmark: `docs/EXACT_ORIGIN_REDIRECT_BENCHMARK.md`.
 
 
 ## Roadmap reconciliation — 2026-12-13
