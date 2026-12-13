@@ -19,10 +19,15 @@ Catalogue update flow: edit the public projection in the reviewed SmartHub sourc
 
 ## Origins
 
-- **SmartHub Central:** `https://smarthub-central-v1.pages.dev` (Cloudflare Pages). Existing source evidence says the live site may still use `feature/central-v1-testing-page` with root directory `/v1`, not `main`. The owner must confirm the production branch/root directory; merging to `main` does not itself prove deployment.
-- **SmartHub:** `https://smarthub-central.vercel.app` is a separate SmartHub application, not Central. Central does not link to its authentication routes or integrate its account services.
-- **The Sanctuary:** `https://sanctuary-home.vercel.app`, external launch only.
-- **The Guild:** `https://guild-world.vercel.app`, labelled external preview only until a canonical production origin is verified.
+- **SmartHub Central:** the public catalogue front door. Its current hosting origin is separate from the Vercel app destinations listed below.
+- **SmartHub:** `https://smarthub-central.vercel.app` — Vercel application; Central does not link to its authentication routes or integrate its account services.
+- **The Sanctuary:** `https://sanctuary-home.vercel.app` — Vercel application.
+- **The Guild:** `https://guild-world.vercel.app` — Vercel preview; latest main build is being repaired.
+- **Platinum Studio:** `https://platinum-studio-editor.vercel.app` — Vercel application, developer-only in the public catalogue.
+- **The 5 Sleeves 3D:** `https://sleeves-world.vercel.app` — Vercel game.
+- **The 5 Sleeves Fighting Game:** `https://sleeves-fighter.vercel.app` — Vercel game.
+
+Public project launch and download actions must use trusted Vercel URLs only. Central does not expose GitHub repository or GitHub Release links as user-facing destinations.
 
 ## Verified downloads
 
