@@ -4,6 +4,6 @@ const normaliseKey = key => key.toLowerCase().replace(/[-_]/g, "");
 export function validatePublicCataloguePrivacy(catalogue) {
  const errors=[];
  if(!catalogue||typeof catalogue!=="object"||Array.isArray(catalogue)) return {ok:false,errors:["public catalogue must be an object"]};
- const visit=(value,path)=>{if(Array.isArray(value)){value.forEach((entry,index)=>visit(entry,path+"["+index+"]"));return;}if(!value||typeof value!=="object")return;for(const [key,child] of Object.entries(value)){const childPath=path?path+"."+key:key;if(FORBIDDEN_KEYS.has(normaliseKey(key)))errors.push("private catalogue property is forbidden: "+childPath);visit(child,childPath);}};
+ const visit=(value,path)=>{if(Array.isArray(value)){value.forEach((entry,index)=>visit(entry,path+"["+index+"]"));return;}if(!value||typeof value!=="object")return;for(const [key,child] of Object.entries(value)){const childPath=path?path+"."+key:key;const normalisedKey=normaliseKey(key);if(FORBIDDEN_KEYS.has(normalisedKey)||[...FORBIDDEN_KEYS].some(sensitive=>normalisedKey.endsWith(sensitive)))errors.push("private catalogue property is forbidden: "+childPath);visit(child,childPath);}};
  visit(catalogue,"");return {ok:errors.length===0,errors};
 }
