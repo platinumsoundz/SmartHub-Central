@@ -1,9 +1,11 @@
 {
   "environment": "anonymous-public-catalogue",
   "trustedOrigins": [
-    "https://sanctuary-home.vercel.app",
-    "https://smarthub-central-v1.pages.dev",
     "https://smarthub-central.vercel.app",
-    "https://guild-world.vercel.app"
+    "https://sanctuary-home.vercel.app",
+    "https://guild-world.vercel.app",
+    "https://platinum-studio-editor.vercel.app",
+    "https://sleeves-world.vercel.app",
+    "https://sleeves-fighter.vercel.app"
   ]
 }
