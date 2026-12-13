@@ -6,5 +6,5 @@ for (const token of ["MAX_AGE_DAYS = 180", "method", "evidenceDate", "reviewerRo
 assert.ok(pkg.scripts["check:accessibility-evidence-freshness"] && pkg.scripts["test:accessibility-evidence-freshness"]);
 assert.ok(pkg.scripts["check:all"].includes("check:accessibility-evidence-freshness") && pkg.scripts["check:all"].includes("test:accessibility-evidence-freshness"));
 assert.ok(roadmap.items.some((item) => item.id === "accessibility-evidence-freshness" && item.status === "done"));
-assert.match(benchmark, /https:\\/\\/www\\.w3\\.org\\/TR\\/WCAG22\\//); assert.match(benchmark, /human.*UNVERIFIED/i);
+assert.ok(benchmark.includes("https://www.w3.org/TR/WCAG22/")); assert.match(benchmark, /human.*UNVERIFIED/i);
 console.log("Central accessibility evidence freshness contract is registered and fail-closed");

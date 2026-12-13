@@ -6,7 +6,7 @@ const METHODS = new Set(["automated", "manual"]);
 const RESULTS = new Set(["pass", "fail", "unverified"]);
 const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 function parseDate(value, label) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) throw new TypeError(`${label} must be an explicit YYYY-MM-DD date`);
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new TypeError(`${label} must be an explicit YYYY-MM-DD date`);
   const time = Date.parse(`${value}T00:00:00.000Z`);
   if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== value) throw new TypeError(`${label} must be a real calendar date`);
   return time;
@@ -25,7 +25,7 @@ function validateEntry(entry, index, asOfMs) {
   nonEmptyString(entry.route, `${label}.route`);
   if (!entry.route.startsWith("/") || entry.route.startsWith("//") || /[?#\\\\]/.test(entry.route)) throw new TypeError(`${label}.route must be a local path without query, fragment or backslash`);
   nonEmptyString(entry.criterion, `${label}.criterion`);
-  if (!/^\\d+\\.\\d+\\.\\d+$/.test(entry.criterion)) throw new TypeError(`${label}.criterion must be a WCAG success-criterion identifier`);
+  if (!/^\d+\.\d+\.\d+$/.test(entry.criterion)) throw new TypeError(`${label}.criterion must be a WCAG success-criterion identifier`);
   if (!METHODS.has(entry.method)) throw new TypeError(`${label}.method must be automated or manual`);
   const evidenceMs = parseDate(entry.evidenceDate, `${label}.evidenceDate`);
   if (evidenceMs > asOfMs) throw new TypeError(`${label}.evidenceDate cannot be in the future`);
