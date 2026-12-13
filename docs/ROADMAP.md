@@ -82,3 +82,11 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 ## Completed source package — issue #59
 
 - `catalogue-snapshot-staleness-banner` (done, source-only): reviewed snapshot age is evaluated against the seven-day freshness rule; missing, malformed, future or stale timestamps produce an anonymous-safe notice; only HTTPS links whose origins exactly match the supplied trusted-origin allow-list are returned. No authentication/account fields or identity data are accepted. Commands: `npm run check:catalogue-snapshot-staleness` and `npm run test:catalogue-snapshot-staleness`. No deploy or catalogue publication.
+
+## Explicit external acceptance gates — source complete, decisions pending
+
+- `public-link-owner-approved-origin-change` (owner-gated): the existing exact-origin proposal and offline redirect fixtures are source-complete. Only a real independent owner decision plus destination/redirect verification can authorize a later reviewed runtime-config change. No origin is changed by this roadmap item.
+- `release-evidence-owner-approved-publication` (owner-gated): the release manifest and evidence validator are source-complete. Actual publication requires a real signed APK, matching GitHub Release tag and exact asset, source commit, verified signing-certificate digest, owner approval reference, UTC verification and catalogue parity. Pending remains no-download; no evidence is inferred.
+- `human-wcag-acceptance-audit` (owner-gated): automated source checks and review templates are present. Human keyboard, screen-reader, zoom/reflow and assistive-technology review must produce actual findings before any conformance claim. No human audit is represented as completed.
+
+These three entries are deliberately separate from source-development completion. Central remains anonymous-only; no identity, account, credential, entitlement or sibling API integration is permitted.
