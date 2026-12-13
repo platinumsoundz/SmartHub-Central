@@ -64,13 +64,9 @@ import {
   }
 
   function safeDownloadUrl(value) {
-    try {
-      const url = new URL(value);
-      if (url.protocol !== "https:") return null;
-      const centralHosted = url.origin === "https://github.com" &&
-        url.pathname.startsWith("/platinumsoundz/SmartHub-Central/releases/download/");
-      return centralHosted || safeHttpsUrl(value) ? url.href : null;
-    } catch { return null; }
+    // Downloads, like project launches, must use an explicitly trusted Vercel origin.
+    // GitHub repository and release URLs are never rendered as user-facing links.
+    return safeHttpsUrl(value);
   }
 
   function makeAction(label, href, className, download) {
