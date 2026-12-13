@@ -97,16 +97,30 @@ These three entries are deliberately separate from source-development completion
 - `accessibility-evidence-freshness` (done, source-only): `assets/accessibility-evidence-freshness.mjs` validates a strict anonymous evidence register with route, WCAG criterion, automated/manual method, explicit date, generic reviewer role and pass/fail/unverified result. It uses a caller-supplied as-of date, rejects evidence older than 180 days, and rejects missing/unknown fields, future dates, unsafe routes and named reviewer identities. A current manual record is labelled `MANUAL_EVIDENCE_RECORDED`; automated evidence cannot create that state, and `humanVerified` remains false in all cases. Checks: `npm run check:accessibility-evidence-freshness` and `npm run test:accessibility-evidence-freshness`. Existing issue #47/#52 accessibility audit evidence remains the underlying checklist and source-audit work; this package adds only a separate register-freshness contract. Central remains anonymous presentation/downloads only; no authentication, account data, APK binaries, network access, publication or deployment.
 
 
-## Active source package — issue #67
+## Completed source package source package — issue #67
 
 - `public-catalogue-privacy-boundary`: recursively inspect every public catalogue property, including nested project and release objects, and fail closed on private identity/account, role, permission, entitlement, session, credential or secret fields. Checker and mutation tests are registered in `check:all`. This protects the anonymous presentation projection only; it does not connect to SmartHub identity or inspect live APIs. Benchmark: `docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md`.
 
 
-## Active source package — issue #69
+## Completed source package source package — issue #69
 
 - `catalogue-provenance-strict-contract`: validate the anonymous snapshot's exact SmartHub source repository, 40-character commit SHA, canonical UTC generation time, manifest schema version and repository-relative manifest path. Reject authoritative/public-scope drift. Checker and mutation tests are registered in `check:all`. No network fetch, identity integration, publication or deployment. Benchmark: `docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md`.
 
 
-## Active source package — issue #57
+## Completed source package source package — issue #57
 
 - `exact-origin-redirect-target-guard`: public links must use HTTPS and an exact allow-listed origin; credentials, protocol-relative/backslash paths, malformed percent-encoding and redirect-style query parameters/values fail closed. Offline only; no redirect is followed and no allow-list is changed. Checker and mutation tests: `npm run check:exact-origin-redirect`. Benchmark: `docs/EXACT_ORIGIN_REDIRECT_BENCHMARK.md`.
+
+
+## Roadmap reconciliation — 2026-12-13
+
+- `public-catalogue-privacy-boundary` — done, source-only; merged PR #68, #72. Anonymous public-catalogue privacy boundary built (source-only); live upstream/API privacy verification and human review of new public fields remain gated.
+- `catalogue-provenance-strict-contract` — done, source-only; merged PR #70. Anonymous catalogue provenance contract built (source-only); source revision authenticity, owner review, publication and deployment remain gated.
+- `exact-origin-redirect-target-guard` — done, source-only; merged PR #57. Exact-origin public-link redirect target guard built (source-only); owner-approved origin changes and publication remain gated.
+
+## Remaining non-done work and gates
+
+- `production-branch` (owner-gated): Owner confirms Cloudflare Pages production branch and root directory; no provider changes by Central development
+- `public-link-owner-approved-origin-change` (owner-gated): Actual public-link allow-list change after independent owner approval and destination/redirect verification
+- `release-evidence-owner-approved-publication` (owner-gated): Ingest real owner-approved signed APK release evidence and publish matching public catalogue entry
+- `human-wcag-acceptance-audit` (owner-gated): Complete and sign the human WCAG 2.2 AA keyboard/screen-reader/responsive acceptance audit

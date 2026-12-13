@@ -128,21 +128,21 @@
     },
     {
       "id": "public-catalogue-privacy-boundary",
-      "title": "Recursive fail-closed scan of anonymous public catalogue properties for nested account, identity, permissions, entitlement, session and credential leakage; source checker and mutation tests only",
-      "status": "active",
-      "evidence": "Issue #67; assets/public-catalogue-privacy.mjs, scripts/check-public-catalogue-privacy.mjs, scripts/public-catalogue-privacy.test.mjs and docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md. No identity API, auth, runtime or catalogue content changes. Issue #71 extends normalized nested key detection for identity, principal, subject, claims, member IDs, auth context, cookies and bearer material; Muse local review pending."
+      "title": "Anonymous public-catalogue privacy boundary built (source-only); live upstream/API privacy verification and human review of new public fields remain gated",
+      "status": "done",
+      "evidence": "Issue #67; assets/public-catalogue-privacy.mjs, scripts/check-public-catalogue-privacy.mjs, scripts/public-catalogue-privacy.test.mjs and docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md. No identity API, auth, runtime or catalogue content changes. Issue #71 extends normalized nested key detection for identity, principal, subject, claims, member IDs, auth context, cookies and bearer material; Muse local review pending. Issue #67/#71; PRs #68 and #72 merged to main. Recursive nested-key and Unicode-normalised identity/credential field guards are source-only; no upstream API or live authorization verification is claimed."
     },
     {
       "id": "catalogue-provenance-strict-contract",
-      "title": "Fail-closed anonymous snapshot provenance contract for source repository, exact commit, canonical UTC generation time, schema and repository-relative manifest path",
-      "status": "active",
-      "evidence": "Issue #69; assets/catalogue-provenance.mjs; scripts/check-catalogue-provenance.mjs; scripts/catalogue-provenance.test.mjs; docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md. No identity integration, network fetch, publication or deployment."
+      "title": "Anonymous catalogue provenance contract built (source-only); source revision authenticity, owner review, publication and deployment remain gated",
+      "status": "done",
+      "evidence": "Issue #69; assets/catalogue-provenance.mjs; scripts/check-catalogue-provenance.mjs; scripts/catalogue-provenance.test.mjs; docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md. No identity integration, network fetch, publication or deployment. Issue #69; PR #70 merged to main. Provenance envelope validation checks local structure only; it does not prove the referenced source was fetched, signed or independently reviewed."
     },
     {
       "id": "exact-origin-redirect-target-guard",
-      "title": "Fail-closed exact-origin public-link target validation with redirect/open-redirect rejection fixtures (anonymous-only; no network or allow-list mutation)",
-      "status": "active",
-      "evidence": "Issue #57; scripts/public-link-target-policy.mjs, scripts/check-exact-origin-redirect.mjs and scripts/exact-origin-redirect.test.mjs. HTTPS exact-origin allow-list only; no credentials, protocol-relative/backslash paths, malformed encodings or redirect-like query keys/values. No auth, identity, network or publication."
+      "title": "Exact-origin public-link redirect target guard built (source-only); owner-approved origin changes and publication remain gated",
+      "status": "done",
+      "evidence": "Issue #57; scripts/public-link-target-policy.mjs, scripts/check-exact-origin-redirect.mjs and scripts/exact-origin-redirect.test.mjs. HTTPS exact-origin allow-list only; no credentials, protocol-relative/backslash paths, malformed encodings or redirect-like query keys/values. No auth, identity, network or publication. Issue #57; PR #57 merged to main. Offline HTTPS exact-origin allow-list validation only; no network request, redirect follow, allow-list mutation or publication."
     }
   ],
   "decisions": {
