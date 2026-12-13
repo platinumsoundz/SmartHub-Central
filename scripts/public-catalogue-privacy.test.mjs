@@ -9,3 +9,22 @@ test("mutation: nested project identifiers and roles fail closed",()=>{const val
 test("mutation: nested release credentials and session tokens fail closed",()=>{const value=clone(current);value.releases=[{provenance:{accessToken:"private",session_id:"private"}}];const result=validatePublicCataloguePrivacy(value);assert.equal(result.ok,false);assert.equal(result.errors.length,2);});
 test("mutation: arrays are traversed and harmless public metadata remains valid",()=>{const value=clone(current);value.projects[0].publicNotes=[{label:"Public preview",documentationUrl:"https://example.com/docs"}];assert.deepEqual(validatePublicCataloguePrivacy(value),{ok:true,errors:[]});});
 test("mutation: invalid top-level shapes fail closed",()=>{assert.equal(validatePublicCataloguePrivacy(null).ok,false);assert.equal(validatePublicCataloguePrivacy([]).ok,false);});
+
+test('mutation: punctuation and compatibility separators cannot disguise private keys',()=>{
+ for(const key of ['access.token','auth\\u200Bcontext','Ａｕｔｈ＿Ｃｏｎｔｅｘｔ','member-id','user.identity']){
+  const value=structuredClone(base);value.projects[0][key]='private';
+  assert.equal(validate(value).ok,false,key);
+ }
+});
+test('mutation: identity, principal, subject, claims and member identifiers are forbidden at any depth',()=>{
+ for(const key of ['identity','identityProvider','principal','subject','claims','memberId','currentUser','currentAccount','userIdentity']){
+  const value=structuredClone(base);value.projects[0].metadata={[key]:'private'};
+  assert.equal(validate(value).ok,false,key);
+ }
+});
+test('mutation: cookie and bearer credential material is forbidden at any depth',()=>{
+ for(const key of ['cookie','setCookie','bearerToken','authorization']){
+  const value=structuredClone(base);value.releases=[{download:{headers:{[key]:'private'}}}];
+  assert.equal(validate(value).ok,false,key);
+ }
+});
