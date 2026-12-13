@@ -130,7 +130,7 @@
       "id": "public-catalogue-privacy-boundary",
       "title": "Recursive fail-closed scan of anonymous public catalogue properties for nested account, identity, permissions, entitlement, session and credential leakage; source checker and mutation tests only",
       "status": "active",
-      "evidence": "Issue #67; assets/public-catalogue-privacy.mjs, scripts/check-public-catalogue-privacy.mjs, scripts/public-catalogue-privacy.test.mjs and docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md. No identity API, auth, runtime or catalogue content changes."
+      "evidence": "Issue #67; assets/public-catalogue-privacy.mjs, scripts/check-public-catalogue-privacy.mjs, scripts/public-catalogue-privacy.test.mjs and docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md. No identity API, auth, runtime or catalogue content changes. Issue #71 extends normalized nested key detection for identity, principal, subject, claims, member IDs, auth context, cookies and bearer material; Muse local review pending."
     },
     {
       "id": "catalogue-provenance-strict-contract",
