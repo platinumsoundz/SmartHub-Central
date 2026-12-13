@@ -4,8 +4,8 @@
   "authoritative": false,
   "provenance": {
     "sourceRepository": "platinumsoundz/SmartHub",
-    "sourceCommit": "3b8b4745d2cfd60a095280a311f2027b2b20d1e1",
-    "generatedAt": "2026-12-12T02:01:25.000Z",
+    "sourceCommit": "ff6162f837eb7f88bf51e51925d879fe79b9ac7b",
+    "generatedAt": "2026-12-13T21:00:10.304Z",
     "manifestSchemaVersion": 1,
     "manifestPath": "assets/central-catalogue-manifest.json"
   },
@@ -37,49 +37,6 @@
         "debugSigned": null,
         "sourceCommit": null,
         "notes": "Canonical package com.smarthub.app (Ash 2026-12-12); bundled shell draft pending device retest, no download asserted."
-      },
-      "pwa": {
-        "status": "not-verified",
-        "url": null,
-        "launchMode": null
-      },
-      "ios": {
-        "status": "not-published",
-        "storeUrl": null
-      },
-      "desktop": {
-        "status": "not-published",
-        "downloadUrl": null,
-        "sha256": null
-      }
-    },
-    {
-      "id": "smarthub-central",
-      "name": "SmartHub Central",
-      "category": "Public front door",
-      "description": "An anonymous public catalogue for ecosystem projects and verified app releases.",
-      "intendedAudience": "public",
-      "status": "Anonymous public catalogue and verified downloads",
-      "web": {
-        "status": "verified",
-        "url": "https://smarthub-central-v1.pages.dev",
-        "label": "Open public catalogue",
-        "launchMode": "external",
-        "embedAllowed": false,
-        "preview": false
-      },
-      "android": {
-        "packageId": null,
-        "releaseStatus": "not-published",
-        "version": null,
-        "versionCode": null,
-        "downloadUrl": null,
-        "sha256": null,
-        "signingCertificateSha256": null,
-        "distributionChannel": null,
-        "debugSigned": null,
-        "sourceCommit": null,
-        "notes": null
       },
       "pwa": {
         "status": "not-verified",
@@ -145,11 +102,11 @@
       "category": "Gaming & community",
       "description": "The separate console-first gaming and community environment.",
       "intendedAudience": "public",
-      "status": "Public preview listing; Android release pending verification",
+      "status": "Public preview listing; latest main build is being repaired.",
       "web": {
         "status": "preview",
         "url": "https://guild-world.vercel.app",
-        "label": "Test the new Guild",
+        "label": "Open Guild preview",
         "launchMode": "external",
         "embedAllowed": false,
         "preview": true
