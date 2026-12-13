@@ -105,3 +105,8 @@ These three entries are deliberately separate from source-development completion
 ## Active source package — issue #69
 
 - `catalogue-provenance-strict-contract`: validate the anonymous snapshot's exact SmartHub source repository, 40-character commit SHA, canonical UTC generation time, manifest schema version and repository-relative manifest path. Reject authoritative/public-scope drift. Checker and mutation tests are registered in `check:all`. No network fetch, identity integration, publication or deployment. Benchmark: `docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md`.
+
+
+## Active source package — issue #57
+
+- `exact-origin-redirect-target-guard`: public links must use HTTPS and an exact allow-listed origin; credentials, protocol-relative/backslash paths, malformed percent-encoding and redirect-style query parameters/values fail closed. Offline only; no redirect is followed and no allow-list is changed. Checker and mutation tests: `npm run check:exact-origin-redirect`. Benchmark: `docs/EXACT_ORIGIN_REDIRECT_BENCHMARK.md`.
