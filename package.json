@@ -10,7 +10,7 @@
     "check:catalogue": "node scripts/validate-catalogue.mjs",
     "check:linkage": "node scripts/check-linkage.mjs",
     "check:releases": "node scripts/check-releases.mjs",
-    "check:all": "npm run check:catalogue && npm run check:catalogue-manifest && npm run check:identity-catalogue && npm run check:provenance && npm run check:catalogue-refresh && npm run check:public-links && npm run check:link-change-control && npm run check:accessibility && npm run check:accessibility-evidence && npm run check:accessibility-audit && npm run check:accessibility-evidence-freshness && npm run test:accessibility-evidence-freshness && npm run check:linkage && npm run check:releases && npm test && npm run check:release-manifest && npm run check:release-index && npm run check:roadmap && npm run check:snapshot-diff && npm run check:public-link-redirect-fixtures && npm run check:catalogue-snapshot-staleness && npm run test:catalogue-snapshot-staleness",
+    "check:all": "npm run check:catalogue && npm run check:catalogue-manifest && npm run check:identity-catalogue && npm run check:provenance && npm run check:catalogue-refresh && npm run check:public-links && npm run check:link-change-control && npm run check:accessibility && npm run check:accessibility-evidence && npm run check:accessibility-audit && npm run check:accessibility-evidence-freshness && npm run test:accessibility-evidence-freshness && npm run check:linkage && npm run check:releases && npm test && npm run check:release-manifest && npm run check:release-index && npm run check:roadmap && npm run check:snapshot-diff && npm run check:public-link-redirect-fixtures && npm run check:catalogue-snapshot-staleness && npm run test:catalogue-snapshot-staleness && npm run check:public-catalogue-privacy",
     "check:catalogue-manifest": "node scripts/check-catalogue-manifest.mjs",
     "sync:catalogue-manifest": "node scripts/sync-catalogue-manifest.mjs",
     "check:identity-catalogue": "node scripts/check-identity-catalogue.mjs",
@@ -32,6 +32,7 @@
     "check:catalogue-snapshot-staleness": "node scripts/check-catalogue-snapshot-staleness.mjs",
     "test:catalogue-snapshot-staleness": "node --test scripts/catalogue-snapshot-staleness.test.mjs",
     "check:accessibility-evidence-freshness": "node scripts/check-accessibility-evidence-freshness.mjs",
-    "test:accessibility-evidence-freshness": "node --test scripts/accessibility-evidence-freshness.test.mjs"
+    "test:accessibility-evidence-freshness": "node --test scripts/accessibility-evidence-freshness.test.mjs",
+    "check:public-catalogue-privacy": "node scripts/check-public-catalogue-privacy.mjs && node --test scripts/public-catalogue-privacy.test.mjs"
   }
 }

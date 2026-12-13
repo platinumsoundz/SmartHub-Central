@@ -95,3 +95,8 @@ These three entries are deliberately separate from source-development completion
 ## Completed source package — issue #64
 
 - `accessibility-evidence-freshness` (done, source-only): `assets/accessibility-evidence-freshness.mjs` validates a strict anonymous evidence register with route, WCAG criterion, automated/manual method, explicit date, generic reviewer role and pass/fail/unverified result. It uses a caller-supplied as-of date, rejects evidence older than 180 days, and rejects missing/unknown fields, future dates, unsafe routes and named reviewer identities. A current manual record is labelled `MANUAL_EVIDENCE_RECORDED`; automated evidence cannot create that state, and `humanVerified` remains false in all cases. Checks: `npm run check:accessibility-evidence-freshness` and `npm run test:accessibility-evidence-freshness`. Existing issue #47/#52 accessibility audit evidence remains the underlying checklist and source-audit work; this package adds only a separate register-freshness contract. Central remains anonymous presentation/downloads only; no authentication, account data, APK binaries, network access, publication or deployment.
+
+
+## Active source package — issue #67
+
+- `public-catalogue-privacy-boundary`: recursively inspect every public catalogue property, including nested project and release objects, and fail closed on private identity/account, role, permission, entitlement, session, credential or secret fields. Checker and mutation tests are registered in `check:all`. This protects the anonymous presentation projection only; it does not connect to SmartHub identity or inspect live APIs. Benchmark: `docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md`.

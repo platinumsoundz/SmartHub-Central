@@ -125,6 +125,12 @@
       "title": "Fail-closed 180-day freshness contract for anonymous WCAG evidence records; distinguish automated from manual evidence without claiming human conformance",
       "status": "done",
       "evidence": "Issue #64; assets/accessibility-evidence-freshness.mjs, scripts/check-accessibility-evidence-freshness.mjs, scripts/accessibility-evidence-freshness.test.mjs and docs/ACCESSIBILITY_EVIDENCE_FRESHNESS_BENCHMARK.md. Explicit as-of date, strict entry schema, generic reviewer roles and automated/manual separation; evidence older than 180 days is rejected and humanVerified remains false."
+    },
+    {
+      "id": "public-catalogue-privacy-boundary",
+      "title": "Recursive fail-closed scan of anonymous public catalogue properties for nested account, identity, permissions, entitlement, session and credential leakage; source checker and mutation tests only",
+      "status": "active",
+      "evidence": "Issue #67; assets/public-catalogue-privacy.mjs, scripts/check-public-catalogue-privacy.mjs, scripts/public-catalogue-privacy.test.mjs and docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md. No identity API, auth, runtime or catalogue content changes."
     }
   ],
   "decisions": {
