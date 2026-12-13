@@ -1,4 +1,4 @@
-const FORBIDDEN_KEYS = new Set(["accountid","userid","memberid","currentuser","currentaccount","identity","identityprovider","useridentity","principal","subject","claims","authcontext","authorization","cookie","setcookie","bearer","email","phone","role","permissions","accesstier","entitlements","accesstoken","refreshtoken","session","sessionid","sessiontoken","credential","credentials","password","secret","apikey","privatekey","auth"]);
+const FORBIDDEN_KEYS = new Set(["accountid","userid","memberid","currentuser","currentaccount","identity","identityprovider","useridentity","principal","subject","claims","authcontext","authorization","cookie","setcookie","bearer","bearertoken","email","phone","role","permissions","accesstier","entitlements","accesstoken","refreshtoken","session","sessionid","sessiontoken","credential","credentials","password","secret","apikey","privatekey","auth"]);
 const normaliseKey = key => key.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g, "");
 /** Recursively guard the anonymous public projection; values are never logged. */
 export function validatePublicCataloguePrivacy(catalogue) {
