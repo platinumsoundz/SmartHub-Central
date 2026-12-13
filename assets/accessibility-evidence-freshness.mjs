@@ -30,6 +30,7 @@ function validateEntry(entry, index, asOfMs) {
   const evidenceMs = parseDate(entry.evidenceDate, `${label}.evidenceDate`);
   if (evidenceMs > asOfMs) throw new TypeError(`${label}.evidenceDate cannot be in the future`);
   const ageDays = Math.floor((asOfMs - evidenceMs) / DAY_MS);
+  if (ageDays > MAX_AGE_DAYS) throw new RangeError(`${label}.evidenceDate is stale (older than ${MAX_AGE_DAYS} days)`);
   if (!ROLE_VALUES.has(entry.reviewerRole)) throw new TypeError(`${label}.reviewerRole must be a generic approved role`);
   if (entry.method === "manual" && entry.reviewerRole === "automated-checker") throw new TypeError(`${label}.manual evidence cannot name an automated reviewer role`);
   if (entry.method === "automated" && entry.reviewerRole !== "automated-checker") throw new TypeError(`${label}.automated evidence must use the automated-checker role`);

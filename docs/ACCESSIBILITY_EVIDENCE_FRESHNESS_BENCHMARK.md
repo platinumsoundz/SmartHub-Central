@@ -5,7 +5,7 @@ This package validates the shape and age of a source-maintained evidence registe
 ## Contract
 
 - Every entry identifies a local route, WCAG 2.2 success criterion, method (`automated` or `manual`), explicit calendar evidence date, generic reviewer role and result (`pass`, `fail` or `unverified`).
-- The caller supplies an explicit `asOfDate`; the validator never reads the ambient clock. Evidence more than 180 days old is marked stale. Missing, malformed, future-dated, unknown or extra fields fail closed.
+- The caller supplies an explicit `asOfDate`; the validator never reads the ambient clock. Evidence more than 180 days old is rejected. Missing, malformed, future-dated, stale, unknown or extra fields fail closed.
 - Reviewer roles are constrained to generic role slugs; named individuals and private reviewer identity fields are not accepted.
 - A current manual entry may be reported as `MANUAL_EVIDENCE_RECORDED`. Automated evidence can never produce that state. Neither state upgrades the overall human audit to verified: `humanVerified` remains `false`, and no WCAG conformance claim is made.
 - The input/output contain no authentication, session, account, token or entitlement data. No network access, external service, APK binary, publication or runtime mutation is involved.
