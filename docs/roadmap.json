@@ -131,6 +131,12 @@
       "title": "Recursive fail-closed scan of anonymous public catalogue properties for nested account, identity, permissions, entitlement, session and credential leakage; source checker and mutation tests only",
       "status": "active",
       "evidence": "Issue #67; assets/public-catalogue-privacy.mjs, scripts/check-public-catalogue-privacy.mjs, scripts/public-catalogue-privacy.test.mjs and docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md. No identity API, auth, runtime or catalogue content changes."
+    },
+    {
+      "id": "catalogue-provenance-strict-contract",
+      "title": "Fail-closed anonymous snapshot provenance contract for source repository, exact commit, canonical UTC generation time, schema and repository-relative manifest path",
+      "status": "active",
+      "evidence": "Issue #69; assets/catalogue-provenance.mjs; scripts/check-catalogue-provenance.mjs; scripts/catalogue-provenance.test.mjs; docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md. No identity integration, network fetch, publication or deployment."
     }
   ],
   "decisions": {
