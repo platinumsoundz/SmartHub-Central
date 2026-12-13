@@ -11,7 +11,7 @@ test("mutation: arrays are traversed and harmless public metadata remains valid"
 test("mutation: invalid top-level shapes fail closed",()=>{assert.equal(validatePublicCataloguePrivacy(null).ok,false);assert.equal(validatePublicCataloguePrivacy([]).ok,false);});
 
 test('mutation: punctuation and compatibility separators cannot disguise private keys',()=>{
- for(const key of ['access.token','auth\\u200Bcontext','Ａｕｔｈ＿Ｃｏｎｔｅｘｔ','member-id','user.identity']){
+ for(const key of ['access.token','auth\u200Bcontext','Ａｕｔｈ＿Ｃｏｎｔｅｘｔ','member-id','user.identity']){
   const value=structuredClone(base);value.projects[0][key]='private';
   assert.equal(validate(value).ok,false,key);
  }
