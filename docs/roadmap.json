@@ -119,6 +119,12 @@
       "title": "Complete and sign the human WCAG 2.2 AA keyboard/screen-reader/responsive acceptance audit",
       "status": "owner-gated",
       "evidence": "Source checklist, contrast/responsive fixtures and reproducible checks are complete. Requires human keyboard, screen-reader, zoom/reflow and assistive-technology review with real findings; no conformance claim is fabricated."
+    },
+    {
+      "id": "accessibility-evidence-freshness",
+      "title": "Fail-closed 180-day freshness contract for anonymous WCAG evidence records; distinguish automated from manual evidence without claiming human conformance",
+      "status": "done",
+      "evidence": "Issue #64; assets/accessibility-evidence-freshness.mjs, scripts/check-accessibility-evidence-freshness.mjs, scripts/accessibility-evidence-freshness.test.mjs and docs/ACCESSIBILITY_EVIDENCE_FRESHNESS_BENCHMARK.md. Explicit as-of date, strict entry schema, generic reviewer roles and automated/manual separation; evidence older than 180 days is rejected and humanVerified remains false."
     }
   ],
   "decisions": {

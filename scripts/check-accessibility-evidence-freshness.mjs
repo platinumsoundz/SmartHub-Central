@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const contract = read("assets/accessibility-evidence-freshness.mjs"), pkg = JSON.parse(read("package.json")), roadmap = JSON.parse(read("docs/roadmap.json")), benchmark = read("docs/ACCESSIBILITY_EVIDENCE_FRESHNESS_BENCHMARK.md");
+for (const token of ["MAX_AGE_DAYS = 180", "method", "evidenceDate", "reviewerRole", "humanVerified: false", "MANUAL_EVIDENCE_RECORDED", "anonymousOnly: true", "authRequired: false", "accountDataIncluded: false"]) assert.ok(contract.includes(token), `contract missing ${token}`);
+assert.ok(pkg.scripts["check:accessibility-evidence-freshness"] && pkg.scripts["test:accessibility-evidence-freshness"]);
+assert.ok(pkg.scripts["check:all"].includes("check:accessibility-evidence-freshness") && pkg.scripts["check:all"].includes("test:accessibility-evidence-freshness"));
+assert.ok(roadmap.items.some((item) => item.id === "accessibility-evidence-freshness" && item.status === "done"));
+assert.ok(benchmark.includes("https://www.w3.org/TR/WCAG22/")); assert.match(benchmark, /human.*UNVERIFIED/i);
+console.log("Central accessibility evidence freshness contract is registered and fail-closed");

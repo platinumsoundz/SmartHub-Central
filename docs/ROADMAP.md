@@ -90,3 +90,8 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 - `human-wcag-acceptance-audit` (owner-gated): automated source checks and review templates are present. Human keyboard, screen-reader, zoom/reflow and assistive-technology review must produce actual findings before any conformance claim. No human audit is represented as completed.
 
 These three entries are deliberately separate from source-development completion. Central remains anonymous-only; no identity, account, credential, entitlement or sibling API integration is permitted.
+
+
+## Completed source package — issue #64
+
+- `accessibility-evidence-freshness` (done, source-only): `assets/accessibility-evidence-freshness.mjs` validates a strict anonymous evidence register with route, WCAG criterion, automated/manual method, explicit date, generic reviewer role and pass/fail/unverified result. It uses a caller-supplied as-of date, rejects evidence older than 180 days, and rejects missing/unknown fields, future dates, unsafe routes and named reviewer identities. A current manual record is labelled `MANUAL_EVIDENCE_RECORDED`; automated evidence cannot create that state, and `humanVerified` remains false in all cases. Checks: `npm run check:accessibility-evidence-freshness` and `npm run test:accessibility-evidence-freshness`. Existing issue #47/#52 accessibility audit evidence remains the underlying checklist and source-audit work; this package adds only a separate register-freshness contract. Central remains anonymous presentation/downloads only; no authentication, account data, APK binaries, network access, publication or deployment.
