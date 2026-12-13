@@ -25,7 +25,7 @@ Pending release entries remain no-download. A published entry requires a real ap
 - `release-readiness-guidance` (done, source): ordered owner readiness steps and verify-before-install guidance only for integrity-complete published entries.
 - `benchmark-headers-a11y` (done, source): strict self-only CSP and response-header source contracts, focus/target sizing and regression tests. Runtime host delivery and full WCAG audit remain separate.
 
-## Active package
+## Completed package
 
 - `provenance-links-a11y` (done): issue #40 / PR #41 merged to main as `9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e`. Exact-head public Actions run #14 passed 71 tests plus catalogue, linkage and roadmap checks.
 
@@ -61,7 +61,7 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 - `accessibility-audit-evidence` (expanded, issue #47): adds `scripts/check-accessibility.mjs` and mutation tests for static interactive names, image alternatives, document language, heading progression, visible focus, responsive breakpoints/viewport and CSS token contrast across root and V1 surfaces. `docs/ACCESSIBILITY_AUDIT_EVIDENCE.md` records WCAG 2.2 review criteria and keyboard walkthrough. Human keyboard, screen-reader, rendered contrast and responsive checks remain UNVERIFIED; no conformance claim.
 
 
-## Active accessibility source extension (issue #52)
+## Completed accessibility source extension (issue #52)
 
 - accessibility-audit-evidence remains **active**. The additional source contract and mutation tests are registered as check:accessibility-evidence and included in check:all. It checks skip links and landmarks, keyboard-native interactive elements, positive tabindex, source-detectable Tab traps, visible focus, responsive CSS applying at 320 CSS px, target-size declarations and reduced-motion overrides. This is source evidence only; no rendered 320px test, keyboard walkthrough or assistive-technology review is claimed. Human WCAG 2.2 audit remains **UNVERIFIED**. Pending Central release entries remain pending/no-download; anonymous-only boundary unchanged. See docs/ACCESSIBILITY_AUDIT_EVIDENCE.md and docs/KEYBOARD_RESPONSIVE_ACCESSIBILITY_BENCHMARK.md.
 
@@ -69,12 +69,12 @@ Muse owns specification review and local verification. ChatGPT performs GitHub b
 - `release-evidence-ingestion` (active, source; issue #51): `assets/release-manifest.json` records nullable provenance fields; `scripts/validate-release-manifest.mjs`, `scripts/release-manifest.test.mjs` and `docs/design/release-manifest.schema.json` enforce the metadata contract. Pending entries remain no-download; source checks do not verify external release existence or owner approval authenticity.
 
 
-## Active source package — issue #55
+## Completed source package — issue #55
 
 - `catalogue-snapshot-diff-download-guard`: deterministic offline classification of added, removed and changed project/release entries between two supplied reviewed snapshots. The guard rejects a previously downloadable release losing its SHA-256, signing-certificate digest, version code or reviewed URL, and rejects a new downloadable entry without complete integrity fields and matching snapshot provenance. Pending entries remain no-download. The report never writes files, fetches a sibling API, publishes a release or creates a binary. Check: `npm run check:snapshot-diff`; report: `npm run report:snapshot-diff -- --before <snapshot.json> --after <snapshot.json>`.
 
 
-## Active source extension — issue #57
+## Completed source extension — issue #57
 
 - `public-link-redirect-fixture-guard`: extends the existing issue #44 public-link change-control package with offline URL admission fixtures. Only HTTPS targets whose exact origin is explicitly allow-listed pass. Credentials, protocol-relative/backslash forms, malformed encodings, redirect-like query keys and URL-valued redirect parameters fail closed. No network request is made and no redirect is followed. Check: `npm run check:public-link-redirect-fixtures`. Central remains anonymous-only; no runtime configuration is mutated.
 
