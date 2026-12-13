@@ -15,7 +15,7 @@ This is a lightweight, static ecosystem link directory intended for immediate in
 
 - Current and last-known web deployment links for SmartHub, Sanctuary, Guild, Platinum Studio and The 5 Sleeves 2D/3D.
 - Project/source links for The 5 Sleeves Fighting Game, Cipher Scanner and CardsnPuzzles / Playfield. These are clearly labelled as project links rather than claimed live deployments.
-- A current Sanctuary owner/tester debug APK is hosted directly in `v1/downloads/`, with its SHA-256 and debug-certificate fingerprint displayed on the page.
+- Four current standalone debug-signed tester APKs (Sanctuary, SmartHub, Guild and Platinum Studio) are hosted directly in `v1/downloads/`; each has its package ID and SHA-256 displayed on the page.
 - Temporary GitHub Actions Android artifact links: 2 primary builds plus 9 additional branch test archives across Sanctuary and SmartHub.
 - Explicit status notes for older deployments and projects without verified links/builds.
 
@@ -32,7 +32,7 @@ This is a lightweight, static ecosystem link directory intended for immediate in
 - No source repository URLs, credentials, secrets or signing keys are exposed.
 - Deployment state reflects provider metadata at the time of the check, not end-to-end app verification.
 
-The current direct-download Sanctuary APK is a PC-built owner/tester candidate, version `1.0.5` (version code `6`), package `com.thesanctuary.app`, configured to load `https://sanctuary-home.vercel.app`. It is debug-signed, includes local unmerged worktree changes, is not a production-signed release, and is deliberately not added to `releases.json`.
+The four direct-download APKs are PC-built owner/tester candidates, each version `1.0` (version code `1`), and share the Android Debug signing certificate fingerprint `354e6a87d409612c215abd505124bdefcece5824ed97a6835c38fce5c90fe7b6`. They are not production-signed releases and are deliberately not added to `releases.json`.
 
 Update this page only after confirming the exact deployment URL, branch/commit, APK package identity, signing status and artifact availability.
 
