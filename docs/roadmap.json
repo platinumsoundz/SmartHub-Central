@@ -137,6 +137,12 @@
       "title": "Fail-closed anonymous snapshot provenance contract for source repository, exact commit, canonical UTC generation time, schema and repository-relative manifest path",
       "status": "active",
       "evidence": "Issue #69; assets/catalogue-provenance.mjs; scripts/check-catalogue-provenance.mjs; scripts/catalogue-provenance.test.mjs; docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md. No identity integration, network fetch, publication or deployment."
+    },
+    {
+      "id": "exact-origin-redirect-target-guard",
+      "title": "Fail-closed exact-origin public-link target validation with redirect/open-redirect rejection fixtures (anonymous-only; no network or allow-list mutation)",
+      "status": "active",
+      "evidence": "Issue #57; scripts/public-link-target-policy.mjs, scripts/check-exact-origin-redirect.mjs and scripts/exact-origin-redirect.test.mjs. HTTPS exact-origin allow-list only; no credentials, protocol-relative/backslash paths, malformed encodings or redirect-like query keys/values. No auth, identity, network or publication."
     }
   ],
   "decisions": {
