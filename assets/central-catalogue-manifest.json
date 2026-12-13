@@ -3,31 +3,19 @@
   "kind": "smarthub-central-public-catalogue-manifest",
   "authoritative": false,
   "sourceRepository": "platinumsoundz/SmartHub",
-  "sourceCommit": "3b8b4745d2cfd60a095280a311f2027b2b20d1e1",
-  "generatedAt": "2026-12-12T02:01:25.000Z",
+  "sourceCommit": "ff6162f837eb7f88bf51e51925d879fe79b9ac7b",
+  "generatedAt": "2026-12-13T21:00:10.304Z",
   "projects": [
     {
       "id": "smarthub",
       "name": "SmartHub",
-      "description": "The ecosystem project command centre and infrastructure workspace.",
+      "description": "The central project launcher and infrastructure command centre.",
       "category": "Command centre",
-      "status": "Public project listing",
+      "status": "Sign-in and account centre",
+      "accessTier": "public",
       "launch": {
         "url": "https://smarthub-central.vercel.app",
         "label": "Open SmartHub",
-        "mode": "external",
-        "preview": false
-      }
-    },
-    {
-      "id": "smarthub-central",
-      "name": "SmartHub Central",
-      "description": "An anonymous public catalogue for ecosystem projects and verified app releases.",
-      "category": "Public front door",
-      "status": "Anonymous public catalogue and verified downloads",
-      "launch": {
-        "url": "https://smarthub-central-v1.pages.dev",
-        "label": "Open public catalogue",
         "mode": "external",
         "preview": false
       }
@@ -37,7 +25,8 @@
       "name": "The Sanctuary",
       "description": "The public community and spiritual platform, independently governed.",
       "category": "Community platform",
-      "status": "Public website listing; Android release pending verification",
+      "status": "Available to basic SmartHub accounts",
+      "accessTier": "basic",
       "launch": {
         "url": "https://sanctuary-home.vercel.app",
         "label": "Open Sanctuary",
@@ -50,10 +39,11 @@
       "name": "The Guild",
       "description": "The separate console-first gaming and community environment.",
       "category": "Gaming & community",
-      "status": "Public preview listing; Android release pending verification",
+      "status": "Preview — latest main build is being repaired",
+      "accessTier": "basic",
       "launch": {
         "url": "https://guild-world.vercel.app",
-        "label": "Test the new Guild",
+        "label": "Open Guild preview",
         "mode": "external",
         "preview": true
       }
