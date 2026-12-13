@@ -100,3 +100,8 @@ These three entries are deliberately separate from source-development completion
 ## Active source package — issue #67
 
 - `public-catalogue-privacy-boundary`: recursively inspect every public catalogue property, including nested project and release objects, and fail closed on private identity/account, role, permission, entitlement, session, credential or secret fields. Checker and mutation tests are registered in `check:all`. This protects the anonymous presentation projection only; it does not connect to SmartHub identity or inspect live APIs. Benchmark: `docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md`.
+
+
+## Active source package — issue #69
+
+- `catalogue-provenance-strict-contract`: validate the anonymous snapshot's exact SmartHub source repository, 40-character commit SHA, canonical UTC generation time, manifest schema version and repository-relative manifest path. Reject authoritative/public-scope drift. Checker and mutation tests are registered in `check:all`. No network fetch, identity integration, publication or deployment. Benchmark: `docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md`.
