@@ -1,126 +1,177 @@
-# SmartHub-Central roadmap — 2026-12-12
+# platinumsoundz Mass-Work Roadmap — 2026-12-13
 
-Status: ongoing full-development target; source-only and gated where owner action is required. Central remains in the programme indefinitely until source-complete. This roadmap is mirrored by `docs/roadmap.json` and checked by `npm run check:roadmap`.
+Scope: 13 GitHub repos + 45 Roblox projects + Unity/JS/Roblox port branches.
+Sources: improvement scan, github-archive findings/projects, unity-port (44 C#),
+platinum-js-port, reverse-port-roblox, Studio playtests 2026-12-13.
+Rules: existing systems first, no duplicates; sleeves/Sensei/Cipher/towers only in
+The 5 Sleeves; Multiverse universal GTA/Fortnite-like; curated districts, never
+pasted whole; one checked fix at a time; **no merge/publish without Ashley approval**
+(Unity rule applied ecosystem-wide) and Valerie go-ahead for Roblox publishing.
+Verification labels: read / written / syntax-checked / wired / playtested / published.
+Most port code today is written/syntax-checked only — not wired, not playtested.
 
-## Role and hard boundary
+## Headline mass work
 
-Central is an anonymous public presentation and verified-download site only. It may publish reviewed public project descriptions, external public links, release notes and verified download links. It does not implement authentication, registration, sessions, tokens, account data, entitlements, permissions or a competing identity authority. It does not request or send browser credentials. SmartHub remains a separate identity authority; Central does not integrate with it.
+1. **Land breadth before adding breadth:** 157 open draft PRs in 5 Sleeves versions
+   (Fighting 45, 3D 39, Roblox 33, 2D 29, Cipher 10, Unity 1) + port branches.
+2. **Wire port packs:** Unity/JS/Roblox ports are additive stubs, no scenes/entry
+   points/service wiring. One input owner, one HUD, one SleeveScreen per game.
+3. **Protect clean base:** original Platinum Multiverse v1460, 0 server errors.
+   Duplicate/FastTravel audit, then curated districts (Cookie Bakery, UFC first).
+4. **Shared direction:** same controls/SleeveScreen/HUD/combat/canon everywhere,
+   platform-native code; resolve proposal tuning (costs/XP/prices/frame data).
+5. **Platform spine:** SmartHub reference integration, Guild launch contract,
+   Sanctuary go-live gates, Assets canon/metadata, Studio export round-trips.
 
-Pending release entries remain no-download. A published entry requires a real approved build, HTTPS URL, APK SHA-256, signing-certificate SHA-256, canonical package identity and positive version code. Never invent artefacts, hashes, release dates, source commits or signing evidence.
+## PR triage order
 
-## Phases
+| Order | Repo | Open | Action |
+|---|---|---|---|
+| 1 | Cipher-Scanner | 10 | Pause implementation PRs — not approved to begin; docs only |
+| 2 | Fighting | 45 | Freeze new modes; land deterministic cores, training/replays; frame-data doc |
+| 3 | 3D | 39 | Land companion stack in dependency order or cut; capture tuning |
+| 4 | Roblox | 33 | Extract design decisions to docs; close superseded code; Studio arch wins |
+| 5 | 2D | 29 | Verify core loop before collections; load test |
+| 6 | Unity | 1 + port branch | Ashley review foundation + port; vertical slice |
+| 7 | platinumbridge | 5 | Land overhaul exit pack or archive decision; purge runtime artefacts |
+| 8 | SmartHub | 1 | Reference integration end-to-end |
+| — | Sanctuary/Guild/Central/Assets/Studio | 0 | Main current; gates/contracts/metadata below |
 
-1. Anonymous public presentation: static public catalogue, safe external links, accessible project discovery, no account surfaces.
-2. Public catalogue integrity: reviewed provenance, freshness, schema validation, exact-origin link integrity, safe public metadata, no private/developer/account fields.
-3. Verified downloads and releases: deterministic manifest/index, signing and file-integrity verification, release history and honest pending states.
-4. Quality and resilience: security headers, CSP, keyboard and responsive accessibility, link integrity, regression contracts and reproducible public checks.
-5. Owner-gated operations: confirm production hosting branch/root and publish only real owner-approved signed artefacts. No deployment or hosting changes by this programme.
+Triage method per PR: keep (small, verified, dependency-first) / extract-design-then-close /
+superseded-close / blocked-on-Ashley. No new PRs in a stack until its base lands.
 
-## Completed source packages
+## Per-repo fixes / updates
 
-- `anonymous-boundary` (done): issue #38 / PR #39, merged to main as `c1b17577b41c80332bd76015683545f179ce709a`. Removed account presentation, login handoff, credentialed fetches, account-tier catalogue fields and obsolete auth contracts. Exact-head Actions run #11 passed 56 tests.
-- `signed-downloads` (done, source): strict release manifest and manifest-driven Downloads UI. Pending entries have null download/integrity fields; published requires URL, APK SHA-256, signing-certificate SHA-256 and versionCode. Owner still builds, signs and approves each APK.
-- `release-index` (done, source): deterministic release index generated from the authoritative release manifest and drift-checked in `check:all`. Pending entries omit download fields. Current state: 4 pending, 0 published.
-- `catalogue-release-history` (done, source): channel metadata, release history, pending blockers, filters and clear-search; unasserted dates remain null.
-- `release-readiness-guidance` (done, source): ordered owner readiness steps and verify-before-install guidance only for integrity-complete published entries.
-- `benchmark-headers-a11y` (done, source): strict self-only CSP and response-header source contracts, focus/target sizing and regression tests. Runtime host delivery and full WCAG audit remain separate.
+### 1. The-5-Sleeves-Game (Unity) — HIGH
+State: Ashley final 3-mode; Android APK menu/loading good; story camera far/washed,
+fighting fighters tiny, no fighting touch. Port branch `port/platinum-designs-unity`
+44 C# (input/camera/HUD/SleeveScreen/touch substantial; rest stubs), reverse port added.
+Fixes: namespace split Platinum vs PlatinumPort; input clashes Reload/Light, Sprint/Super,
+Interact/Cancel; SleeveScreen bypasses PlatinumInput, D-pad Up actually M/button6;
+flagship ability free binding; duplicate Party/Vehicle/Weather/MenuNavigation concepts;
+HUD fighting bars always on, placeholder minimap/hotbar, canvas/EventSystem duplication;
+README at repo root on port branch → move to docs/ before merge.
+Wiring: bootstrap PlatinumInput+Hud+SleeveScreen (not PhoneMenu alias), camera target/
+fighters, touch fighting connect to fighter, instantiate plain-C# systems in existing
+managers, persistence/server validation, legacy Input axes check.
+Checkpoint: Android APK — camera hip/aim/cycle, fighting touch, Xbox/PS prompts,
+SleeveScreen nav/debounce, first-to-3 nonlethal. Then story slice Training Yard→First Tower.
+Ashley: foundation merge, Roblox parallel status, character pipeline, online scope.
 
-## Completed package
+### 2. The-5-Sleeves-Roblox — HIGH
+State: Studio boots, Multiverse clean base v1460 0 server errors; reverse-port branch
+`port/reverse-designs` 8 Luau modules syntax-checked. PR stack ≠ Studio architecture.
+Fixes: FastTravelService vs FastTravelServer coordinate drift; duplicate audit;
+asset permissions/archived sounds; CarTuning DataStore graceful fallback; brand prompts
+wired 0; Locations/FastTravel PlaceIds; profile/DataStore; teleport IDs after new
+experience upload; flagship ability binding; HUD/class UI, ability effects, NPC/dialogue,
+audio modules in 5 Sleeves place; scan live 5 Sleeves for Qwen partial work.
+Wiring: reverse modules as ModuleScripts required by existing Quest/Combat/Loadout/
+Party/Trade/Input services; no parallel services/remotes/DataStores; strengthen trade
+escrow/ownership, loadout whitelist, story objective validation.
+Checkpoint B (base regression) after every fix; S (5 Sleeves slice) for story.
+Ashley/Valerie: publish go-ahead only after clean playtest; new experience decision.
 
-- `provenance-links-a11y` (done): issue #40 / PR #41 merged to main as `9a736da933cfa7aa8ad71f9821cc4a0fe0ac0a4e`. Exact-head public Actions run #14 passed 71 tests plus catalogue, linkage and roadmap checks.
+### 3. The-5-Sleeves-3D — MEDIUM
+Most playable slice; port branch `port/platinum-designs` 9 JS files.
+Fixes: companion PR stack, CDN three.js, PWA cache, low-end phone performance,
+byte-identical JS copies drift risk, canvas nametags ≠ three.js projection,
+touch always mounted, SleeveScreen lifecycle, gamepad 0 only.
+Wiring: entry-point imports, mount HUD/touch/SleeveScreen with callbacks, per-frame
+gamepad/camera, server validation for economy/combat.
+Checkpoint: browser desktop/mobile, offline PWA, touch/controller parity.
 
-## Next Central queue
+### 4. The-5-Sleeves-2D — MEDIUM
+Best multiplayer design; port branch same 9 JS, 2D camera.
+Fixes: collections before core-loop proof, hosting/scaling, anti-cheat/rate limits,
+persistence backup, identical-copy drift.
+Wiring: as 3D + server-authoritative validation for all rewards/trade.
+Checkpoint: join→party→road→tower→reward end-to-end, Socket.IO load test.
 
-1. `catalogue-provenance-refresh` (active, issue #42): offline SHA-256 review packet for exact recorded source commit, generatedAt, manifest/catalogue/release digests, public project counts and release state; never connect to a live identity/account API. The packet does not write or publish a snapshot.
-2. `public-link-change-control` (active, issue #44): deterministic offline proposal for exact-origin additions/removals; explicit reviewer, rationale, issue and approval record; no network probing, redirect following or runtime-config mutation.
-3. `accessibility-audit-evidence` (active, issue #47): deterministic WCAG relative-luminance calculations for six opaque foreground/background token pairs, with human keyboard/screen-reader and responsive review still outstanding. See `docs/ACCESSIBILITY_CONTRAST_AUDIT_2026-12-12.md`; this is not a WCAG conformance claim.
-4. `release-evidence-ingestion` (active, issue #51): source validator requires a real GitHub Release tag, exact APK asset filename, full source commit SHA, owner-approval issue/PR reference and UTC verification timestamp before publication; pending remains no-download and all evidence fields null. The validator does not fetch GitHub releases or prove external assets/approval exist.
-5. `production-branch` (owner-gated): owner confirms Cloudflare Pages production branch and root directory. Existing source evidence says live site may use `feature/central-v1-testing-page` with root `/v1`; do not change provider settings or deploy.
+### 5. The-5-Sleeves-Fighting-Game — MEDIUM
+Playable local, no live online; port branch 8 JS applicable-only.
+Fixes: general HUD + Arena HUD duplication, roster/animation pipeline, online scope
+decision (rollback vs ghost/replay), accessibility input buffering/colour-blind.
+Wiring: Arena.tick/hit/drawHud in loop, touch/controller to fighter.
+Checkpoint: local first-to-3, training/replays, remappable controls, frame data locked.
 
-## Six-repository development programme
+### 6. The-5-Sleeves-Cipher-Scanner — LOW, gated
+Concept only, not approved; 10 implementation PRs bypass gate.
+Fix: pause implementation, privacy/location/child-safety design first if approved.
+Ashley: explicit approval to begin, or keep docs-only.
 
-Central, The Sanctuary, The Guild, SmartHub, Platinum-Studio and Platinum-Assets are ongoing source-development targets indefinitely until each repository's source-completion criteria are met. Each repo keeps its own issue-linked roadmap packages, branch governance, acceptance criteria and test evidence. Central is presentation/downloads only and does not connect sibling identity or project APIs. Games remain outside this lane.
+### 7. The-Sanctuary — MEDIUM
+0 PRs, main current, fail-closed gates. Work GO_LIVE checklist (owner/legal/staging),
+moderation runbook, push/messaging live verification, staging smoke per gated feature.
 
-## Explicit exclusions
+### 8. The-Guild — MEDIUM
+Sanctuary-derived code, identity mismatch. Audit keep/remove, define launch contract
+(deep link, SmartHub entitlements, save/profile handoff), first titles Fighting/2D/3D.
 
-No authentication or registration, sessions/tokens, account or entitlement data, user-specific catalogue, identity federation, authorization decisions, payment logic, games, external apps, secrets, migrations, deployments or live activation. Central does not embed sibling applications or operate their services.
+### 9. SmartHub — HIGH spine
+Google sign-in flag-off. One reference integration sign-in→entitlement→launch,
+integration checklist per game, version contracts, Android retest.
 
-## Evidence and gates
+### 10. SmartHub-Central — LOW-MED
+Public catalogue. Automate snapshot-diff staleness in CI, download signing,
+public claims = released builds only.
 
-Muse owns specification review and local verification. ChatGPT performs GitHub branch, commit and PR writes. Merge requires Muse approval and local checks; public Actions status is reported exactly and is not described as green unless the exact head has successful runs. Owner-only production hosting and release-signing actions remain gated. Keep zero open PRs except SmartHub #90, aside from a temporary PR undergoing review.
+### 11. Platinum-Assets — MEDIUM
+PA-ID manifests wired. Finish audio/comic metadata queues, licence/provenance fields,
+canon versioning + mirror, consider LFS/release artefacts, per-platform playback checks.
 
-- `catalogue-provenance-refresh` (active, source): `scripts/propose-catalogue-refresh.mjs` builds a deterministic offline review packet; `scripts/catalogue-refresh-proposal.mjs` validates exact provenance and public projection, hashes the three current snapshot files and reports pending/published release counts. Regression tests: `scripts/catalogue-refresh-proposal.test.mjs`; full gate: `npm run check:catalogue-refresh`. It never fetches SmartHub, invents a new source commit/timestamp, writes the manifest, or changes pending releases.
+### 12. Platinum-Studio — MEDIUM
+Early foundations. Export/import round-trips, autosave/recovery, SmartHub gating,
+ship one complete workflow before widening tools.
 
+### 13. platinumbridge — LOW
+Main stale Nov, overhaul unlanded. Land/archive decision, purge runtime artefacts,
+extract shared-systems design note.
 
-- `catalogue-provenance-refresh` (active, source): `scripts/propose-catalogue-refresh.mjs` builds a deterministic offline review packet; `scripts/catalogue-refresh-proposal.mjs` validates exact provenance and public projection, hashes the three current snapshot files and reports pending/published release counts. Regression tests: `scripts/catalogue-refresh-proposal.test.mjs`; full gate: `npm run check:catalogue-refresh`. It never fetches SmartHub, invents a new source commit/timestamp, writes the manifest, or changes pending releases.
+## 45 Roblox projects — classification
 
+Checkpoint codes: B base regression, D district, P separate place, A archive extraction,
+S 5 Sleeves slice. Full table in scan notes; summary:
 
-- `accessibility-audit-evidence` (active, source; issue #47): `scripts/accessibility-contrast-audit.mjs` parses actual `assets/styles.css` root tokens and calculates six explicit contrast pairs; `scripts/accessibility-contrast-audit.test.mjs` covers token parsing, luminance, ratio and limitations. `npm run check:accessibility-audit` is registered in `check:all`. Human WCAG, keyboard, screen-reader and responsive device review remain outstanding.
+- **Clean base:** platinum (Multiverse) — B after every fix.
+- **Separate place:** 5sleeves (S), astronaut, biker_world, duvall_drive, elder_realms,
+  hampton, kings_landing (rename IP), las_vegas (gambling policy), linhaven, mta_uk,
+  need_for_drift, red_dust, robbing_sim (mega/OOM gate), stargrunts, vistech_5, zerolife.
+- **District donor (curate, wire to existing systems):** bloxcraft, building_blocks,
+  bushido (universal spells), cookie_bakery, forward, frown, horror, maze, monster_maze,
+  naval_warfare, noob_defense, parkour_paint, practice_driving_sim, realistic_forest,
+  roll_the_dice, run_fast_to_win, scape_classic, siege_wars, skate, sky_of_secrets,
+  the_mines, trucking_mania, ufc.
+- **Archive (extract audited snippets only):** escape_meme_obby, goodblockgame,
+  josh74000, magic277, obby_kit.
+- Mega-world gate (streaming/FPS/curation before wiring): elder_realms 315k,
+  kings_landing 293k, robbing_sim 345k, josh74000 305k, zerolife 149k, duvall 123k,
+  las_vegas 134k instances.
+- Strip HD Admin/Lobby glue duplicates; verify asset permissions, branded/IP names,
+  server-authoritative rewards (paid once) in every donor.
 
+Order: protect base → Cookie Bakery + UFC districts → Bushido/Trucking/Monster Maze →
+5 Sleeves slice (Elder Realms class pattern + UFC sparring + Bushido + Platinum dialogue) →
+separate places MTA/Drift/Hampton/Biker/Red Dust/StarGrunts → mega-world gates → archive.
 
-- `accessibility-audit-evidence` (expanded, issue #47): adds `scripts/check-accessibility.mjs` and mutation tests for static interactive names, image alternatives, document language, heading progression, visible focus, responsive breakpoints/viewport and CSS token contrast across root and V1 surfaces. `docs/ACCESSIBILITY_AUDIT_EVIDENCE.md` records WCAG 2.2 review criteria and keyboard walkthrough. Human keyboard, screen-reader, rendered contrast and responsive checks remain UNVERIFIED; no conformance claim.
+## Wiring / playtest checkpoints (all games)
 
+1. Boot/compile: one input/HUD/SleeveScreen owner, no duplicate canvases/DOM/services.
+2. Controls/UI: keyboard/Xbox/PlayStation/touch, camera, SleeveScreen debounce, no clashes.
+3. Combat: first-to-3 nonlethal, recovery/respawn, meter/abilities/spells.
+4. Systems one at a time: story, inventory/loadout, party/trade, economy, disease vs
+   sleeve energy, vehicles/mounts; save/load; forged client values rejected.
+5. Platform/scope: Android APK, browser, Studio; no sleeve leak into universal places.
+6. Release gate: proposal tuning approved, duplicates resolved, Ashley approval.
 
-## Completed accessibility source extension (issue #52)
+## Ashley approvals needed
 
-- accessibility-audit-evidence remains **active**. The additional source contract and mutation tests are registered as check:accessibility-evidence and included in check:all. It checks skip links and landmarks, keyboard-native interactive elements, positive tabindex, source-detectable Tab traps, visible focus, responsive CSS applying at 320 CSS px, target-size declarations and reduced-motion overrides. This is source evidence only; no rendered 320px test, keyboard walkthrough or assistive-technology review is claimed. Human WCAG 2.2 audit remains **UNVERIFIED**. Pending Central release entries remain pending/no-download; anonymous-only boundary unchanged. See docs/ACCESSIBILITY_AUDIT_EVIDENCE.md and docs/KEYBOARD_RESPONSIVE_ACCESSIBILITY_BENCHMARK.md.
+- Unity foundation + port branch merge; Roblox parallel-build status; online scope.
+- Cipher Scanner begin/pause; Sanctuary go-live owner/legal; SmartHub flag-on features.
+- Canon version pin; proposal tuning values (costs/cooldowns/XP/prices/frame data).
+- Any merge/publish in any repo; Valerie go-ahead for Roblox new experience.
 
+## Started 2026-12-13 (this pass)
 
-- `release-evidence-ingestion` (active, source; issue #51): `assets/release-manifest.json` records nullable provenance fields; `scripts/validate-release-manifest.mjs`, `scripts/release-manifest.test.mjs` and `docs/design/release-manifest.schema.json` enforce the metadata contract. Pending entries remain no-download; source checks do not verify external release existence or owner approval authenticity.
-
-
-## Completed source package — issue #55
-
-- `catalogue-snapshot-diff-download-guard`: deterministic offline classification of added, removed and changed project/release entries between two supplied reviewed snapshots. The guard rejects a previously downloadable release losing its SHA-256, signing-certificate digest, version code or reviewed URL, and rejects a new downloadable entry without complete integrity fields and matching snapshot provenance. Pending entries remain no-download. The report never writes files, fetches a sibling API, publishes a release or creates a binary. Check: `npm run check:snapshot-diff`; report: `npm run report:snapshot-diff -- --before <snapshot.json> --after <snapshot.json>`.
-
-
-## Completed source extension — issue #57
-
-- `public-link-redirect-fixture-guard`: extends the existing issue #44 public-link change-control package with offline URL admission fixtures. Only HTTPS targets whose exact origin is explicitly allow-listed pass. Credentials, protocol-relative/backslash forms, malformed encodings, redirect-like query keys and URL-valued redirect parameters fail closed. No network request is made and no redirect is followed. Check: `npm run check:public-link-redirect-fixtures`. Central remains anonymous-only; no runtime configuration is mutated.
-
-
-## Completed source package — issue #59
-
-- `catalogue-snapshot-staleness-banner` (done, source-only): reviewed snapshot age is evaluated against the seven-day freshness rule; missing, malformed, future or stale timestamps produce an anonymous-safe notice; only HTTPS links whose origins exactly match the supplied trusted-origin allow-list are returned. No authentication/account fields or identity data are accepted. Commands: `npm run check:catalogue-snapshot-staleness` and `npm run test:catalogue-snapshot-staleness`. No deploy or catalogue publication.
-
-## Explicit external acceptance gates — source complete, decisions pending
-
-- `public-link-owner-approved-origin-change` (owner-gated): the existing exact-origin proposal and offline redirect fixtures are source-complete. Only a real independent owner decision plus destination/redirect verification can authorize a later reviewed runtime-config change. No origin is changed by this roadmap item.
-- `release-evidence-owner-approved-publication` (owner-gated): the release manifest and evidence validator are source-complete. Actual publication requires a real signed APK, matching GitHub Release tag and exact asset, source commit, verified signing-certificate digest, owner approval reference, UTC verification and catalogue parity. Pending remains no-download; no evidence is inferred.
-- `human-wcag-acceptance-audit` (owner-gated): automated source checks and review templates are present. Human keyboard, screen-reader, zoom/reflow and assistive-technology review must produce actual findings before any conformance claim. No human audit is represented as completed.
-
-These three entries are deliberately separate from source-development completion. Central remains anonymous-only; no identity, account, credential, entitlement or sibling API integration is permitted.
-
-
-## Completed source package — issue #64
-
-- `accessibility-evidence-freshness` (done, source-only): `assets/accessibility-evidence-freshness.mjs` validates a strict anonymous evidence register with route, WCAG criterion, automated/manual method, explicit date, generic reviewer role and pass/fail/unverified result. It uses a caller-supplied as-of date, rejects evidence older than 180 days, and rejects missing/unknown fields, future dates, unsafe routes and named reviewer identities. A current manual record is labelled `MANUAL_EVIDENCE_RECORDED`; automated evidence cannot create that state, and `humanVerified` remains false in all cases. Checks: `npm run check:accessibility-evidence-freshness` and `npm run test:accessibility-evidence-freshness`. Existing issue #47/#52 accessibility audit evidence remains the underlying checklist and source-audit work; this package adds only a separate register-freshness contract. Central remains anonymous presentation/downloads only; no authentication, account data, APK binaries, network access, publication or deployment.
-
-
-## Completed source package — issue #67
-
-- `public-catalogue-privacy-boundary` (done, source-only; merged PR #68, #72): recursively inspect every public catalogue property, including nested project and release objects, and fail closed on private identity/account, role, permission, entitlement, session, credential or secret fields. Checker and mutation tests are registered in `check:all`. This protects the anonymous presentation projection only; it does not connect to SmartHub identity or inspect live APIs. Benchmark: `docs/PUBLIC_CATALOGUE_PRIVACY_BENCHMARK.md`.
-
-
-## Completed source package — issue #69
-
-- `catalogue-provenance-strict-contract` (done, source-only; merged PR #70): validate the anonymous snapshot's exact SmartHub source repository, 40-character commit SHA, canonical UTC generation time, manifest schema version and repository-relative manifest path. Reject authoritative/public-scope drift. Checker and mutation tests are registered in `check:all`. No network fetch, identity integration, publication or deployment. Benchmark: `docs/CATALOGUE_PROVENANCE_CONTRACT_BENCHMARK.md`.
-
-
-## Completed source package — issue #57
-
-- `exact-origin-redirect-target-guard` (done, source-only; merged PR #57): public links must use HTTPS and an exact allow-listed origin; credentials, protocol-relative/backslash paths, malformed percent-encoding and redirect-style query parameters/values fail closed. Offline only; no redirect is followed and no allow-list is changed. Checker and mutation tests: `npm run check:exact-origin-redirect`. Benchmark: `docs/EXACT_ORIGIN_REDIRECT_BENCHMARK.md`.
-
-
-## Roadmap reconciliation — 2026-12-13
-
-- `public-catalogue-privacy-boundary` — done, source-only; merged PR #68, #72. Anonymous public-catalogue privacy boundary built (source-only); live upstream/API privacy verification and human review of new public fields remain gated.
-- `catalogue-provenance-strict-contract` — done, source-only; merged PR #70. Anonymous catalogue provenance contract built (source-only); source revision authenticity, owner review, publication and deployment remain gated.
-- `exact-origin-redirect-target-guard` — done, source-only; merged PR #57. Exact-origin public-link redirect target guard built (source-only); owner-approved origin changes and publication remain gated.
-
-## Remaining non-done work and gates
-
-- `production-branch` (owner-gated): Owner confirms Cloudflare Pages production branch and root directory; no provider changes by Central development
-- `public-link-owner-approved-origin-change` (owner-gated): Actual public-link allow-list change after independent owner approval and destination/redirect verification
-- `release-evidence-owner-approved-publication` (owner-gated): Ingest real owner-approved signed APK release evidence and publish matching public catalogue entry
-- `human-wcag-acceptance-audit` (owner-gated): Complete and sign the human WCAG 2.2 AA keyboard/screen-reader/responsive acceptance audit
+Roadmap written; docs/ROADMAP.md pushed to port branches (see summary for commits).
+No merges, no publishing, no code behaviour changed.
