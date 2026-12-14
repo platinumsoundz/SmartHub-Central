@@ -31,7 +31,7 @@ assert.deepEqual(catalogue.provenance, {
 assert.deepEqual(applyManifest(manifest, catalogue), catalogue,
   "assets/catalogue.json has drifted from the manifest — run scripts/sync-catalogue-manifest.mjs");
 
-// Public fields only; developer-only omission; Guild preview/no package ID.
+// Public fields only; developer-only projects are omitted.
 const allowedManifestKeys = ["id", "name", "description", "category", "status", "launch"];
 for (const entry of manifest.projects) {
   assert.deepEqual(Object.keys(entry).sort(), [...allowedManifestKeys].sort(), entry.id + " must carry public fields only");
@@ -39,16 +39,9 @@ for (const entry of manifest.projects) {
 }
 const ids = catalogue.projects.map((project) => project.id);
 assert.deepEqual(ids, manifest.projects.map((entry) => entry.id), "catalogue projects must be exactly the manifest projects");
-for (const developerOnly of ["platinum-studio", "the-5-sleeves-2d", "the-5-sleeves-3d", "fighting-game", "cipher-scanner"]) {
+for (const developerOnly of ["guild", "platinum-studio", "cards-and-puzzles", "the-5-sleeves-2d", "the-5-sleeves-3d", "fighting-game", "cipher-scanner"]) {
   assert.ok(!ids.includes(developerOnly), developerOnly + " is developer-only and must be omitted from the public catalogue");
 }
-const guild = catalogue.projects.find((project) => project.id === "guild");
-assert.equal(guild.web.status, "preview", "Guild web launch must stay labelled preview");
-assert.equal(guild.web.preview, true);
-assert.equal(guild.web.embedAllowed, false);
-assert.equal(guild.android.packageId, "com.theguild.app", "Guild canonical package ID pending, mirroring Sanctuary");
-assert.equal(guild.android.releaseStatus, "pending", "Guild Android must stay pending until signed APK verified");
-assert.equal(guild.android.downloadUrl, null, "Guild Android download must not be asserted");
 assert.ok(catalogue.projects.every((project) => !("accessTier" in project)), "public catalogue must omit account-tier data");
 assert.equal(catalogue.publicScope.status, "public-only");
 
