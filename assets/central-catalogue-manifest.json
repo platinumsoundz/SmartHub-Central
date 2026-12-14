@@ -3,15 +3,15 @@
   "kind": "smarthub-central-public-catalogue-manifest",
   "authoritative": false,
   "sourceRepository": "platinumsoundz/SmartHub",
-  "sourceCommit": "4c35eb3fba4e5111ca57c9d5f7513ec7a7824891",
-  "generatedAt": "2026-12-14T19:50:00.000Z",
+  "sourceCommit": "888270fbdd7ef940e106f390a3eb0cf98fffc728",
+  "generatedAt": "2026-12-14T19:51:00.000Z",
   "projects": [
     {
       "id": "smarthub",
       "name": "SmartHub",
       "description": "The central project launcher and infrastructure command centre.",
       "category": "Command centre",
-      "status": "Sign-in and account centre",
+      "status": "Production deployment READY",
       "launch": {
         "url": "https://smarthub.eu.org",
         "label": "Open SmartHub",
