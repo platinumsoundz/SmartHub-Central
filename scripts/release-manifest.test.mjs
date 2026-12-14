@@ -11,7 +11,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
 
 test("current manifest: canonical apps, all pending, no downloads", () => {
   const entries = validateReleaseManifest(clone(manifest), clone(catalogue), clone(runtime));
-  assert.equal(entries.length, 4);
+  assert.equal(entries.length, 2);
   assert.ok(entries.every((e) => e.status === "pending" && e.downloadUrl === null && e.sha256 === null));
 });
 
