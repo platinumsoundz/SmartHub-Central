@@ -14,10 +14,10 @@ const manifest = JSON.parse(readFileSync(
 
 test("canonical manifest: all pending, readiness honest, next step named", () => {
   const summary = summariseReleaseReadiness(manifest.entries);
-  assert.equal(summary.total, 4);
+  assert.equal(summary.total, 2);
   assert.equal(summary.downloadable, 0);
-  assert.equal(summary.pending, 4);
-  assert.match(summary.summary, /0 of 4 .* downloadable; 4 pending with no download/);
+  assert.equal(summary.pending, 2);
+  assert.match(summary.summary, /0 of 2 .* downloadable; 2 pending with no download/);
   assert.ok(summary.closestToReady.nextOwnerStep.length > 10);
   for (const item of summary.entries) {
     assert.equal(item.downloadable, false);
@@ -25,11 +25,11 @@ test("canonical manifest: all pending, readiness honest, next step named", () =>
     assert.ok(item.nextOwnerStep);
     assert.match(item.summary, /no download yet/);
   }
-  // Sanctuary/Guild assert a version code; Studio/SmartHub do not yet.
+  // Sanctuary has an asserted version code; SmartHub does not yet.
   const byApp = Object.fromEntries(summary.entries.map((e) => [e.app, e]));
   assert.equal(byApp.sanctuary.steps[0].done, true);
-  assert.equal(byApp["platinum-studio"].steps[0].done, false);
-  assert.match(byApp["platinum-studio"].nextOwnerStep, /version code/i);
+  assert.equal(byApp.smarthub.steps[0].done, false);
+  assert.match(byApp.smarthub.nextOwnerStep, /version code/i);
 });
 
 test("pending guidance is an explicit no-download explanation", () => {
