@@ -11,7 +11,7 @@ Central is a public repository. Assume every committed byte is world-readable fo
 - Each project owns its own application code, data and access controls. Central project cards and links are descriptive only.
 - The public catalogue projection omits account tiers, roles, entitlements, user/account identifiers and private/developer metadata.
 - Reviewed catalogue snapshots require exact source commit provenance and must be no older than seven days (five-minute future clock-skew tolerance).
-- Central canonical public origin: `https://smarthub-central-v1.pages.dev`. Public launch links are HTTPS, exact-origin allow-listed, external-only and non-embeddable. Preview destinations must be explicitly labelled. Tests never network-probe destinations.
+- Central canonical public origin: `https://smarthub-project-launchpad.vercel.app`. Public launch links are HTTPS, exact-origin allow-listed, external-only and non-embeddable. Preview destinations must be explicitly labelled. Tests never network-probe destinations.
 - Pending release entries have no download URL, APK hash or signing-certificate hash. Never invent artefacts or publish debug/temporary CI builds.
 - The Sanctuary is co-owned (Ashley is lead developer/co-owner). Sanctuary-touching changes need Ashley's explicit approval. No new Sanctuary APK/binary may be added without approval.
 
