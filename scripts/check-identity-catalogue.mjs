@@ -32,7 +32,7 @@ for (const stale of ["com.guildsanctuary.app", "com.platinumsoundz.guild", "com.
 // developer-only entries are intentionally absent from this anonymous site.
 assert.deepEqual(
   catalogue.projects.map((project) => project.id),
-  ["smarthub", "smarthub-central", "sanctuary", "guild"],
+  ["smarthub", "sanctuary"],
 );
 assert.equal(catalogue.authoritative, false, "snapshot is presentation data, never an access grant");
 assert.ok(catalogue.projects.every((p) => !("accessTier" in p)), "public catalogue must not carry account tiers");
@@ -48,18 +48,11 @@ assert.equal(sanctuary.android.downloadUrl, null);
 assert.deepEqual(catalogue.releases, [], "no APK is advertised until a signed public build is verified");
 assert.ok(catalogue.releases.every((r) => r.status === "approved" && r.debugSigned === false));
 
-// Guild: labelled external web preview, canonical Android
-// package pending public-only (mirrors Sanctuary), no download asserted
-// until its signed APK is published and verified.
-const guild = catalogue.projects.find((p) => p.id === "guild");
-assert.equal(guild.web.status, "preview");
-assert.equal(guild.web.preview, true);
-assert.equal(guild.web.embedAllowed, false);
-assert.equal(guild.android.packageId, "com.theguild.app");
-assert.equal(guild.android.releaseStatus, "pending");
-assert.equal(guild.android.distributionChannel, "public");
-assert.equal(guild.android.debugSigned, false);
-assert.equal(guild.android.downloadUrl, null);
+// Developer-only projects, including Guild, are intentionally absent from
+// the anonymous catalogue; SmartHub remains the only access-control authority.
+for (const id of ["guild", "cards-and-puzzles", "platinum-studio", "the-5-sleeves-2d", "the-5-sleeves-3d", "fighting-game", "cipher-scanner"]) {
+  assert.ok(!catalogue.projects.some((p) => p.id === id), id + " must remain developer-only");
+}
 
 // Anonymous-only boundary: runtime config contains no endpoints or auth URLs.
 assert.deepEqual(Object.keys(runtime).sort(), ["environment", "trustedOrigins"]);
@@ -68,7 +61,7 @@ assert.equal(catalogue.publicScope.status, "public-only");
 assert.ok(!/data-signin-link|data-register-link|id="account"|YOUR ECOSYSTEM ACCOUNT/i.test(index));
 assert.ok(!/credentials: ["']include|entitlementsEndpoint|signInUrl|registerUrl|accessToken|refreshToken/i.test(app));
 // SEO/meta accuracy: canonical Central origin, no tester-build claims.
-assert.ok(index.includes('<link rel="canonical" href="https://smarthub-central-v1.pages.dev/">'));
+assert.ok(index.includes('<link rel="canonical" href="https://smarthub-project-launchpad.vercel.app/">'));
 assert.ok(index.includes('property="og:title" content="SmartHub Central"'));
 assert.ok(!index.includes("owner-testing builds are listed"), "tester builds must not be advertised");
 
