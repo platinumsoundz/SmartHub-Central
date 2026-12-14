@@ -12,13 +12,13 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
 test("current index: deterministic, all pending, no download fields", () => {
   const index = buildReleaseIndex(clone(manifest), clone(catalogue), clone(runtime));
   assert.equal(index.schema, "central-release-index/v1");
-  assert.equal(index.entries.length, 4);
+  assert.equal(index.entries.length, 2);
   assert.ok(index.entries.every((e) => e.status === "pending" && e.downloadable === false &&
     !("downloadUrl" in e) && !("sha256" in e) && !("signingCertificateSha256" in e)));
   assert.equal(renderReleaseIndex(clone(manifest), clone(catalogue), clone(runtime)),
     renderReleaseIndex(clone(manifest), clone(catalogue), clone(runtime)));
   const committed = readFileSync(new URL("../assets/release-index.json", import.meta.url), "utf8");
-  assert.equal(checkReleaseIndex(committed, clone(manifest), clone(catalogue), clone(runtime)).length, 4);
+  assert.equal(checkReleaseIndex(committed, clone(manifest), clone(catalogue), clone(runtime)).length, 2);
 });
 
 test("drifted index is rejected", () => {
