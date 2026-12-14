@@ -4,8 +4,8 @@
   "authoritative": false,
   "provenance": {
     "sourceRepository": "platinumsoundz/SmartHub",
-    "sourceCommit": "4c35eb3fba4e5111ca57c9d5f7513ec7a7824891",
-    "generatedAt": "2026-12-14T19:50:00.000Z",
+    "sourceCommit": "888270fbdd7ef940e106f390a3eb0cf98fffc728",
+    "generatedAt": "2026-12-14T19:51:00.000Z",
     "manifestSchemaVersion": 1,
     "manifestPath": "assets/central-catalogue-manifest.json"
   },
@@ -16,7 +16,7 @@
       "category": "Command centre",
       "description": "The central project launcher and infrastructure command centre.",
       "intendedAudience": "public",
-      "status": "Sign-in and account centre",
+      "status": "Production deployment READY",
       "web": {
         "status": "verified",
         "url": "https://smarthub.eu.org",
