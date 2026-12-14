@@ -9,8 +9,6 @@ import { CHANNEL_METADATA } from "../assets/release-history.mjs";
 
 export const CANONICAL_APPS = {
   sanctuary: "com.thesanctuary.app",
-  guild: "com.theguild.app",
-  "platinum-studio": "com.platinumstudio.app",
   smarthub: "com.smarthub.app",
 };
 const LEGACY_IDS = ["com.guildsanctuary.app", "com.platinumsoundz.guild",
