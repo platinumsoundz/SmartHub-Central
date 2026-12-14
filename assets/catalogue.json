@@ -14,7 +14,7 @@
       "id": "smarthub",
       "name": "SmartHub",
       "category": "Command centre",
-      "description": "The ecosystem project command centre and infrastructure workspace.",
+      "description": "The central project launcher and infrastructure command centre.",
       "intendedAudience": "public",
       "status": "Sign-in and account centre",
       "web": {
@@ -59,7 +59,7 @@
       "category": "Community platform",
       "description": "The public community and spiritual platform, independently governed.",
       "intendedAudience": "public",
-      "status": "Public website listing; Android release pending verification",
+      "status": "Available to basic SmartHub accounts",
       "web": {
         "status": "verified",
         "url": "https://sanctuary-home.vercel.app",
