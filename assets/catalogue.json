@@ -4,8 +4,8 @@
   "authoritative": false,
   "provenance": {
     "sourceRepository": "platinumsoundz/SmartHub",
-    "sourceCommit": "888270fbdd7ef940e106f390a3eb0cf98fffc728",
-    "generatedAt": "2026-12-14T19:51:00.000Z",
+    "sourceCommit": "cf4906f5e5fa48fdf53672a888af256fe1e176c0",
+    "generatedAt": "2026-12-14T19:52:00.000Z",
     "manifestSchemaVersion": 1,
     "manifestPath": "assets/central-catalogue-manifest.json"
   },
@@ -59,7 +59,7 @@
       "category": "Community platform",
       "description": "The public community and spiritual platform, independently governed.",
       "intendedAudience": "public",
-      "status": "Available to basic SmartHub accounts",
+      "status": "Public community launch",
       "web": {
         "status": "verified",
         "url": "https://sanctuary-home.vercel.app",
