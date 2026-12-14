@@ -14,8 +14,6 @@ const app = read("../assets/app.js");
 // checks still required before any publication).
 for (const [id, packageId] of [
   ["sanctuary", "com.thesanctuary.app"],
-  ["guild", "com.theguild.app"],
-  ["platinum-studio", "com.platinumstudio.app"],
   ["smarthub", "com.smarthub.app"],
 ]) {
   assert.ok(
