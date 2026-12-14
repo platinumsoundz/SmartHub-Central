@@ -4,7 +4,7 @@
   "authoritative": false,
   "sourceRepository": "platinumsoundz/SmartHub",
   "sourceCommit": "4c35eb3fba4e5111ca57c9d5f7513ec7a7824891",
-  "generatedAt": "2026-12-14T19:37:00.000Z",
+  "generatedAt": "2026-12-14T19:50:00.000Z",
   "projects": [
     {
       "id": "smarthub",
@@ -12,7 +12,6 @@
       "description": "The central project launcher and infrastructure command centre.",
       "category": "Command centre",
       "status": "Sign-in and account centre",
-      "accessTier": "public",
       "launch": {
         "url": "https://smarthub.eu.org",
         "label": "Open SmartHub",
@@ -26,7 +25,6 @@
       "description": "The public community and spiritual platform, independently governed.",
       "category": "Community platform",
       "status": "Available to basic SmartHub accounts",
-      "accessTier": "basic",
       "launch": {
         "url": "https://sanctuary-home.vercel.app",
         "label": "Open Sanctuary",
