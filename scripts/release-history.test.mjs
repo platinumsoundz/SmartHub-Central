@@ -20,10 +20,10 @@ test("channel metadata: tester is labelled and never stable", () => {
   assert.deepEqual(manifest.channels, CHANNEL_METADATA);
 });
 
-test("current manifest history: 4 pending groups, blockers, no downloads", () => {
+test("current manifest history: 2 public pending groups, blockers, no downloads", () => {
   const groups = deriveReleaseHistory(manifest.entries);
   assert.deepEqual(groups.map((g) => g.app),
-    ["guild", "platinum-studio", "sanctuary", "smarthub"]);
+    ["sanctuary", "smarthub"]);
   for (const group of groups) {
     assert.equal(group.entries.length, 1);
     const [entry] = group.entries;
@@ -34,12 +34,12 @@ test("current manifest history: 4 pending groups, blockers, no downloads", () =>
     assert.ok(entry.blockers.some((b) => /SHA-256/.test(b)));
   }
   const summary = summariseReleaseHistory(manifest.entries);
-  assert.equal(summary.total, 4);
+  assert.equal(summary.total, 2);
   assert.equal(summary.downloadable, 0);
-  assert.equal(summary.pending, 4);
-  assert.equal(summary.byChannel.stable.pending, 4);
+  assert.equal(summary.pending, 2);
+  assert.equal(summary.byChannel.stable.pending, 2);
   assert.equal(summary.byChannel.tester.total, 0);
-  assert.match(summary.summary, /0 downloadable, 4 pending/);
+  assert.match(summary.summary, /0 downloadable, 2 pending/);
 });
 
 test("history sorts newest first per channel and marks latest/supersedes", () => {
@@ -71,7 +71,7 @@ test("validator: history versions allowed, duplicates and invented dates rejecte
   const older = clone(withHistory.entries.find((e) => e.app === "sanctuary"));
   older.versionName = "1.0.7"; older.versionCode = 8;
   withHistory.entries.push(older);
-  assert.equal(validateReleaseManifest(withHistory, clone(catalogue), clone(runtime)).length, 5);
+  assert.equal(validateReleaseManifest(withHistory, clone(catalogue), clone(runtime)).length, 3);
 
   const dup = clone(manifest);
   dup.entries.push(clone(dup.entries[0]));
