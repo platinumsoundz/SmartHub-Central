@@ -4,8 +4,8 @@
   "authoritative": false,
   "provenance": {
     "sourceRepository": "platinumsoundz/SmartHub",
-    "sourceCommit": "e7b75a937a45fd624bfeb50a9982ffbe89e23bd8",
-    "generatedAt": "2026-12-13T21:06:42.480Z",
+    "sourceCommit": "4c35eb3fba4e5111ca57c9d5f7513ec7a7824891",
+    "generatedAt": "2026-12-14T19:37:00.000Z",
     "manifestSchemaVersion": 1,
     "manifestPath": "assets/central-catalogue-manifest.json"
   },
@@ -16,10 +16,10 @@
       "category": "Command centre",
       "description": "The ecosystem project command centre and infrastructure workspace.",
       "intendedAudience": "public",
-      "status": "Public project listing",
+      "status": "Sign-in and account centre",
       "web": {
         "status": "verified",
-        "url": "https://smarthub-central.vercel.app",
+        "url": "https://smarthub.eu.org",
         "label": "Open SmartHub",
         "launchMode": "external",
         "embedAllowed": false,
@@ -80,49 +80,6 @@
         "debugSigned": false,
         "sourceCommit": null,
         "notes": "Latest source v1.0.8/code 9 pending a signed, verified public build. Tester slot: owner-labelled tester APK may be listed here with SHA-256 once built; no download asserted yet."
-      },
-      "pwa": {
-        "status": "not-verified",
-        "url": null,
-        "launchMode": null
-      },
-      "ios": {
-        "status": "not-published",
-        "storeUrl": null
-      },
-      "desktop": {
-        "status": "not-published",
-        "downloadUrl": null,
-        "sha256": null
-      }
-    },
-    {
-      "id": "guild",
-      "name": "The Guild",
-      "category": "Gaming & community",
-      "description": "The separate console-first gaming and community environment.",
-      "intendedAudience": "public",
-      "status": "Public preview listing; latest main build is being repaired.",
-      "web": {
-        "status": "preview",
-        "url": "https://guild-world.vercel.app",
-        "label": "Open Guild preview",
-        "launchMode": "external",
-        "embedAllowed": false,
-        "preview": true
-      },
-      "android": {
-        "packageId": "com.theguild.app",
-        "releaseStatus": "pending",
-        "version": "1.1.1",
-        "versionCode": 3,
-        "downloadUrl": null,
-        "sha256": null,
-        "signingCertificateSha256": null,
-        "distributionChannel": "public",
-        "debugSigned": false,
-        "sourceCommit": null,
-        "notes": "Latest source v1.1.1/code 3 pending a signed, verified public build. Tester slot: owner-labelled tester APK may be listed here with SHA-256 once built; no download asserted yet."
       },
       "pwa": {
         "status": "not-verified",
