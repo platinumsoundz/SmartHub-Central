@@ -12,7 +12,7 @@ const agents = read("AGENTS.md");
 // credentialed fetches may be configured or used by Central.
 assert.deepEqual(Object.keys(config).sort(), ["environment", "trustedOrigins"]);
 assert.equal(config.environment, "anonymous-public-catalogue");
-assert.ok(config.trustedOrigins.includes("https://smarthub-central-v1.pages.dev"));
+assert.ok(config.trustedOrigins.includes("https://smarthub-project-launchpad.vercel.app"));
 assert.match(app, /credentials:\s*["']omit["']/);
 assert.doesNotMatch(app, /credentials:\s*["']include|entitlementsEndpoint|signInUrl|registerUrl|access_token|refresh_token|localStorage/);
 assert.doesNotMatch(index, /data-signin-link|data-register-link|id=["']account["']|SmartHub sign-in|Create account/i);
