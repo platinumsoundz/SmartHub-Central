@@ -3,8 +3,8 @@
   "kind": "smarthub-central-public-catalogue-manifest",
   "authoritative": false,
   "sourceRepository": "platinumsoundz/SmartHub",
-  "sourceCommit": "e7b75a937a45fd624bfeb50a9982ffbe89e23bd8",
-  "generatedAt": "2026-12-13T21:06:42.480Z",
+  "sourceCommit": "4c35eb3fba4e5111ca57c9d5f7513ec7a7824891",
+  "generatedAt": "2026-12-14T19:37:00.000Z",
   "projects": [
     {
       "id": "smarthub",
@@ -14,7 +14,7 @@
       "status": "Sign-in and account centre",
       "accessTier": "public",
       "launch": {
-        "url": "https://smarthub-central.vercel.app",
+        "url": "https://smarthub.eu.org",
         "label": "Open SmartHub",
         "mode": "external",
         "preview": false
@@ -32,20 +32,6 @@
         "label": "Open Sanctuary",
         "mode": "external",
         "preview": false
-      }
-    },
-    {
-      "id": "guild",
-      "name": "The Guild",
-      "description": "The separate console-first gaming and community environment.",
-      "category": "Gaming & community",
-      "status": "Preview — latest main build is being repaired",
-      "accessTier": "basic",
-      "launch": {
-        "url": "https://guild-world.vercel.app",
-        "label": "Open Guild preview",
-        "mode": "external",
-        "preview": true
       }
     }
   ]
