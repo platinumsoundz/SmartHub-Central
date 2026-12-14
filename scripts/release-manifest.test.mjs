@@ -52,7 +52,7 @@ test("legacy package ID and duplicate app+channel are rejected", () => {
 
 test("manifest/catalogue version drift is rejected", () => {
   const fixture = clone(manifest);
-  fixture.entries.find((e) => e.app === "guild").versionName = "9.9.9";
+  fixture.entries.find((e) => e.app === "sanctuary").versionName = "9.9.9";
   assert.throws(() => validateReleaseManifest(fixture, clone(catalogue), clone(runtime)), /version must match catalogue/);
 });
 
