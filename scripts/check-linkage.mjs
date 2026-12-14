@@ -24,7 +24,7 @@ for (const header of ["Content-Security-Policy:", "frame-ancestors 'none'", "X-C
 
 // Governance boundary is recorded for contributors/agents.
 assert.match(agents, /never implements authentication, registration, login handoff, sessions, tokens, account data/);
-assert.match(agents, /smarthub-central-v1\.pages\.dev/);
+assert.match(agents, /smarthub-project-launchpad\.vercel\.app/);
 assert.match(agents, /No new Sanctuary APK\/binary may be added without approval/);
 
 console.log("Central linkage checks passed: anonymous public boundary, headers, governance.");
