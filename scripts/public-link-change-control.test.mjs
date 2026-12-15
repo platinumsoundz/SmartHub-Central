@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildPublicLinkChangeProposal } from "./public-link-change-control.mjs";
 
-const central = "https://smarthub-central-v1.pages.dev";
+const central = "https://smarthub-central.vercel.app";
 const guild = "https://guild-world.vercel.app";
 const review = {
   reviewer: "Muse reviewer",

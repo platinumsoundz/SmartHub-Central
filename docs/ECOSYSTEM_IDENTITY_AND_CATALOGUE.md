@@ -18,9 +18,8 @@ who owns what so Central never presents unreleased or gated products as live.
   is UX, not security; trusted services enforce access on every request.
 - **Each project** owns its application code, data, and authorization.
 
-Origins: Central `https://smarthub-central-v1.pages.dev`; SmartHub app
-`https://smarthub-central.vercel.app` (`/login`, `/register`) — despite the
-name this is SmartHub, not Central; Sanctuary
+Origins: Central `https://smarthub-central.vercel.app`; SmartHub app
+`https://smarthub-home.vercel.app` (`/login`, `/register`); Sanctuary
 `https://sanctuary-home.vercel.app` (external launch). Per repo evidence the
 live Central site is served from the draft branch
 `feature/central-v1-testing-page` (`v1/`), not `main`; merging to `main` does

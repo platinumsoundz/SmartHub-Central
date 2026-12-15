@@ -39,7 +39,7 @@ for (const entry of manifest.projects) {
 }
 const ids = catalogue.projects.map((project) => project.id);
 assert.deepEqual(ids, manifest.projects.map((entry) => entry.id), "catalogue projects must be exactly the manifest projects");
-for (const developerOnly of ["guild", "platinum-studio", "cards-and-puzzles", "the-5-sleeves-2d", "the-5-sleeves-3d", "fighting-game", "cipher-scanner"]) {
+for (const developerOnly of ["cards-and-puzzles"]) {
   assert.ok(!ids.includes(developerOnly), developerOnly + " is developer-only and must be omitted from the public catalogue");
 }
 assert.ok(catalogue.projects.every((project) => !("accessTier" in project)), "public catalogue must omit account-tier data");

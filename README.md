@@ -19,36 +19,15 @@ Catalogue update flow: edit the public projection in the reviewed SmartHub sourc
 
 ## Origins
 
-- **SmartHub Central:** `https://smarthub-project-launchpad.vercel.app` — current Vercel production origin. The intended clean alias `https://smarthub-central.vercel.app` is awaiting release from the SmartHub project.
-- **SmartHub:** `https://smarthub.eu.org` — Vercel custom domain; Central does not link to its authentication routes or integrate its account services.
-- **The Sanctuary:** `https://sanctuary-home.vercel.app` — Vercel application.
-- **The Guild:** `https://guild-world.vercel.app` — Vercel production deployment READY; the product remains labelled preview.
-- **Platinum Studio:** `https://platinum-studio-editor.vercel.app` — Vercel production deployment READY; developer-only in the public catalogue.
-- **The 5 Sleeves 3D:** `https://sleeves-world.vercel.app` — Vercel game.
-- **The 5 Sleeves Fighting Game:** `https://sleeves-fighter.vercel.app` — Vercel game.
-
-Public project launch and download actions must use trusted Vercel URLs only. Central does not expose GitHub repository or GitHub Release links as user-facing destinations.
-
-## Verified downloads
-
-Pending releases remain no-download. A public download requires an actual approved build, canonical package identity, positive version code, HTTPS URL, APK SHA-256 and signing-certificate SHA-256. Central must never invent artefacts or publish debug builds and temporary CI outputs as public downloads.
-
-The Sanctuary Android package (`com.thesanctuary.app`) and Guild Android package (`com.theguild.app`) remain pending until real signed public builds are verified and owner-approved.
-
-## Development and checks
-
-- `npm run dev` — local preview server
-- `npm test` — contract and regression tests
-- `npm run check:catalogue` — public catalogue validation
-- `npm run check:identity-catalogue` — canonical IDs and anonymous public scope
-- `npm run check:provenance` — freshness, source-commit and snapshot provenance contracts
-- `npm run check:public-links` — exact-origin HTTPS and preview-label contracts
-- `npm run check:all` — complete source checks
-
-Node.js is the only local runtime dependency; no package installation is required.
-
-## Scope and gates
-
-Central is an ongoing full-development target until source-complete. Central, Sanctuary, Guild, SmartHub, Platinum-Studio and Platinum-Assets remain active source-development targets until their own roadmaps reach source-complete. Source-only changes are permitted through reviewed branches and compliant PRs. No games, external apps, secrets, migrations, paid hosting changes or live activation. Muse owns specification review and local checks; GitHub Actions status is reported exactly and never described as green without exact-head success.
-
-See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `docs/CENTRAL_CATALOGUE_AND_RELEASES.md`.
+- **SmartHub Central:** `https://smarthub-central.vercel.app` — canonical public catalogue (platinum, 2026-12-15).
+- **SmartHub:** `https://smarthub-home.vercel.app` — identity/account centre; Central does not integrate its account services.
+- **The Sanctuary:** `https://sanctuary-home.vercel.app`.
+- **The Guild:** `https://guild-world.vercel.app` — canonical, verified; no preview label.
+- **Playfield:** `https://playfield-home.vercel.app`.
+- **Platinum Studio:** `https://platinum-studio-editor.vercel.app`.
+- **The 5 Sleeves 2D:** `https://the-5-sleeves-2d.vercel.app`.
+- **The 5 Sleeves Three.js:** `https://the-5-sleeves-gameweb.vercel.app` (current 3D build).
+- **The 5 Sleeves 3D:** `https://sleeves-world.vercel.app` (legacy prototype).
+- **The 5 Sleeves Fighting Game:** `https://sleeves-fighter.vercel.app`.
+- **Cipher Scanner:** `https://cipher-scanner-game.vercel.app` — developer prep, not a finished playable game.
+- Cards & Puzzles is developer-only and excluded from this catalogue.

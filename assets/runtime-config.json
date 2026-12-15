@@ -1,11 +1,16 @@
 {
   "environment": "anonymous-public-catalogue",
   "trustedOrigins": [
+    "https://smarthub-home.vercel.app",
+    "https://smarthub-central.vercel.app",
     "https://sanctuary-home.vercel.app",
     "https://guild-world.vercel.app",
+    "https://playfield-home.vercel.app",
+    "https://platinum-studio-editor.vercel.app",
+    "https://the-5-sleeves-2d.vercel.app",
+    "https://the-5-sleeves-gameweb.vercel.app",
     "https://sleeves-world.vercel.app",
     "https://sleeves-fighter.vercel.app",
-    "https://smarthub-project-launchpad.vercel.app",
-    "https://smarthub.eu.org"
+    "https://cipher-scanner-game.vercel.app"
   ]
 }

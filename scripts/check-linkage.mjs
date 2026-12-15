@@ -12,7 +12,7 @@ const agents = read("AGENTS.md");
 // credentialed fetches may be configured or used by Central.
 assert.deepEqual(Object.keys(config).sort(), ["environment", "trustedOrigins"]);
 assert.equal(config.environment, "anonymous-public-catalogue");
-assert.ok(config.trustedOrigins.includes("https://smarthub-project-launchpad.vercel.app"));
+assert.ok(config.trustedOrigins.includes("https://smarthub-central.vercel.app"));
 assert.match(app, /credentials:\s*["']omit["']/);
 assert.doesNotMatch(app, /credentials:\s*["']include|entitlementsEndpoint|signInUrl|registerUrl|access_token|refresh_token|localStorage/);
 assert.doesNotMatch(index, /data-signin-link|data-register-link|id=["']account["']|SmartHub sign-in|Create account/i);
@@ -24,7 +24,7 @@ for (const header of ["Content-Security-Policy:", "frame-ancestors 'none'", "X-C
 
 // Governance boundary is recorded for contributors/agents.
 assert.match(agents, /never implements authentication, registration, login handoff, sessions, tokens, account data/);
-assert.match(agents, /smarthub-project-launchpad\.vercel\.app/);
+assert.match(agents, /smarthub-central\.vercel\.app/);
 assert.match(agents, /No new Sanctuary APK\/binary may be added without approval/);
 
 console.log("Central linkage checks passed: anonymous public boundary, headers, governance.");

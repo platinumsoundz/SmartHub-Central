@@ -6,7 +6,8 @@ const catalogue = JSON.parse(readFileSync(new URL("../assets/catalogue.json", im
 const runtime = JSON.parse(readFileSync(new URL("../assets/runtime-config.json", import.meta.url), "utf8"));
 
 test("only manifest public projects are exposed in the catalogue (C3)", () => {
-  assert.deepEqual(catalogue.projects.map((project) => project.id), ["smarthub", "sanctuary"]);
+  assert.deepEqual(catalogue.projects.map((project) => project.id), ["smarthub", "smarthub-central", "sanctuary", "guild", "playfield", "platinum-studio", "the-5-sleeves-2d", "the-5-sleeves-threejs", "the-5-sleeves-3d", "fighting-game", "cipher-scanner"]);
+  assert.ok(!catalogue.projects.some((project) => project.id === "cards-and-puzzles"));
   assert.ok(catalogue.projects.every((project) => project.intendedAudience === "public"));
   assert.equal(catalogue.sourceStatus, "reviewed-manifest-snapshot");
   assert.equal(catalogue.authoritative, false);
@@ -40,7 +41,7 @@ test("private and account-specific catalogue data is excluded from the public pr
 
 test("public runtime uses exact origins but no auth or remote API endpoints", () => {
   assert.ok(runtime.trustedOrigins.includes("https://sanctuary-home.vercel.app"));
-  assert.ok(runtime.trustedOrigins.includes("https://smarthub-project-launchpad.vercel.app"));
+  assert.ok(runtime.trustedOrigins.includes("https://smarthub-central.vercel.app"));
   assert.ok(!("signInUrl" in runtime) && !("registerUrl" in runtime));
 });
 
@@ -74,7 +75,7 @@ const withTesterRelease = () => {
   const android = {
     packageId: "com.thesanctuary.app", releaseStatus: "available",
     version: "1.0", versionCode: 1,
-    downloadUrl: "https://smarthub-project-launchpad.vercel.app/downloads/sanctuary-android-tester.apk",
+    downloadUrl: "https://smarthub-central.vercel.app/downloads/sanctuary-android-tester.apk",
     sha256: "a".repeat(64), signingCertificateSha256: "b".repeat(64),
     distributionChannel: "owner-tester", debugSigned: true,
     sourceCommit: "c".repeat(40), notes,

@@ -4,8 +4,8 @@
   "authoritative": false,
   "provenance": {
     "sourceRepository": "platinumsoundz/SmartHub",
-    "sourceCommit": "cf4906f5e5fa48fdf53672a888af256fe1e176c0",
-    "generatedAt": "2026-12-14T19:52:00.000Z",
+    "sourceCommit": "3b8b4745d2cfd60a095280a311f2027b2b20d1e1",
+    "generatedAt": "2026-12-15T21:15:00.000Z",
     "manifestSchemaVersion": 1,
     "manifestPath": "assets/central-catalogue-manifest.json"
   },
@@ -16,10 +16,10 @@
       "category": "Command centre",
       "description": "The central project launcher and infrastructure command centre.",
       "intendedAudience": "public",
-      "status": "Production deployment READY",
+      "status": "Live SmartHub app",
       "web": {
         "status": "verified",
-        "url": "https://smarthub.eu.org",
+        "url": "https://smarthub-home.vercel.app",
         "label": "Open SmartHub",
         "launchMode": "external",
         "embedAllowed": false,
@@ -54,12 +54,55 @@
       }
     },
     {
+      "id": "smarthub-central",
+      "name": "SmartHub Central",
+      "category": "Public front door",
+      "description": "The public front door and app library for the ecosystem. Anonymous catalogue and approved downloads.",
+      "intendedAudience": "public",
+      "status": "Public catalogue and approved downloads",
+      "web": {
+        "status": "verified",
+        "url": "https://smarthub-central.vercel.app",
+        "label": "Open public catalogue",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
       "id": "sanctuary",
       "name": "The Sanctuary",
       "category": "Community platform",
       "description": "The public community and spiritual platform, independently governed.",
       "intendedAudience": "public",
-      "status": "Public community launch",
+      "status": "Live community platform",
       "web": {
         "status": "verified",
         "url": "https://sanctuary-home.vercel.app",
@@ -80,6 +123,350 @@
         "debugSigned": false,
         "sourceCommit": null,
         "notes": "Latest source v1.0.8/code 9 pending a signed, verified public build. Tester slot: owner-labelled tester APK may be listed here with SHA-256 once built; no download asserted yet."
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "guild",
+      "name": "The Guild",
+      "category": "Gaming & community",
+      "description": "The separate console-first gaming and community environment.",
+      "intendedAudience": "public",
+      "status": "Live games hub",
+      "web": {
+        "status": "verified",
+        "url": "https://guild-world.vercel.app",
+        "label": "Open The Guild",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "playfield",
+      "name": "Playfield",
+      "category": "Minigames",
+      "description": "Platinum's own card, puzzle and arcade minigame collection — successor to the retired Cosmic Arcade and Trials.",
+      "intendedAudience": "public",
+      "status": "Live minigame collection",
+      "web": {
+        "status": "verified",
+        "url": "https://playfield-home.vercel.app",
+        "label": "Open Playfield",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "platinum-studio",
+      "name": "Platinum Studio",
+      "category": "Creative tool",
+      "description": "A creative suite for characters, scenes, animation, artwork and games.",
+      "intendedAudience": "public",
+      "status": "Live creative editor",
+      "web": {
+        "status": "verified",
+        "url": "https://platinum-studio-editor.vercel.app",
+        "label": "Open Platinum Studio",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "the-5-sleeves-2d",
+      "name": "The 5 Sleeves · 2D Game",
+      "category": "Game",
+      "description": "The original 2D world and its playable game experience.",
+      "intendedAudience": "public",
+      "status": "Live 2D game",
+      "web": {
+        "status": "verified",
+        "url": "https://the-5-sleeves-2d.vercel.app",
+        "label": "Open 2D game",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "the-5-sleeves-threejs",
+      "name": "The 5 Sleeves · Three.js",
+      "category": "Game",
+      "description": "The current Three.js 3D Sleeves game, superseding the legacy 3D prototype.",
+      "intendedAudience": "public",
+      "status": "Live — current 3D build",
+      "web": {
+        "status": "verified",
+        "url": "https://the-5-sleeves-gameweb.vercel.app",
+        "label": "Open Three.js game",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "the-5-sleeves-3d",
+      "name": "The 5 Sleeves · 3D Game (legacy)",
+      "category": "Game",
+      "description": "The earlier in-browser 3D prototype, superseded by the Three.js build.",
+      "intendedAudience": "public",
+      "status": "Legacy prototype — superseded by Three.js",
+      "web": {
+        "status": "verified",
+        "url": "https://sleeves-world.vercel.app",
+        "label": "Open legacy 3D game",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "fighting-game",
+      "name": "The 5 Sleeves Fighting Game",
+      "category": "Game",
+      "description": "The dedicated arcade fighting game.",
+      "intendedAudience": "public",
+      "status": "Live arcade fighter",
+      "web": {
+        "status": "verified",
+        "url": "https://sleeves-fighter.vercel.app",
+        "label": "Open fighting game",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
+      },
+      "pwa": {
+        "status": "not-verified",
+        "url": null,
+        "launchMode": null
+      },
+      "ios": {
+        "status": "not-published",
+        "storeUrl": null
+      },
+      "desktop": {
+        "status": "not-published",
+        "downloadUrl": null,
+        "sha256": null
+      }
+    },
+    {
+      "id": "cipher-scanner",
+      "name": "The 5 Sleeves: Cipher Scanner",
+      "category": "Game",
+      "description": "Developer prep companion scanner — not a finished playable game yet.",
+      "intendedAudience": "public",
+      "status": "Developer prep — not a finished playable game yet",
+      "web": {
+        "status": "verified",
+        "url": "https://cipher-scanner-game.vercel.app",
+        "label": "Open Cipher Scanner prep build",
+        "launchMode": "external",
+        "embedAllowed": false,
+        "preview": false
+      },
+      "android": {
+        "packageId": null,
+        "releaseStatus": "not-published",
+        "version": null,
+        "versionCode": null,
+        "downloadUrl": null,
+        "sha256": null,
+        "signingCertificateSha256": null,
+        "distributionChannel": null,
+        "debugSigned": null,
+        "sourceCommit": null,
+        "notes": null
       },
       "pwa": {
         "status": "not-verified",

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validatePublicProjectLinks } from "./public-link-integrity.mjs";
 
-const origins = ["https://smarthub-central-v1.pages.dev", "https://guild-world.vercel.app"];
+const origins = ["https://smarthub-central.vercel.app", "https://guild-world.vercel.app"];
 const project = (overrides = {}) => ({
   id: "guild",
   web: {
@@ -31,6 +31,6 @@ test("preview destinations cannot masquerade as canonical verified links", () =>
   assert.throws(() => validatePublicProjectLinks([project({ embedAllowed: true })], origins), /must not be embeddable/);
 });
 test("verified destinations must not carry preview flags", () => {
-  const verified = project({ status: "verified", label: "Open public project", preview: false, url: "https://smarthub-central-v1.pages.dev" });
+  const verified = project({ status: "verified", label: "Open public project", preview: false, url: "https://smarthub-central.vercel.app" });
   assert.equal(validatePublicProjectLinks([verified], origins), true);
 });

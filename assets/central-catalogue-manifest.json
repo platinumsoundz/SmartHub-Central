@@ -3,18 +3,31 @@
   "kind": "smarthub-central-public-catalogue-manifest",
   "authoritative": false,
   "sourceRepository": "platinumsoundz/SmartHub",
-  "sourceCommit": "cf4906f5e5fa48fdf53672a888af256fe1e176c0",
-  "generatedAt": "2026-12-14T19:52:00.000Z",
+  "sourceCommit": "3b8b4745d2cfd60a095280a311f2027b2b20d1e1",
+  "generatedAt": "2026-12-15T21:15:00.000Z",
   "projects": [
     {
       "id": "smarthub",
       "name": "SmartHub",
       "description": "The central project launcher and infrastructure command centre.",
       "category": "Command centre",
-      "status": "Production deployment READY",
+      "status": "Live SmartHub app",
       "launch": {
-        "url": "https://smarthub.eu.org",
+        "url": "https://smarthub-home.vercel.app",
         "label": "Open SmartHub",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "smarthub-central",
+      "name": "SmartHub Central",
+      "description": "The public front door and app library for the ecosystem. Anonymous catalogue and approved downloads.",
+      "category": "Public front door",
+      "status": "Public catalogue and approved downloads",
+      "launch": {
+        "url": "https://smarthub-central.vercel.app",
+        "label": "Open public catalogue",
         "mode": "external",
         "preview": false
       }
@@ -24,10 +37,114 @@
       "name": "The Sanctuary",
       "description": "The public community and spiritual platform, independently governed.",
       "category": "Community platform",
-      "status": "Public community launch",
+      "status": "Live community platform",
       "launch": {
         "url": "https://sanctuary-home.vercel.app",
         "label": "Open Sanctuary",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "guild",
+      "name": "The Guild",
+      "description": "The separate console-first gaming and community environment.",
+      "category": "Gaming & community",
+      "status": "Live games hub",
+      "launch": {
+        "url": "https://guild-world.vercel.app",
+        "label": "Open The Guild",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "playfield",
+      "name": "Playfield",
+      "description": "Platinum's own card, puzzle and arcade minigame collection \u2014 successor to the retired Cosmic Arcade and Trials.",
+      "category": "Minigames",
+      "status": "Live minigame collection",
+      "launch": {
+        "url": "https://playfield-home.vercel.app",
+        "label": "Open Playfield",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "platinum-studio",
+      "name": "Platinum Studio",
+      "description": "A creative suite for characters, scenes, animation, artwork and games.",
+      "category": "Creative tool",
+      "status": "Live creative editor",
+      "launch": {
+        "url": "https://platinum-studio-editor.vercel.app",
+        "label": "Open Platinum Studio",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "the-5-sleeves-2d",
+      "name": "The 5 Sleeves \u00b7 2D Game",
+      "description": "The original 2D world and its playable game experience.",
+      "category": "Game",
+      "status": "Live 2D game",
+      "launch": {
+        "url": "https://the-5-sleeves-2d.vercel.app",
+        "label": "Open 2D game",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "the-5-sleeves-threejs",
+      "name": "The 5 Sleeves \u00b7 Three.js",
+      "description": "The current Three.js 3D Sleeves game, superseding the legacy 3D prototype.",
+      "category": "Game",
+      "status": "Live \u2014 current 3D build",
+      "launch": {
+        "url": "https://the-5-sleeves-gameweb.vercel.app",
+        "label": "Open Three.js game",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "the-5-sleeves-3d",
+      "name": "The 5 Sleeves \u00b7 3D Game (legacy)",
+      "description": "The earlier in-browser 3D prototype, superseded by the Three.js build.",
+      "category": "Game",
+      "status": "Legacy prototype \u2014 superseded by Three.js",
+      "launch": {
+        "url": "https://sleeves-world.vercel.app",
+        "label": "Open legacy 3D game",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "fighting-game",
+      "name": "The 5 Sleeves Fighting Game",
+      "description": "The dedicated arcade fighting game.",
+      "category": "Game",
+      "status": "Live arcade fighter",
+      "launch": {
+        "url": "https://sleeves-fighter.vercel.app",
+        "label": "Open fighting game",
+        "mode": "external",
+        "preview": false
+      }
+    },
+    {
+      "id": "cipher-scanner",
+      "name": "The 5 Sleeves: Cipher Scanner",
+      "description": "Developer prep companion scanner \u2014 not a finished playable game yet.",
+      "category": "Game",
+      "status": "Developer prep \u2014 not a finished playable game yet",
+      "launch": {
+        "url": "https://cipher-scanner-game.vercel.app",
+        "label": "Open Cipher Scanner prep build",
         "mode": "external",
         "preview": false
       }

@@ -30,7 +30,7 @@ for (const stale of ["com.guildsanctuary.app", "com.platinumsoundz.guild", "com.
 // developer-only entries are intentionally absent from this anonymous site.
 assert.deepEqual(
   catalogue.projects.map((project) => project.id),
-  ["smarthub", "sanctuary"],
+  ["smarthub", "smarthub-central", "sanctuary", "guild", "playfield", "platinum-studio", "the-5-sleeves-2d", "the-5-sleeves-threejs", "the-5-sleeves-3d", "fighting-game", "cipher-scanner"],
 );
 assert.equal(catalogue.authoritative, false, "snapshot is presentation data, never an access grant");
 assert.ok(catalogue.projects.every((p) => !("accessTier" in p)), "public catalogue must not carry account tiers");
@@ -46,9 +46,9 @@ assert.equal(sanctuary.android.downloadUrl, null);
 assert.deepEqual(catalogue.releases, [], "no APK is advertised until a signed public build is verified");
 assert.ok(catalogue.releases.every((r) => r.status === "approved" && r.debugSigned === false));
 
-// Developer-only projects, including Guild, are intentionally absent from
+// Cards & Puzzles (Alexis, developer-only) is intentionally absent from
 // the anonymous catalogue; SmartHub remains the only access-control authority.
-for (const id of ["guild", "cards-and-puzzles", "platinum-studio", "the-5-sleeves-2d", "the-5-sleeves-3d", "fighting-game", "cipher-scanner"]) {
+for (const id of ["cards-and-puzzles"]) {
   assert.ok(!catalogue.projects.some((p) => p.id === id), id + " must remain developer-only");
 }
 
@@ -59,7 +59,7 @@ assert.equal(catalogue.publicScope.status, "public-only");
 assert.ok(!/data-signin-link|data-register-link|id="account"|YOUR ECOSYSTEM ACCOUNT/i.test(index));
 assert.ok(!/credentials: ["']include|entitlementsEndpoint|signInUrl|registerUrl|accessToken|refreshToken/i.test(app));
 // SEO/meta accuracy: canonical Central origin, no tester-build claims.
-assert.ok(index.includes('<link rel="canonical" href="https://smarthub-project-launchpad.vercel.app/">'));
+assert.ok(index.includes('<link rel="canonical" href="https://smarthub-central.vercel.app/">'));
 assert.ok(index.includes('property="og:title" content="SmartHub Central"'));
 assert.ok(!index.includes("owner-testing builds are listed"), "tester builds must not be advertised");
 
