@@ -145,7 +145,10 @@ import {
 
       const status = element("div", "store-status");
       const android = project.android;
-      const androidReady = android?.releaseStatus === "available" && safeHttpsUrl(android.downloadUrl) &&
+      // Public channel only: owner-tester/debug-signed builds (the retired
+      // Sanctuary tester APKs) must never render a download on Central,
+      // even if catalogue data is flipped back to owner-tester.
+      const androidReady = android?.releaseStatus === "available" && android.distributionChannel === "public" && android.debugSigned !== true && safeHttpsUrl(android.downloadUrl) &&
         /^[a-f0-9]{64}$/i.test(android.sha256 || "") && /^[a-f0-9]{64}$/i.test(android.signingCertificateSha256 || "") &&
         Number.isInteger(android.versionCode) && android.versionCode > 0 && typeof android.packageId === "string" && android.packageId.includes(".");
       const pwaReady = project.pwa?.status === "verified" && !!safeHttpsUrl(project.pwa.url);
@@ -181,12 +184,12 @@ import {
       }
 
       if (androidReady) {
-        actions.append(makeAction(android.distributionChannel === "owner-tester" ? "Download Sanctuary tester APK" : "Download standalone Android APK", android.downloadUrl, "store-action"));
+        actions.append(makeAction("Download standalone Android APK", android.downloadUrl, "store-action"));
       } else {
         actions.append(element("span", "store-action is-disabled", "Standalone Android APK pending verification"));
       }
       card.append(actions);
-      card.append(element("p", android.distributionChannel === "owner-tester" ? "store-card-footnote store-tester-warning" : "store-card-footnote", android.distributionChannel === "owner-tester" ? "TESTER BUILD ONLY — debug-signed and intended for owner testing, not public production use. Android may ask you to confirm installation." : "Public listing only. Each project independently operates its own services."));
+      card.append(element("p", "store-card-footnote", "Public listing only. Each project independently operates its own services."));
       grid.append(card);
     }
   }
