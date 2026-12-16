@@ -29,7 +29,7 @@ for (const release of index.releases) {
 }
 
 const page = await readFile(new URL("../v1/index.html", import.meta.url), "utf8");
-assert.ok(page.includes('<script src="./releases.js"'), "v1 page must load releases.js as an external script (CSP script-src 'self')");
+assert.ok(/<script[^>]+src="\.\/releases\.js"/.test(page), "v1 page must load releases.js as an external script (CSP script-src 'self')");
 assert.ok(!/<script>/.test(page), "v1 page must not contain inline scripts (CSP script-src 'self')");
 
 const headers = await readFile(new URL("../v1/_headers", import.meta.url), "utf8");

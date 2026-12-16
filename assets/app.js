@@ -1,6 +1,7 @@
 import {
   CHANNEL_METADATA, deriveReleaseHistory, summariseReleaseHistory,
 } from "./release-history.mjs";
+import { isDownloadableDistributionItem } from "./distribution-gate.mjs";
 import {
   deriveInstallGuidance, deriveReleaseReadiness,
   sortCatalogueProjects, summariseReleaseReadiness,
@@ -211,7 +212,7 @@ import {
     const visible = all.filter((e) => state.releaseChannel === "all" || e.channel === state.releaseChannel);
     if (all.length === 0) {
       setStatus("release-status", "No approved public releases listed yet.");
-      target.append(element("div", "release-empty", "There are no approved public APK releases yet. Debug builds and temporary CI artifacts are not public downloads."));
+      target.append(element("div", "release-empty", "There are no approved public APK releases yet. Debug builds and temporary CI artifacts are not public downloads unless explicitly owner-approved and labelled tester in the distribution list below."));
       return;
     }
     const readiness = summariseReleaseReadiness(visible);
@@ -382,7 +383,9 @@ import {
 fetch("assets/distribution-manifest.json",{credentials:"omit"}).then(r=>r.ok?r.json():null).then(m=>{
   const host=document.querySelector("#distribution-list"); if(!host||!m) return;
   for(const item of m.items){const p=document.createElement("p");
-    p.textContent=item.status==="published"?`${item.name} ${item.version} — ${(item.sizeBytes/1048576).toFixed(1)} MiB — SHA-256 ${item.sha256}`:`${item.name} — download pending`;
-    if(item.status==="published"&&item.downloadUrl){const a=document.createElement("a");a.href=item.downloadUrl;a.textContent=" Download";a.rel="noopener noreferrer";p.append(a);}
+    const tester=item.debugSigned===true||item.signing==="debug-signed"||item.channel==="tester";
+    const downloadable=isDownloadableDistributionItem(item);
+    p.textContent=downloadable?`${item.name} ${item.version}${item.label?` — ${item.label}`:""} — ${(item.sizeBytes/1048576).toFixed(1)} MiB — SHA-256 ${item.sha256}${item.expiresAt?` — expires ${item.expiresAt.slice(0,10)}`:""}${item.notes?` — ${item.notes}`:""}`:`${item.name} — download pending`;
+    if(downloadable){const a=document.createElement("a");a.href=item.downloadUrl;a.textContent=tester?" Download tester APK (debug-signed)":" Download";a.rel="noopener noreferrer";p.append(a);}
     host.append(p);}
 }).catch(()=>{});
