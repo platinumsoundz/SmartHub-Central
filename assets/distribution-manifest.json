@@ -26,12 +26,12 @@
       "name": "The Guild",
       "packageId": "com.theguild.app",
       "status": "published",
-      "version": "1.1.4",
-      "versionCode": 6,
-      "downloadUrl": "https://github.com/platinumsoundz/SmartHub-Central/releases/download/guild-1.1.4/the-guild-1.1.4.apk",
-      "sha256": "70d42e306070286fcc8e5b6b176c4d28f50c0af63492b6a7a68b86d996f1910a",
-      "sizeBytes": 48437411,
-      "expiresAt": "2026-12-23T03:07:00.000Z",
+      "version": "1.1.5",
+      "versionCode": 7,
+      "downloadUrl": "https://github.com/platinumsoundz/SmartHub-Central/releases/download/guild-1.1.5/the-guild-1.1.5.apk",
+      "sha256": "205851656dec8aa550c68cb70302f4a97f86e9eef8dc8581ae35e2e28dfd349b",
+      "sizeBytes": 48440415,
+      "expiresAt": "2026-12-23T20:58:27.715Z",
       "notes": "Debug-signed tester APK (not Play/release-signed), owner-approved 2026-12-16. Bundles current Guild main locally with public Supabase Auth configuration baked in for email/password sign-in; no remote shell. Verify SHA-256 before installing.",
       "channel": "tester",
       "signing": "debug-signed",
@@ -40,7 +40,7 @@
       "ownerApproval": {
         "approvedBy": "platinum (owner)",
         "approvedAt": "2026-12-16",
-        "scope": "Publish this debug-signed The Guild 1.1.4 (com.theguild.app) tester APK on Central until expiresAt. Tester only; not a stable, production, release-signed or Play build."
+        "scope": "Publish this debug-signed The Guild 1.1.5 (com.theguild.app) tester APK on Central until expiresAt. Tester only; not a stable, production, release-signed or Play build."
       }
     },
     {
