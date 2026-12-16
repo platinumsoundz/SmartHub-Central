@@ -4,7 +4,7 @@
   "systemOfRecord": "SmartHub",
   "generatedAt": "2026-12-16T04:00:00.000Z",
   "reviewBy": "2026-12-23T03:07:00.000Z",
-  "honesty": "Pending items carry no download URL, version or checksum. Published items require HTTPS URL, SHA-256, size, version and expiry/review date.",
+  "honesty": "Pending items carry no download URL, version or checksum. Published items require HTTPS URL, SHA-256, size, version and expiry/review date. A debug-signed tester item additionally requires recorded explicit owner approval and a tester/debug-signed label, and is never a stable, production, release-signed or Play build.",
   "items": [
     {
       "id": "apk-smarthub",
@@ -26,13 +26,22 @@
       "name": "The Guild",
       "packageId": "com.theguild.app",
       "status": "published",
-      "version": "1.1.2",
-      "versionCode": 4,
-      "downloadUrl": "https://github.com/platinumsoundz/SmartHub-Central/releases/download/guild-1.1.2/the-guild-1.1.2.apk",
-      "sha256": "f1b7f0d3c0d3f9e50447cc50b7502ae67316dc57234455f94a5eed5c45056c7f",
-      "sizeBytes": 10018412,
+      "version": "1.1.3",
+      "versionCode": 5,
+      "downloadUrl": "https://github.com/platinumsoundz/SmartHub-Central/releases/download/guild-1.1.3/the-guild-1.1.3.apk",
+      "sha256": "2cb17f7dd432e8bc0ce38f840a5c012f605986ba56f107b3c15adbf19bef73ac",
+      "sizeBytes": 48609005,
       "expiresAt": "2026-12-23T03:07:00.000Z",
-      "notes": "Debug-signed tester APK (not Play/release-signed), owner-approved 2026-12-16. Verify SHA-256 before installing; Android will ask to allow installs from your browser/files app."
+      "notes": "Debug-signed tester APK (not Play/release-signed), owner-approved 2026-12-16. Bundles current Guild main locally; no remote shell. Verify SHA-256 before installing.",
+      "channel": "tester",
+      "signing": "debug-signed",
+      "debugSigned": true,
+      "label": "Tester build \u2014 debug-signed, not a Play/release build",
+      "ownerApproval": {
+        "approvedBy": "platinum (owner)",
+        "approvedAt": "2026-12-16",
+        "scope": "Publish this debug-signed The Guild 1.1.2 (com.theguild.app) tester APK on Central until expiresAt. Tester only; not a stable, production, release-signed or Play build."
+      }
     },
     {
       "id": "apk-sanctuary",
