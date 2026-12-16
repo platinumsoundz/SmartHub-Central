@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/store.css">
   <script type="module" src="assets/app.js"></script>
-</head>
+<!-- AdSense: set enabled/client/slot only after Google approves this exact domain. --><meta name="platinum-ads-enabled" content=""><meta name="platinum-adsense-client" content=""><meta name="platinum-adsense-slot" content=""><meta name="platinum-ads-rewarded-enabled" content=""></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -89,7 +89,7 @@
     </section>
 
     <section class="download-band" id="downloads" aria-labelledby="downloads-heading">
-      <div><p class="eyebrow">VERIFIED APP RELEASES</p><h2 id="downloads-heading">Downloads & versions.</h2><p>Releases come from the release manifest: only published entries with a download URL, SHA-256 and signing certificate get a download. Pending entries stay marked pending with no download; tester builds are labelled by channel and never presented as stable. Each card shows its release-readiness steps and, once published, verify-before-install hashes. Release verification notes are maintained with the Central project.</p></div>
+      <div><p class="eyebrow">VERIFIED APP RELEASES</p><h2 id="downloads-heading">Downloads & versions.</h2><p>Releases come from the release manifest: only published entries with a download URL, SHA-256 and signing certificate get a download. Pending entries stay marked pending with no download; tester builds are labelled by channel and never presented as stable. The distribution list below may also carry an explicitly owner-approved debug-signed tester APK, labelled tester/debug-signed with its SHA-256, size and expiry — never a stable, production, release-signed or Play build. Each card shows its release-readiness steps and, once published, verify-before-install hashes. Release verification notes are maintained with the Central project.</p></div>
       <div class="release-channel-filter" role="group" aria-label="Filter releases by channel">
         <button type="button" data-release-channel="all" aria-pressed="true">All channels</button>
         <button type="button" data-release-channel="stable" aria-pressed="false">Stable</button>
@@ -97,6 +97,7 @@
       </div>
       <p class="visually-hidden" id="release-status" role="status" aria-live="polite">Checking approved releases.</p>
       <p class="release-readiness-status" id="release-readiness-status" role="status" aria-live="polite">Checking release readiness.</p>
+      <div id="distribution-list" aria-live="polite"></div>
       <div class="release-list" id="release-grid">
         <div class="store-empty">Checking approved releases…</div>
       </div>
@@ -137,5 +138,5 @@
     <p>One connected home for the SmartHub ecosystem.</p>
     <span class="footer-meta">© <span id="year"></span> SmartHub ecosystem</span>
   </footer>
-</body>
+<aside data-platinum-ad-slot aria-label="Advertisement" hidden></aside><script src="assets/platinum-ads.js" defer></script></body>
 </html>
