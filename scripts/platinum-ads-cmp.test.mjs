@@ -34,4 +34,5 @@ test("CMP alone never enables: flag/consent/VIP still gate", () => {
 test("rewarded/banner paths carry the same CMP gate in source", () => {
   assert.match(src, /rewardedEnabled \|\| !isCertifiedCmpDeclared\(cfg\.cmp\)/);
   assert.match(src, /platinum-adsense-cmp/);
+  assert.match(src, /isVip\(safeStorage\(\)\)/, "rewarded VIP/no-ads gate");
 });

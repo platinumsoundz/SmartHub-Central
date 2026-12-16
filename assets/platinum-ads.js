@@ -105,6 +105,8 @@
     if (document.getElementById('google-adsense')) return;
     var s = document.createElement('script');
     s.id = 'google-adsense'; s.async = true; s.crossOrigin = 'anonymous';
+    // H5 games adBreak (rewarded) requires the frequency hint on the tag.
+    s.setAttribute('data-ad-frequency-hint', '90s');
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
     document.head.appendChild(s);
   }
@@ -217,6 +219,12 @@
   }
   function openPrivacyChoices() {
     if (typeof document === 'undefined' || global.PlatinumConsentManaged) return;
+    // Google Privacy & messaging owns the TCF choice once its tag has
+    // loaded: reopen its revocation message instead of only our panel.
+    if (config().cmp === 'google-privacy-messaging'
+        && global.googlefc && typeof global.googlefc.showRevocationMessage === 'function') {
+      try { global.googlefc.showRevocationMessage(); return; } catch (e) { /* fall through */ }
+    }
     removeById('platinum-consent-panel');
     var cfg = config();
     var draft = resolveConsent(safeStorage()).choices;
@@ -274,12 +282,26 @@
      Never grants a reward when ads are unconfigured/unapproved/blocked. */
   function rewarded() {
     var cfg = config();
+    // Optional + opt-in only: flag, certified CMP, consent and VIP/no-ads
+    // all gate it. VIP/no-ads members are never offered rewarded ads.
     if (!cfg.rewardedEnabled || !isCertifiedCmpDeclared(cfg.cmp) || !validClient(cfg.client)
         || storeGet(safeStorage(), CONSENT_KEY) !== 'granted'
-        || typeof global.adBreak !== 'function') {
+        || isVip(safeStorage())) {
       return Promise.resolve({ rewarded: false, reason: 'unavailable' });
     }
     loadScript(cfg.client);
+    // adBreak is defined by the AdSense tag itself, so on first use it
+    // does not exist yet: poll briefly instead of failing unavailable.
+    if (typeof global.adBreak !== 'function') {
+      return new Promise(function (resolve) {
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries += 1;
+          if (typeof global.adBreak === 'function') { clearInterval(timer); resolve(rewarded()); }
+          else if (tries >= 20) { clearInterval(timer); resolve({ rewarded: false, reason: 'unavailable' }); }
+        }, 250);
+      });
+    }
     return new Promise(function (resolve) {
       var done = false;
       global.adBreak({ type: 'reward', name: 'platinum-rewarded',
