@@ -13,7 +13,7 @@ test("narrow viewport layouts reflow catalogue and navigation without fixed-widt
   assert.match(styles, /\.project-grid\{grid-template-columns:1fr\}/);
   assert.match(styles, /\.hero\{grid-template-columns:1fr/);
   assert.match(styles, /\.download-band\{grid-template-columns:1fr/);
-  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1"/);
+  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/);
 });
 
 test("keyboard navigation exposes a skip link, named navigation and operable menu state", () => {

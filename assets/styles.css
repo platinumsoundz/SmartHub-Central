@@ -8,3 +8,103 @@ main:focus{outline:none}
 .text-link{display:inline-flex;align-items:center;min-height:44px}
 .section,.download-band,.account-panel,.about-section{scroll-margin-top:16px}
 @media(prefers-reduced-motion:reduce){.project-card:hover{transform:none}}
+
+/* Forced-colors parity (2026-12-16): the games already ship
+   @media (forced-colors:active) rules (Fighting/2D/Three.js/3D);
+   the ecosystem apps had none, so Windows High Contrast stripped
+   gradient/shadow surfaces, the cyan+gold focus halo vanished,
+   pressed/current state was colour-only, disabled opacity faded
+   text, and gradient-clipped transparent text went invisible.
+   System colours only; labels/glyphs already carry meaning, this
+   keeps borders, focus and state visible in the OS palette. */
+@media (forced-colors:active){
+:where(button,input,select,textarea){background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+:where(button[aria-pressed="true"],button[aria-selected="true"],[aria-current="page"],[aria-current="true"]){background:Highlight;color:HighlightText;border-color:Highlight}
+:where(a){color:LinkText}
+:focus-visible{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}
+:where(button:disabled,input:disabled,select:disabled,textarea:disabled){color:GrayText;border-color:GrayText;opacity:1}
+:where([role="progressbar"])>*{background:Highlight}
+:where(img,video,canvas){forced-color-adjust:none}
+*{box-shadow:none!important;text-shadow:none!important}
+}
+@media (forced-colors:active){.hero h1 span,.hub-glyph{color:CanvasText;background:none;-webkit-text-fill-color:CanvasText}.orbit,.orbit-node,.hub-core{border:1px solid CanvasText;background:Canvas}}
+
+/* Skip-to-content parity (2026-12-16, WCAG 2.4.1 Bypass Blocks):
+   Central already had a skip link; the other ecosystem apps had
+   none, so keyboard/controller users tabbed through the whole
+   nav/header on every page. One contract everywhere: first
+   focusable element, "Skip to content" -> #main (tabIndex -1),
+   hidden until focus, 44px floor, safe-area, reduced-motion and
+   forced-colors safe. No onscreen pad, no other behaviour. Central stays anonymous:
+   plain anchor, no storage, no fetch. */
+.skip-link{position:fixed;left:16px;top:-100px;z-index:1000;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;background:#0b1026;color:#f6ecd4;font-weight:800;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:calc(16px + env(safe-area-inset-top,0px));outline:3px solid var(--sleeves-cyan,#67e8f9);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.skip-link{transition:none}}
+@media (forced-colors:active){.skip-link{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}.skip-link:focus{outline:3px solid Highlight;box-shadow:none}}
+
+/* Safe-area parity (2026-12-16): viewport-fit=cover makes the
+   existing env(safe-area-inset-*) rules (skip link, Quick Settings
+   trigger/panel in store.css) live on notched iPhones; header and
+   footer clear the insets too so cover cannot draw under the notch
+   or home indicator. Anonymous catalogue: CSS only, no behaviour. */
+.site-header{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.site-footer{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+
+/* Contrast/transparency preference parity (2026-12-16): forced-colors
+   covers Windows High Contrast, but macOS/iOS "Increase contrast" and
+   "Reduce transparency" map to prefers-contrast:more /
+   prefers-reduced-transparency:reduce, which no ecosystem tree handled:
+   muted text stayed faint, links/state were colour-only, disabled
+   opacity faded text, and translucent blurred chrome sat over busy
+   artwork. OS setting only; no toggle, storage or behaviour change,
+   no layout shift (outline/underline, never border-width). */
+@media (prefers-contrast:more){
+:root{--muted:var(--text)}
+:where(a){text-decoration:underline;text-underline-offset:2px}
+:where(button,input,select,textarea,summary){border-color:currentColor}
+:where(button[aria-pressed="true"],button[aria-selected="true"],[aria-current="page"],[aria-current="true"]){outline:2px solid currentColor;outline-offset:1px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+:where(button:disabled,input:disabled,select:disabled,textarea:disabled){opacity:1}
+.hero h1 span,.hub-glyph{color:var(--text);background:none;-webkit-text-fill-color:var(--text)}
+}
+@media (prefers-reduced-transparency:reduce){
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
+/* Print parity (2026-12-16): no ecosystem tree had @media print, so
+   printing a catalogue/account/help page rendered the dark shell --
+   near-white text on backgrounds browsers drop by default (invisible
+   or ink-heavy), fixed nav/Quick Settings chrome, canvas/video and
+   modal overlays repeated on paper, links with no visible
+   destination. Print only: black on white, interactive chrome
+   hidden, external link URLs spelled out, headings kept with the
+   content that follows. No screen, storage or behaviour change. */
+@media print{
+:root{color-scheme:light}
+body{background:#fff!important;color:#000!important}
+*,*::before,*::after{background:transparent!important;color:#000!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+:where(nav,button,input,select,textarea,video,canvas,iframe,[role="dialog"],[aria-modal="true"],.skip-link,.sleeves-skip-link){display:none!important}
+:where(a){color:#000!important;text-decoration:underline}
+:where(a[href^="http"])::after{content:" (" attr(href) ")";word-break:break-all}
+:where(h1,h2,h3){break-after:avoid}
+:where(img,table,pre,blockquote){break-inside:avoid}
+@page{margin:15mm}
+}
+
+/* Native form-control parity (2026-12-16): no ecosystem shell
+   declared a global accent/caret/placeholder contract, so native
+   checkboxes/radios/range/progress, the text caret and placeholder
+   text fell back to UA defaults -- off-theme accent colour, and
+   reduced-opacity placeholder rendering dropping muted text below
+   its token contrast on dark shells. Mirror this shell's existing
+   accent/muted tokens (no new colour decision); placeholder
+   opacity pinned to 1 so the token contrast is what renders
+   (muted tokens verified >=4.5:1 on shell surfaces). Component
+   placeholder rules still win on specificity. Forced-colors hands
+   all three back to the system. No behaviour/storage change. */
+:root{accent-color:var(--cyan)}
+:where(input,textarea){caret-color:var(--cyan)}
+::placeholder{color:var(--muted);opacity:1}
+@media (forced-colors:active){:root{accent-color:auto}:where(input,textarea){caret-color:auto}::placeholder{color:GrayText;opacity:1}}
+
+.hero-sleeves-logo{width:min(420px,72vw);height:auto;display:block}

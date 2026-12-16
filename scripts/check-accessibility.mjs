@@ -137,6 +137,13 @@ export function auditAccessibility(sources) {
     add(errors, Boolean(htmlNode?.attrs.lang?.trim()), page + ": <html> must declare a non-empty lang attribute (WCAG 3.1.1).");
     add(errors, /<meta\s+[^>]*name=["']viewport["'][^>]*content=["'][^"']*width=device-width/i.test(html),
       page + ": responsive meta viewport is missing or incomplete (WCAG 1.4.10).");
+    // Safe-area parity (2026-12-16): env(safe-area-inset-*) padding
+    // is dead code on notched iPhones without viewport-fit=cover,
+    // and zoom must never be locked to get it.
+    add(errors, /<meta\s+[^>]*name=["']viewport["'][^>]*content=["'][^"']*viewport-fit=cover/i.test(html),
+      page + ": viewport-fit=cover missing; safe-area insets resolve to 0.");
+    add(errors, !/maximum-scale|user-scalable\s*=\s*(no|0)/i.test(html),
+      page + ": viewport must not lock pinch zoom.");
 
     for (const node of nodes) {
       if (node.tag === "img") add(errors, Object.hasOwn(node.attrs, "alt"),

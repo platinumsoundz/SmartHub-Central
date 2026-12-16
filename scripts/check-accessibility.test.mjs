@@ -51,7 +51,13 @@ test("mutation: skipped heading level fails closed", () => {
 });
 
 test("mutation: missing visible focus styling fails closed", () => {
-  const errors = auditAccessibility(mutate("assets/styles.css", ":focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}", ":focus-visible{outline:none}"));
+  // Strip every :focus-visible outline (base + forced-colors block),
+  // not just the first, or the surviving rule satisfies the audit.
+  const sources = mutate("assets/styles.css", ":focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}", ":focus-visible{outline:none}");
+  sources["assets/styles.css"] = sources["assets/styles.css"]
+    .replace(":focus-visible{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}", ":focus-visible{outline:none}")
+    .replace(":focus-visible{outline:3px solid currentColor;outline-offset:2px}", ":focus-visible{outline:none}");
+  const errors = auditAccessibility(sources);
   assert.ok(errors.some((error) => error.includes("visible :focus-visible outline is missing")));
 });
 
@@ -66,6 +72,6 @@ test("mutation: low-contrast panel surface token fails closed", () => {
 });
 
 test("mutation: missing responsive viewport fails closed", () => {
-  const errors = auditAccessibility(mutate("v1/index.html", '<meta name="viewport" content="width=device-width, initial-scale=1">', ""));
+  const errors = auditAccessibility(mutate("v1/index.html", '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">', ""));
   assert.ok(errors.some((error) => error.includes("meta viewport is missing")));
 });

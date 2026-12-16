@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T01:06:18.512Z",
+  "checkedAt": "2026-12-16T03:07:00.000Z",
   "releases": [],
-  "updates": []
+  "updates": [],
+  "note": "No approved public APK releases yet; see ../assets/distribution-manifest.json"
 }

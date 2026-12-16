@@ -15,7 +15,7 @@ body:
         - SmartHub
         - Guild
         - Platinum Studio
-        - CardsnPuzzles
+        - Playfield
         - Other
     validations:
       required: true

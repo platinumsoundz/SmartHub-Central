@@ -186,7 +186,7 @@
       "id": "playfield",
       "name": "Playfield",
       "category": "Minigames",
-      "description": "Platinum's own card, puzzle and arcade minigame collection — successor to the retired Cosmic Arcade and Trials.",
+      "description": "Platinum's own card, puzzle and arcade minigame collection \u2014 successor to the retired Cosmic Arcade and Trials.",
       "intendedAudience": "public",
       "status": "Live minigame collection",
       "web": {
@@ -270,7 +270,7 @@
     },
     {
       "id": "the-5-sleeves-2d",
-      "name": "The 5 Sleeves · 2D Game",
+      "name": "The 5 Sleeves \u00b7 2D Game",
       "category": "Game",
       "description": "The original 2D world and its playable game experience.",
       "intendedAudience": "public",
@@ -313,11 +313,11 @@
     },
     {
       "id": "the-5-sleeves-threejs",
-      "name": "The 5 Sleeves · Three.js",
+      "name": "The 5 Sleeves \u00b7 Three.js",
       "category": "Game",
       "description": "The current Three.js 3D Sleeves game, superseding the legacy 3D prototype.",
       "intendedAudience": "public",
-      "status": "Live — current 3D build",
+      "status": "Live \u2014 current 3D build",
       "web": {
         "status": "verified",
         "url": "https://the-5-sleeves-gameweb.vercel.app",
@@ -356,11 +356,11 @@
     },
     {
       "id": "the-5-sleeves-3d",
-      "name": "The 5 Sleeves · 3D Game (legacy)",
+      "name": "The 5 Sleeves \u00b7 3D Game (legacy)",
       "category": "Game",
       "description": "The earlier in-browser 3D prototype, superseded by the Three.js build.",
       "intendedAudience": "public",
-      "status": "Legacy prototype — superseded by Three.js",
+      "status": "Legacy prototype \u2014 superseded by Three.js",
       "web": {
         "status": "verified",
         "url": "https://sleeves-world.vercel.app",
@@ -444,9 +444,9 @@
       "id": "cipher-scanner",
       "name": "The 5 Sleeves: Cipher Scanner",
       "category": "Game",
-      "description": "Developer prep companion scanner — not a finished playable game yet.",
+      "description": "Developer prep companion scanner \u2014 not a finished playable game yet.",
       "intendedAudience": "public",
-      "status": "Developer prep — not a finished playable game yet",
+      "status": "Developer prep \u2014 not a finished playable game yet",
       "web": {
         "status": "verified",
         "url": "https://cipher-scanner-game.vercel.app",

@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Browser-chrome meta parity (2026-12-16): color-scheme declared
+       beside theme-color (= styles.css --bg), matching Guild/SmartHub.
+       Anonymous catalogue: meta only, no storage/fetch/behaviour. -->
   <meta name="theme-color" content="#08111f">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="SmartHub Central is an anonymous public catalogue for ecosystem projects and verified app releases.">
   <link rel="canonical" href="https://smarthub-central.vercel.app/">
   <meta property="og:type" content="website">
@@ -32,7 +36,7 @@
       <a href="#updates">Updates</a>
       <a href="#about">How it works</a>
     </nav>
-  </header>
+  <nav aria-label="Public pages"><a href="#downloads">Downloads</a> <a href="privacy.html">Privacy</a> <a href="support.html">Support</a> <a href="https://smarthub-home.vercel.app/">SmartHub account</a></nav></header>
 
   <main id="main" tabindex="-1">
     <section class="hero">
@@ -40,6 +44,7 @@
         <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> THE SMART HUB ECOSYSTEM</p>
         <h1>Everything connected.<br><span>One place to start.</span></h1>
         <p class="hero-lede">Discover public projects, launch external experiences and find verified app releases. Each project independently operates its own services.</p>
+        <img class="hero-sleeves-logo" src="assets/logo/the-5-sleeves-logo.png" alt="The 5 Sleeves" width="2400" height="900">
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">Explore apps <span aria-hidden="true">→</span></a>
           <a class="button button-quiet" href="#downloads">App downloads</a>

@@ -2,8 +2,6 @@
   "schemaVersion": 1,
   "kind": "smarthub-central-public-catalogue-manifest",
   "authoritative": false,
-  "sourceRepository": "platinumsoundz/SmartHub",
-  "sourceCommit": "3b8b4745d2cfd60a095280a311f2027b2b20d1e1",
   "generatedAt": "2026-12-15T21:15:00.000Z",
   "projects": [
     {
@@ -149,5 +147,7 @@
         "preview": false
       }
     }
-  ]
+  ],
+  "sourceRepository": "platinumsoundz/SmartHub",
+  "sourceCommit": "3b8b4745d2cfd60a095280a311f2027b2b20d1e1"
 }

@@ -377,3 +377,12 @@ import {
   }
   bootstrap();
 })();
+
+// Public distribution manifest (Central's only download surface).
+fetch("assets/distribution-manifest.json",{credentials:"omit"}).then(r=>r.ok?r.json():null).then(m=>{
+  const host=document.querySelector("#distribution-list"); if(!host||!m) return;
+  for(const item of m.items){const p=document.createElement("p");
+    p.textContent=item.status==="published"?`${item.name} ${item.version} — ${(item.sizeBytes/1048576).toFixed(1)} MiB — SHA-256 ${item.sha256}`:`${item.name} — download pending`;
+    if(item.status==="published"&&item.downloadUrl){const a=document.createElement("a");a.href=item.downloadUrl;a.textContent=" Download";a.rel="noopener noreferrer";p.append(a);}
+    host.append(p);}
+}).catch(()=>{});
