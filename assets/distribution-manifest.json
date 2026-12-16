@@ -2,7 +2,7 @@
   "schema": "central-distribution/v1",
   "role": "public-distribution-only",
   "systemOfRecord": "SmartHub",
-  "generatedAt": "2026-12-16T03:07:00.000Z",
+  "generatedAt": "2026-12-16T04:00:00.000Z",
   "reviewBy": "2026-12-23T03:07:00.000Z",
   "honesty": "Pending items carry no download URL, version or checksum. Published items require HTTPS URL, SHA-256, size, version and expiry/review date.",
   "items": [
@@ -25,14 +25,14 @@
       "kind": "apk",
       "name": "The Guild",
       "packageId": "com.theguild.app",
-      "status": "pending",
-      "version": null,
-      "versionCode": null,
-      "downloadUrl": null,
-      "sha256": null,
-      "sizeBytes": null,
-      "expiresAt": null,
-      "notes": "No public APK published yet; link appears only after signed build + checksum verification."
+      "status": "published",
+      "version": "1.1.2",
+      "versionCode": 4,
+      "downloadUrl": "https://github.com/platinumsoundz/SmartHub-Central/releases/download/guild-1.1.2/the-guild-1.1.2.apk",
+      "sha256": "f1b7f0d3c0d3f9e50447cc50b7502ae67316dc57234455f94a5eed5c45056c7f",
+      "sizeBytes": 10018412,
+      "expiresAt": "2026-12-23T03:07:00.000Z",
+      "notes": "Debug-signed tester APK (not Play/release-signed), owner-approved 2026-12-16. Verify SHA-256 before installing; Android will ask to allow installs from your browser/files app."
     },
     {
       "id": "apk-sanctuary",
