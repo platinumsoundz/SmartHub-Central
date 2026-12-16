@@ -1,0 +1,13 @@
+/* Token catalogue public preview (Slice B, 2026-12-16). */
+.token-catalogue-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.token-catalogue-tabs button { min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer; }
+.token-catalogue-tabs button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.token-catalogue-tabs button:focus-visible, .token-catalogue-card button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.token-catalogue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; list-style: none; margin: 0; padding: 0; max-height: 65vh; overflow: auto; }
+.token-catalogue-card { border: 1px solid currentColor; border-radius: 0.75rem; padding: 0.75rem; display: grid; gap: 0.35rem; align-content: start; }
+.token-catalogue-title { margin: 0; font-weight: 600; }
+.token-catalogue-meta { margin: 0; opacity: 0.85; font-size: 0.875rem; }
+.token-catalogue-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.token-catalogue-badges li { border: 1px solid currentColor; border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75rem; }
+.token-catalogue-card button { min-height: 44px; padding: 0.5rem 1rem; border-radius: 0.5rem; }
+.token-catalogue-card button:disabled { cursor: not-allowed; opacity: 0.65; }

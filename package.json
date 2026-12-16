@@ -38,7 +38,8 @@
     "check:exact-origin-redirect": "node scripts/check-exact-origin-redirect.mjs && node --test scripts/exact-origin-redirect.test.mjs",
     "check:universal-ui": "node scripts/check-universal-ui.mjs",
     "check:home-guide": "node scripts/check-home-guide-quick-settings.mjs",
-    "check:distribution": "node scripts/check-distribution.mjs"
+    "check:distribution": "node scripts/check-distribution.mjs",
+    "test:token-catalogue": "node --experimental-strip-types --test scripts/test-token-catalogue.test.mjs"
   },
   "engines": {
     "node": ">=20"

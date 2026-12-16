@@ -20,7 +20,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/store.css">
+  <link rel="stylesheet" href="assets/token-catalogue.css">
   <script type="module" src="assets/app.js"></script>
+  <script type="module" src="assets/token-catalogue-ui.mjs"></script>
 <!-- AdSense: set enabled/client/slot only after Google approves this exact domain. --><meta name="google-adsense-account" content="ca-pub-8267279636493149"><meta name="platinum-ads-enabled" content=""><meta name="platinum-adsense-client" content=""><meta name="platinum-adsense-slot" content=""><meta name="platinum-ads-rewarded-enabled" content=""><meta name="platinum-adsense-cmp" content=""><meta name="platinum-privacy-url" content="privacy.html"></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,6 +35,7 @@
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
       <a href="#projects">Apps & projects</a>
       <a href="#downloads">Downloads</a>
+      <a href="#token-catalogue">Token catalogue</a>
       <a href="#updates">Updates</a>
       <a href="#about">How it works</a>
     </nav>
@@ -118,6 +121,17 @@
         <div><strong>Device update checks are not connected yet</strong><p>The Central Android shell needs its native installed-app bridge before it can compare installed versions with approved releases. No update is being claimed as available.</p></div>
       </div>
       <p class="integration-note">Android normally asks you to confirm an APK installation or update. Central cannot silently install arbitrary APKs on a standard device.</p>
+    </section>
+
+    <section class="section" id="token-catalogue" aria-labelledby="token-catalogue-heading">
+      <div class="section-heading"><div><p class="eyebrow">PUBLIC PREVIEW</p><h2 id="token-catalogue-heading">Token catalogue</h2><p class="section-lede">Each project has its own cosmetic and quality-of-life items — nothing here gives gameplay power. Some items are free, earned, VIP-only or priced in tokens. Central is a public preview only: nothing is sold here, and Central holds no accounts, balances or entitlements. Only Sanctuary items are purchasable first, and checkout and token redemption are still switched off while testing finishes. In-game credits never convert to a paid balance.</p></div></div>
+      <div class="token-catalogue-tabs" role="group" aria-label="Catalogue filter">
+        <button type="button" data-token-catalogue-filter="central" aria-pressed="true">SmartHub Central items</button>
+        <button type="button" data-token-catalogue-filter="shared" aria-pressed="false">Shared entitlements</button>
+        <button type="button" data-token-catalogue-filter="all" aria-pressed="false">All projects</button>
+      </div>
+      <div id="token-catalogue-list" aria-live="polite"><p class="store-empty">Loading the public token catalogue preview…</p></div>
+      <noscript><p class="integration-note">The token catalogue preview needs JavaScript. Nothing is sold on Central; sign in to the project app to see your own collection.</p></noscript>
     </section>
 
     <section class="section updates-section" id="updates" aria-labelledby="updates-heading">
