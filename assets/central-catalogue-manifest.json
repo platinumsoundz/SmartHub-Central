@@ -98,9 +98,9 @@
     {
       "id": "the-5-sleeves-threejs",
       "name": "The 5 Sleeves \u00b7 Three.js",
-      "description": "The current Three.js 3D Sleeves game, superseding the legacy 3D prototype.",
+      "description": "The Three.js 3D Sleeves game, superseding the legacy 3D prototype and equal with the Unity build (no Unity build linked yet).",
       "category": "Game",
-      "status": "Live \u2014 current 3D build",
+      "status": "Live web 3D build \u2014 equal with Unity",
       "launch": {
         "url": "https://the-5-sleeves-gameweb.vercel.app",
         "label": "Open Three.js game",
@@ -142,9 +142,9 @@
       "status": "Developer prep \u2014 not a finished playable game yet",
       "launch": {
         "url": "https://cipher-scanner-game.vercel.app",
-        "label": "Open Cipher Scanner prep build",
+        "label": "Open Cipher Scanner prep preview (deploy pending verification)",
         "mode": "external",
-        "preview": false
+        "preview": true
       }
     }
   ],

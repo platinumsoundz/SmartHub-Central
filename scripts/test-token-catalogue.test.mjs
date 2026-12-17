@@ -9,14 +9,17 @@ import {
 
 test('shared contract validates; every project has distinct own items plus shared', () => {
   assert.deepEqual(validateTokenCatalogue(), []);
-  for (const project of ['guild', 'sanctuary', 'studio', 'central']) {
+  for (const project of ['smarthub', 'smarthub-central', 'guild', 'sanctuary', 'platinum-studio']) {
     assert.ok(TOKEN_CATALOGUE.some((i) => i.project === project), project);
   }
   assert.ok(TOKEN_CATALOGUE.some((i) => i.shared));
-  const own = TOKEN_CATALOGUE.filter((i) => i.project === 'central');
+  const own = TOKEN_CATALOGUE.filter((i) => i.project === 'smarthub-central');
   assert.ok(own.length >= 4);
-  assert.ok(tokenCatalogueForProject('central').length > own.length, 'shared entitlements included');
+  assert.ok(tokenCatalogueForProject('smarthub-central').length > own.length, 'shared entitlements included');
   assert.equal(new Set(TOKEN_CATALOGUE.map((i) => i.id)).size, TOKEN_CATALOGUE.length);
+  assert.equal(TOKEN_CATALOGUE.length, 64); // canonical apps subset: 5+4+30+6+7 own + 12 shared
+  assert.equal(TOKEN_CATALOGUE.filter((i) => i.shared).length, 12);
+  assert.ok(TOKEN_CATALOGUE.every((i) => i.entitlementKey === i.id && i.priceTokens >= 20 && i.priceTokens <= 50));
 });
 
 test('cosmetic/QoL only, routes valid, guild prices 20-50', () => {
@@ -45,12 +48,13 @@ test('entitlement display: owned/free/vip/achievement/preview', () => {
   assert.equal(catalogueDecision(paid, { ownedIds: [paid.entitlementKey] }).state, 'owned');
   assert.equal(catalogueDecision(paid, {}).state, 'checkout-disabled');
   const free = TOKEN_CATALOGUE.find((i) => i.routes.includes('free'));
-  assert.equal(catalogueDecision(free, {}).owned, true);
-  const vip = TOKEN_CATALOGUE.find((i) => i.routes.length === 1 && i.routes[0] === 'vip');
+  assert.equal(catalogueDecision(free, {}).state, 'free-claim');
+  assert.equal(catalogueDecision(free, {}).owned, false);
+  const vip = TOKEN_CATALOGUE.find((i) => i.routes.includes('vip'));
   assert.equal(catalogueDecision(vip, { role: 'user' }).state, 'vip-locked');
   assert.equal(catalogueDecision(vip, { role: 'vip' }).owned, true);
-  const ach = TOKEN_CATALOGUE.find((i) => i.routes.length === 1 && i.routes[0] === 'achievement');
-  assert.equal(catalogueDecision(ach, {}).state, 'achievement-locked');
+  const ach = TOKEN_CATALOGUE.find((i) => i.routes.includes('achievement') && i.unlockRef && !i.routes.includes('vip'));
+  assert.equal(catalogueDecision(ach, {}).canPurchase, false);
   assert.equal(catalogueDecision(ach, { achievementIds: [ach.unlockRef] }).owned, true);
   assert.equal(catalogueDecision(paid, { previewOnly: true }).state, 'preview');
 });

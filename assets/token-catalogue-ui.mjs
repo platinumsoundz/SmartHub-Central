@@ -8,8 +8,9 @@
 import { TOKEN_CATALOGUE, catalogueDecision, routeLabel } from './token-catalogue.mjs';
 
 const PROJECT_LABEL = {
-  guild: 'The Guild', sanctuary: 'The Sanctuary', studio: 'Platinum Studio',
-  central: 'SmartHub Central', shared: 'Shared',
+  smarthub: 'SmartHub', 'smarthub-central': 'SmartHub Central',
+  guild: 'The Guild', sanctuary: 'The Sanctuary',
+  'platinum-studio': 'Platinum Studio', shared: 'Shared',
 };
 
 function el(tag, className, text) {
@@ -19,11 +20,11 @@ function el(tag, className, text) {
   return node;
 }
 
-export function renderTokenCatalogue(root, filter = 'central') {
+export function renderTokenCatalogue(root, filter = 'smarthub-central') {
   if (!root) return;
   root.replaceChildren();
   const items = TOKEN_CATALOGUE.filter((entry) =>
-    filter === 'all' ? true : filter === 'shared' ? entry.shared : entry.project === 'central');
+    filter === 'all' ? true : filter === 'shared' ? entry.shared : entry.project === 'smarthub-central');
   const list = el('ul', 'token-catalogue-grid');
   for (const entry of items) {
     const decision = catalogueDecision(entry, { previewOnly: true });
@@ -53,7 +54,7 @@ export function renderTokenCatalogue(root, filter = 'central') {
 
 const root = document.getElementById('token-catalogue-list');
 if (root) {
-  renderTokenCatalogue(root, 'central');
+  renderTokenCatalogue(root, 'smarthub-central');
   for (const button of document.querySelectorAll('[data-token-catalogue-filter]')) {
     button.addEventListener('click', () => {
       for (const other of document.querySelectorAll('[data-token-catalogue-filter]')) {

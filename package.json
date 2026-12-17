@@ -39,7 +39,8 @@
     "check:universal-ui": "node scripts/check-universal-ui.mjs",
     "check:home-guide": "node scripts/check-home-guide-quick-settings.mjs",
     "check:distribution": "node scripts/check-distribution.mjs",
-    "test:token-catalogue": "node --experimental-strip-types --test scripts/test-token-catalogue.test.mjs"
+    "test:token-catalogue": "node --experimental-strip-types --test scripts/test-token-catalogue.test.mjs",
+    "test:distribution-prep": "node --test scripts/distribution-prep.test.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -20,7 +20,7 @@
  */
 export const TOKEN_CHECKOUT_ENABLED = false;
 export const TOKEN_REDEMPTION_ENABLED = false;
-export const TOKEN_CATALOGUE_PROJECTS = ['guild', 'sanctuary', 'studio', 'central', 'shared'];
+export const TOKEN_CATALOGUE_PROJECTS = ['smarthub', 'smarthub-central', 'guild', 'sanctuary', 'platinum-studio', 'shared'];
 export const TOKEN_CATALOGUE_ROUTES = ['free', 'achievement', 'vip', 'paid'];
 export const TOKEN_CATALOGUE_KINDS = ['cosmetic', 'qol'];
 export const PURCHASABLE_NOW_PROJECT = 'sanctuary';
@@ -32,46 +32,75 @@ const item = (id, project, name, description, kind, priceTokens, routes, extra =
   purchasable: routes.includes('paid'),
   shared: project === 'shared',
   entitlementKey: extra.entitlementKey ?? id,
-  unlockRef: extra.unlockRef ?? null,
+  unlockRef: extra.unlockRef ?? null, aliases: Object.freeze([...(extra.aliases ?? [])]), access: extra.access ?? (routes.includes('vip') ? 'vip' : routes.length === 1 && routes[0] === 'paid' ? 'supporter' : 'standard'),
 });
 
 export const TOKEN_CATALOGUE = Object.freeze([
-  // --- The Guild's own items (20-50 tokens, per TOKEN_CATALOG_PROPOSAL) ---
-  item('guild.theme.loot-gold', 'guild', 'Loot Gold theme', 'Treasure-vault gold Guild palette.', 'cosmetic', 50, ['paid'], { entitlementKey: 'theme_loot-gold' }),
-  item('guild.theme.dragon-scale', 'guild', 'Dragon Scale theme', 'Deep green scale Guild palette for VIP members.', 'cosmetic', null, ['vip'], { entitlementKey: 'theme_dragon-scale' }),
-  item('guild.theme.obsidian-rank', 'guild', 'Obsidian Rank theme', 'Black stone and silver trim, earned by ranked play.', 'cosmetic', null, ['achievement'], { entitlementKey: 'theme_obsidian-rank', unlockRef: 'ranked-veteran' }),
-  item('guild.sticker.golden-sleeve', 'guild', 'Golden Sleeve sticker', 'A gold Sleeve sticker for Guild chat and profile.', 'cosmetic', 20, ['paid']),
-  item('guild.frame.aurora', 'guild', 'Aurora frame', 'Aurora-lit Guild profile frame.', 'cosmetic', 30, ['paid']),
-  item('guild.emote.guild-salute', 'guild', 'Guild Salute emote', 'A friendly salute for every Guild member.', 'cosmetic', null, ['free']),
-  // --- The Sanctuary's own items (the only purchasable-now project) ---
-  item('sanctuary.theme.nebula', 'sanctuary', 'Nebula theme', 'Vivid violet deep-space Sanctuary palette.', 'cosmetic', 50, ['paid', 'vip'], { entitlementKey: 'theme:nebula' }),
-  item('sanctuary.theme.aurora', 'sanctuary', 'Aurora theme', 'Luminous teal and emerald Sanctuary palette.', 'cosmetic', 50, ['paid'], { entitlementKey: 'theme:aurora' }),
-  item('sanctuary.theme.celestial', 'sanctuary', 'Celestial theme', 'Warm rose-gold cosmic Sanctuary palette.', 'cosmetic', 40, ['paid'], { entitlementKey: 'theme:celestial' }),
-  item('sanctuary.theme.eclipse', 'sanctuary', 'Eclipse theme', 'Midnight and solar-gold palette for VIP members.', 'cosmetic', null, ['vip'], { entitlementKey: 'theme:eclipse' }),
-  item('sanctuary.frame.garden', 'sanctuary', 'Garden frame', 'A calm garden profile frame.', 'cosmetic', 25, ['paid']),
-  item('sanctuary.badge.calm-practice', 'sanctuary', 'Calm Practice badge', 'Earned through Sanctuary practice milestones.', 'cosmetic', null, ['achievement'], { unlockRef: 'practice-milestone' }),
-  item('sanctuary.banner.dawn', 'sanctuary', 'Dawn banner', 'A gentle dawn banner for every member.', 'cosmetic', null, ['free']),
-  // --- Platinum Studio's own items (creator cosmetics/QoL; core editing stays free) ---
-  item('studio.theme.creator-pack', 'studio', 'Creator theme pack', 'Extra Studio editor colour themes.', 'cosmetic', 50, ['paid']),
-  item('studio.qol.export-presets', 'studio', 'Export preset pack', 'Saved export presets for video, image and music projects.', 'qol', 30, ['paid']),
-  item('studio.assets.icon-pack', 'studio', 'Studio icon pack', 'Extra icons for menus and project artwork.', 'cosmetic', 25, ['paid']),
-  item('studio.assets.template-pack', 'studio', 'VIP template pack', 'Extra project templates for VIP creators.', 'qol', null, ['vip']),
-  item('studio.badge.first-project', 'studio', 'First Project badge', 'Earned by finishing a first Studio project.', 'cosmetic', null, ['achievement'], { unlockRef: 'first-project' }),
-  item('studio.assets.starter-templates', 'studio', 'Starter templates', 'Starter templates for every creator.', 'qol', null, ['free']),
-  // --- SmartHub Central's own items (public preview; obtained in-app, never sold on Central) ---
-  item('central.theme.hub', 'central', 'Central Hub theme', 'Central-inspired profile theme, obtained through your account app.', 'cosmetic', 30, ['paid']),
-  item('central.badge.founder-visitor', 'central', 'Founder Visitor badge', 'A VIP badge recognising early ecosystem supporters.', 'cosmetic', null, ['vip']),
-  item('central.banner.ecosystem', 'central', 'Ecosystem banner', 'Earned by exploring projects across the ecosystem.', 'cosmetic', null, ['achievement'], { unlockRef: 'ecosystem-explorer' }),
-  item('central.sticker.hub-wave', 'central', 'Hub Wave sticker', 'A welcome sticker for everyone.', 'cosmetic', null, ['free']),
-  // --- Shared entitlements (identical id/price to Slice C games) ---
-  item('shared.theme.nebula', 'shared', 'Nebula Theme', 'Shared nebula theme recognised across projects.', 'cosmetic', 50, ['paid', 'vip']),
-  item('shared.theme.aurora', 'shared', 'Aurora Theme', 'Shared aurora theme recognised across projects.', 'cosmetic', 50, ['paid', 'vip', 'achievement'], { unlockRef: 'shared-theme-explorer' }),
-  item('shared.frame.aurora', 'shared', 'Aurora Profile Frame', 'Shared aurora profile frame.', 'cosmetic', 30, ['paid', 'achievement'], { unlockRef: 'shared-first-profile' }),
-  item('shared.frame.ember', 'shared', 'Ember Profile Frame', 'Shared ember profile frame.', 'cosmetic', 30, ['paid']),
-  item('shared.effect.sparkle', 'shared', 'Sparkle Portrait Effect', 'Shared sparkle portrait effect.', 'cosmetic', 20, ['free', 'achievement'], { unlockRef: 'shared-first-steps' }),
-  item('shared.badge.sparkle', 'shared', 'Sparkle Badge', 'Shared sparkle badge.', 'cosmetic', 20, ['paid', 'achievement'], { unlockRef: 'shared-first-steps' }),
-  item('shared.banner.aurora', 'shared', 'Aurora Profile Banner', 'Shared aurora profile banner.', 'cosmetic', 30, ['paid', 'vip']),
-  item('shared.banner.starry-sky', 'shared', 'Starry Sky Banner', 'Shared VIP starry sky banner.', 'cosmetic', 40, ['vip']),
+  // GENERATED from SmartHub canonical registry (docs/token-catalogue-registry.json); do not hand-edit ids/prices/routes.
+  item("shared.theme-nebula", "shared", "Nebula Theme", "Nebula Theme \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:shared.theme-nebula", "aliases": ["theme:nebula", "theme_nebula"]}),
+  item("shared.theme-aurora", "shared", "Aurora Theme", "Aurora Theme \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:shared.theme-aurora", "aliases": ["theme:aurora", "theme_aurora"]}),
+  item("shared.theme-celestial", "shared", "Celestial Theme", "Celestial Theme \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:shared.theme-celestial", "aliases": ["theme:celestial", "theme_celestial"]}),
+  item("shared.theme-eclipse", "shared", "Eclipse Theme", "Eclipse Theme \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:shared.theme-eclipse", "aliases": ["theme:eclipse", "theme_eclipse"]}),
+  item("shared.frame-starlight-ring", "shared", "Starlight Ring Frame", "Starlight Ring Frame \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:shared.frame-starlight-ring"}),
+  item("shared.effect-constellation", "shared", "Constellation Profile Effect", "Constellation Profile Effect \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:shared.effect-constellation"}),
+  item("shared.badge-starborn", "shared", "Starborn Badge", "Starborn Badge \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "free"], {}),
+  item("shared.sticker-sleeves-cast", "shared", "Sleeves Cast Sticker Pack", "Sleeves Cast Sticker Pack \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:shared.sticker-sleeves-cast"}),
+  item("shared.music-sakura-haze", "shared", "Sakura Haze Menu Track Unlock", "Sakura Haze Menu Track Unlock \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:shared.music-sakura-haze"}),
+  item("shared.music-darkness-awaits", "shared", "Darkness Awaits Track Unlock", "Darkness Awaits Track Unlock \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:shared.music-darkness-awaits"}),
+  item("shared.picture-book-one-covers", "shared", "Book One Cover Picture Pack", "Book One Cover Picture Pack \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:shared.picture-book-one-covers"}),
+  item("shared.title-supporter", "shared", "Ecosystem Supporter Title", "Ecosystem Supporter Title \u2014 cosmetic catalogue item shared across projects. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid"], {}),
+  item("smarthub.theme-command-deck", "smarthub", "Command Deck Hub Theme", "Command Deck Hub Theme \u2014 cosmetic catalogue item for smarthub. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:smarthub.theme-command-deck"}),
+  item("smarthub.frame-hub-keeper", "smarthub", "Hub Keeper Frame", "Hub Keeper Frame \u2014 cosmetic catalogue item for smarthub. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:smarthub.frame-hub-keeper"}),
+  item("smarthub.effect-signal-pulse", "smarthub", "Signal Pulse Profile Effect", "Signal Pulse Profile Effect \u2014 cosmetic catalogue item for smarthub. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:smarthub.effect-signal-pulse"}),
+  item("smarthub.qol-extra-profile-presets", "smarthub", "Extra Profile Preset Slots", "Extra Profile Preset Slots \u2014 qol catalogue item for smarthub. Preview only while checkout and redemption are switched off.", "qol", 40, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:smarthub.qol-extra-profile-presets"}),
+  item("smarthub.badge-ecosystem-explorer", "smarthub", "Ecosystem Explorer Badge", "Ecosystem Explorer Badge \u2014 cosmetic catalogue item for smarthub. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "free"], {}),
+  item("smarthub-central.theme-showcase-noir", "smarthub-central", "Showcase Noir Central Theme", "Showcase Noir Central Theme \u2014 cosmetic catalogue item for smarthub-central. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:smarthub-central.theme-showcase-noir"}),
+  item("smarthub-central.banner-launch-wall", "smarthub-central", "Launch Wall Banner", "Launch Wall Banner \u2014 cosmetic catalogue item for smarthub-central. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:smarthub-central.banner-launch-wall"}),
+  item("smarthub-central.picture-release-posters", "smarthub-central", "Release Poster Picture Pack", "Release Poster Picture Pack \u2014 cosmetic catalogue item for smarthub-central. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:smarthub-central.picture-release-posters"}),
+  item("smarthub-central.badge-first-download", "smarthub-central", "First Download Badge", "First Download Badge \u2014 cosmetic catalogue item for smarthub-central. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "free"], {}),
+  item("guild.frame-sanctuary-supporter", "guild", "Sanctuary Supporter Frame", "Sanctuary Supporter Frame \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.frame-sanctuary-supporter"}),
+  item("guild.frame-aurora", "guild", "Aurora Frame", "Aurora Frame \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.frame-aurora"}),
+  item("guild.frame-ember", "guild", "Ember Frame", "Ember Frame \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.frame-ember"}),
+  item("guild.frame-crystal-halo", "guild", "Crystal Halo Frame", "Crystal Halo Frame \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.frame-crystal-halo"}),
+  item("guild.frame-solar-crown", "guild", "Solar Crown Frame", "Solar Crown Frame \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:guild.frame-solar-crown"}),
+  item("guild.frame-void-prism", "guild", "Void Prism Frame", "Void Prism Frame \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid"], {}),
+  item("guild.effect-sparkle", "guild", "Sparkle Effect", "Sparkle Effect \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "free"], {}),
+  item("guild.effect-soft-glow", "guild", "Soft Glow Effect", "Soft Glow Effect \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.effect-soft-glow"}),
+  item("guild.effect-comet-trail", "guild", "Comet Trail Effect", "Comet Trail Effect \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.effect-comet-trail"}),
+  item("guild.effect-moonlight-aura", "guild", "Moonlight Aura Effect", "Moonlight Aura Effect \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.effect-moonlight-aura"}),
+  item("guild.badge-sparkle", "guild", "Sparkle Badge", "Sparkle Badge \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "free"], {}),
+  item("guild.badge-moon", "guild", "Moon Badge", "Moon Badge \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.badge-moon"}),
+  item("guild.badge-flame", "guild", "Flame Badge", "Flame Badge \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.badge-flame"}),
+  item("guild.badge-leaf", "guild", "Leaf Badge", "Leaf Badge \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.badge-leaf"}),
+  item("guild.badge-cosmic", "guild", "Cosmic Badge", "Cosmic Badge \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.badge-cosmic"}),
+  item("guild.badge-comet", "guild", "Comet Badge", "Comet Badge \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.badge-comet"}),
+  item("guild.badge-crystal", "guild", "Crystal Badge", "Crystal Badge \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 25, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.badge-crystal"}),
+  item("guild.badge-sunrise", "guild", "Sunrise Badge", "Sunrise Badge \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 25, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.badge-sunrise"}),
+  item("guild.banner-aurora", "guild", "Aurora Banner", "Aurora Banner \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.banner-aurora"}),
+  item("guild.banner-ember", "guild", "Ember Banner", "Ember Banner \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.banner-ember"}),
+  item("guild.banner-tide", "guild", "Tide Banner", "Tide Banner \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.banner-tide"}),
+  item("guild.banner-starry-sky", "guild", "Starry Sky Banner", "Starry Sky Banner \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.banner-starry-sky"}),
+  item("guild.banner-moonlit-horizon", "guild", "Moonlit Horizon Banner", "Moonlit Horizon Banner \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.banner-moonlit-horizon"}),
+  item("guild.banner-solar-flare", "guild", "Solar Flare Banner", "Solar Flare Banner \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:guild.banner-solar-flare"}),
+  item("guild.banner-crystal-garden", "guild", "Crystal Garden Banner", "Crystal Garden Banner \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid"], {}),
+  item("guild.music-guild-lounge-pack", "guild", "Guild Lounge Music Pack", "Guild Lounge Music Pack \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.music-guild-lounge-pack"}),
+  item("guild.qol-extra-playlist-slots", "guild", "Extra Guild Playlist Slots", "Extra Guild Playlist Slots \u2014 qol catalogue item for guild. Preview only while checkout and redemption are switched off.", "qol", 30, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:guild.qol-extra-playlist-slots"}),
+  item("guild.theme-loot-gold", "guild", "Loot Gold Theme", "Loot Gold Theme \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.theme-loot-gold", "aliases": ["theme_loot-gold"]}),
+  item("guild.theme-dragon-scale", "guild", "Dragon Scale Theme", "Dragon Scale Theme \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:guild.theme-dragon-scale", "aliases": ["theme_dragon-scale"]}),
+  item("guild.theme-obsidian-rank", "guild", "Obsidian Rank Theme", "Obsidian Rank Theme \u2014 cosmetic catalogue item for guild. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:guild.theme-obsidian-rank", "aliases": ["theme_obsidian-rank"]}),
+  item("sanctuary.theme-sanctuary-dawn", "sanctuary", "Sanctuary Dawn Theme", "Sanctuary Dawn Theme \u2014 cosmetic catalogue item for sanctuary. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:sanctuary.theme-sanctuary-dawn"}),
+  item("sanctuary.frame-garden-arch", "sanctuary", "Garden Arch Frame", "Garden Arch Frame \u2014 cosmetic catalogue item for sanctuary. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:sanctuary.frame-garden-arch"}),
+  item("sanctuary.effect-petal-drift", "sanctuary", "Petal Drift Profile Effect", "Petal Drift Profile Effect \u2014 cosmetic catalogue item for sanctuary. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:sanctuary.effect-petal-drift"}),
+  item("sanctuary.sticker-sanctuary-garden", "sanctuary", "Sanctuary Garden Sticker Pack", "Sanctuary Garden Sticker Pack \u2014 cosmetic catalogue item for sanctuary. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "free"], {}),
+  item("sanctuary.music-sanctuary-ambience", "sanctuary", "Sanctuary Ambience Track Unlock", "Sanctuary Ambience Track Unlock \u2014 cosmetic catalogue item for sanctuary. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:sanctuary.music-sanctuary-ambience"}),
+  item("sanctuary.title-garden-keeper", "sanctuary", "Garden Keeper Title", "Garden Keeper Title \u2014 cosmetic catalogue item for sanctuary. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid"], {}),
+  item("platinum-studio.template-anime-scene-pack", "platinum-studio", "Anime Scene Template Pack", "Anime Scene Template Pack \u2014 cosmetic catalogue item for platinum-studio. Preview only while checkout and redemption are switched off.", "cosmetic", 50, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:platinum-studio.template-anime-scene-pack"}),
+  item("platinum-studio.template-comic-panel-pack", "platinum-studio", "Comic Panel Template Pack", "Comic Panel Template Pack \u2014 cosmetic catalogue item for platinum-studio. Preview only while checkout and redemption are switched off.", "cosmetic", 40, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:platinum-studio.template-comic-panel-pack"}),
+  item("platinum-studio.export-preset-vertical-short", "platinum-studio", "Vertical Short Export Preset", "Vertical Short Export Preset \u2014 qol catalogue item for platinum-studio. Preview only while checkout and redemption are switched off.", "qol", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:platinum-studio.export-preset-vertical-short"}),
+  item("platinum-studio.export-preset-cinema-grade", "platinum-studio", "Cinema Grade Export Preset", "Cinema Grade Export Preset \u2014 qol catalogue item for platinum-studio. Preview only while checkout and redemption are switched off.", "qol", 50, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:platinum-studio.export-preset-cinema-grade"}),
+  item("platinum-studio.qol-extra-project-slots", "platinum-studio", "Extra Studio Project Slots", "Extra Studio Project Slots \u2014 qol catalogue item for platinum-studio. Preview only while checkout and redemption are switched off.", "qol", 40, ["paid", "vip", "achievement"], {"unlockRef": "catalogue-achievement:platinum-studio.qol-extra-project-slots"}),
+  item("platinum-studio.theme-studio-midnight", "platinum-studio", "Studio Midnight Theme", "Studio Midnight Theme \u2014 cosmetic catalogue item for platinum-studio. Preview only while checkout and redemption are switched off.", "cosmetic", 30, ["paid", "achievement"], {"unlockRef": "catalogue-achievement:platinum-studio.theme-studio-midnight"}),
+  item("platinum-studio.sound-pack-ui-clicks", "platinum-studio", "Studio UI Sound Pack", "Studio UI Sound Pack \u2014 cosmetic catalogue item for platinum-studio. Preview only while checkout and redemption are switched off.", "cosmetic", 20, ["paid", "free"], {}),
 ]);
 
 const byId = new Map(TOKEN_CATALOGUE.map((i) => [i.id, i]));
@@ -99,22 +128,22 @@ export function catalogueDecision(entryOrId, subject = {}) {
   }
   const ownedIds = Array.isArray(subject.ownedIds) ? subject.ownedIds : [];
   const achievementIds = Array.isArray(subject.achievementIds) ? subject.achievementIds : [];
-  if (ownedIds.includes(entry.id) || ownedIds.includes(entry.entitlementKey)) {
+  if (ownedIds.includes(entry.id) || ownedIds.includes(entry.entitlementKey) || (entry.aliases ?? []).some((a) => ownedIds.includes(a))) {
     return { state: 'owned', owned: true, canPurchase: false, label: 'Owned', message: 'Already in your collection.' };
   }
   if (entry.routes.includes('free')) {
-    return { state: 'free', owned: true, canPurchase: false, label: 'Free', message: 'Free for everyone — no tokens needed.' };
+    return { state: 'free-claim', owned: false, canPurchase: false, label: 'Free claim', message: 'Free to claim when claiming opens — no tokens needed, nothing granted yet.' };
   }
   if (entry.routes.includes('achievement') && entry.unlockRef && achievementIds.includes(entry.unlockRef)) {
     return { state: 'owned', owned: true, canPurchase: false, label: 'Unlocked', message: 'Unlocked by achievement.' };
   }
-  if (entry.routes.includes('vip') && isVipRole(subject.role) && !entry.routes.includes('paid')) {
+  if (entry.routes.includes('vip') && isVipRole(subject.role)) {
     return { state: 'owned', owned: true, canPurchase: false, label: 'VIP included', message: 'Included with VIP membership.' };
   }
   if (subject.previewOnly) {
     return { state: 'preview', owned: false, canPurchase: false, label: 'Preview', message: 'Public preview only — sign in to the project app to see your own collection. Nothing is sold here.' };
   }
-  if (entry.routes.includes('vip') && !isVipRole(subject.role) && !entry.routes.includes('paid')) {
+  if (entry.routes.includes('vip') && !isVipRole(subject.role) && entry.access === 'vip') {
     return { state: 'vip-locked', owned: false, canPurchase: false, label: 'VIP only', message: 'Available to VIP members.' };
   }
   if (entry.routes.includes('achievement') && !entry.routes.includes('paid')) {
@@ -151,7 +180,7 @@ export function validateTokenCatalogue(items = TOKEN_CATALOGUE) {
     if (entry.routes.includes('achievement') && !entry.unlockRef) errors.push(`achievement item needs unlockRef ${entry.id}`);
     if (entry.shared !== (entry.project === 'shared')) errors.push(`shared flag mismatch ${entry.id}`);
   }
-  for (const project of ['guild', 'sanctuary', 'studio', 'central']) {
+  for (const project of ['smarthub', 'smarthub-central', 'guild', 'sanctuary', 'platinum-studio']) {
     if (!items.some((i) => i.project === project)) errors.push(`project ${project} has no own items`);
   }
   if (TOKEN_CHECKOUT_ENABLED || TOKEN_REDEMPTION_ENABLED) errors.push('checkout/redemption must stay flag-off');
