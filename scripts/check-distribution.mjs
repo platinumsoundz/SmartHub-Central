@@ -26,14 +26,36 @@ export function validateDistribution(m, now = Date.now()) {
   assert.ok(Date.parse(m.reviewBy) > now, "distribution manifest review date expired — refresh before publishing");
   const kinds = new Set(m.items.map((i) => i.kind));
   for (const k of ["apk", "game-pack", "music-pack"]) assert.ok(kinds.has(k), `missing ${k}`);
+  // Every ecosystem APK is listed exactly once (owner direction 2026-12-20);
+  // internal proof APKs are not public products and must not be listed.
+  const REQUIRED_APKS = ["apk-guild", "apk-smarthub", "apk-central", "apk-sanctuary", "apk-studio",
+    "apk-multiverse", "apk-fighting", "apk-sleeves-2d", "apk-sleeves-3d",
+    "apk-threejs", "apk-cipher", "apk-playfield", "apk-unity"];
+  const ids = m.items.map((i) => i.id);
+  assert.equal(new Set(ids).size, ids.length, "distribution item ids must be unique");
+  for (const id of REQUIRED_APKS) {
+    const item = m.items.find((i) => i.id === id);
+    assert.ok(item && item.kind === "apk", `missing APK listing ${id}`);
+  }
+  assert.ok(!m.items.some((i) => /proof/i.test(`${i.id} ${i.name}`)),
+    "internal proof APKs must not be listed as public products");
+  const AVAILABILITY = ["tester-download", "coming-soon", "gated", "in-development"];
   for (const i of m.items) {
     assert.ok(!/cards/i.test(`${i.id} ${i.name}`), `${i.id}: Cards & Puzzles must not be listed (Playfield replaces it)`);
+    assert.ok(AVAILABILITY.includes(i.availability),
+      `${i.id}: availability must be one of ${AVAILABILITY.join("/")}`);
+    assert.ok(typeof i.statusLabel === "string" && i.statusLabel.trim(),
+      `${i.id}: statusLabel required so the listing renders its honest status`);
     if (i.status === "pending") {
       assert.equal(i.downloadUrl, null, `${i.id}: pending item must have no download URL`);
       assert.equal(i.sha256, null, `${i.id}: pending item must have no SHA-256`);
+      assert.notEqual(i.availability, "tester-download",
+        `${i.id}: pending item must not claim a tester download`);
       continue;
     }
     assert.equal(i.status, "published", `${i.id}: unknown status ${i.status}`);
+    assert.ok(!["gated", "in-development", "coming-soon"].includes(i.availability),
+      `${i.id}: published item must not still claim ${i.availability}`);
     assert.match(i.downloadUrl ?? "", /^https:\/\//, `${i.id}: published item needs HTTPS download URL`);
     assert.match(i.sha256 ?? "", /^[a-f0-9]{64}$/, `${i.id}: published item needs SHA-256`);
     assert.ok(i.version && i.sizeBytes > 0, `${i.id}: published item needs version and size`);
@@ -114,9 +136,11 @@ assert.ok(idx.includes('id="distribution-list"'), "index.html must host the dist
 const appJs = readFileSync("assets/app.js", "utf8");
 assert.ok(appJs.includes("item.label") && appJs.includes("Download tester APK (debug-signed)"),
   "app.js must render the tester/debug-signed label");
+assert.ok(appJs.includes("item.statusLabel"), "app.js must render each item's honest statusLabel");
 const v1Js = readFileSync("v1/releases.js", "utf8");
 assert.ok(v1Js.includes("i.label") && v1Js.includes("Download tester APK (debug-signed)"),
   "v1/releases.js must render the tester/debug-signed label");
+assert.ok(v1Js.includes("i.statusLabel"), "v1/releases.js must render each item's honest statusLabel");
 assert.ok(!v1Js.includes("Download verified APK"), "v1 must not call a tester APK verified/release");
 // Unity/Three.js equality guard on catalogue copy: Three.js supersedes the
 // legacy 3D prototype only; it is not sole/final and Unity is not cancelled.

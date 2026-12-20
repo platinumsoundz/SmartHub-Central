@@ -79,7 +79,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "No Central Android shell/APK built yet and no package ID committed; listed as coming soon in the distribution manifest (Downloads), no download asserted."
       },
       "pwa": {
         "status": "not-verified",
@@ -122,7 +122,7 @@
         "distributionChannel": "public",
         "debugSigned": false,
         "sourceCommit": null,
-        "notes": "Latest source v1.0.8/code 9 pending a signed, verified public build. Tester slot: owner-labelled tester APK may be listed here with SHA-256 once built; no download asserted yet."
+        "notes": "Ashley-gated. Latest source v1.0.8/code 9 pending Ashley approval and a signed, verified public build; existing debug-signed tester APKs are preserved pending Ashley and are not downloadable here."
       },
       "pwa": {
         "status": "not-verified",
@@ -155,7 +155,7 @@
         "preview": false
       },
       "android": {
-        "packageId": null,
+        "packageId": "com.theguild.app",
         "releaseStatus": "not-published",
         "version": null,
         "versionCode": null,
@@ -165,7 +165,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "No stable public APK yet. An owner-approved debug-signed tester APK is listed only in the distribution manifest (Downloads), never as a stable release."
       },
       "pwa": {
         "status": "not-verified",
@@ -198,7 +198,7 @@
         "preview": false
       },
       "android": {
-        "packageId": null,
+        "packageId": "com.platinumsoundz.playfield",
         "releaseStatus": "not-published",
         "version": null,
         "versionCode": null,
@@ -208,7 +208,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Debug APK built locally (2026-12-15) with a debug-only local package ID, not published; no download asserted."
       },
       "pwa": {
         "status": "not-verified",
@@ -241,7 +241,7 @@
         "preview": false
       },
       "android": {
-        "packageId": null,
+        "packageId": "com.platinumstudio.app",
         "releaseStatus": "not-published",
         "version": null,
         "versionCode": null,
@@ -251,7 +251,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Debug APK built locally (2026-12-15), not published; no download asserted."
       },
       "pwa": {
         "status": "not-verified",
@@ -284,7 +284,7 @@
         "preview": false
       },
       "android": {
-        "packageId": null,
+        "packageId": "com.platinumsoundz.fivesleeves2d",
         "releaseStatus": "not-published",
         "version": null,
         "versionCode": null,
@@ -294,7 +294,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Debug APK built locally (2026-12-15), not published; no download asserted."
       },
       "pwa": {
         "status": "not-verified",
@@ -327,7 +327,7 @@
         "preview": false
       },
       "android": {
-        "packageId": null,
+        "packageId": "com.platinumsoundz.fivesleevesthreejs",
         "releaseStatus": "not-published",
         "version": null,
         "versionCode": null,
@@ -337,7 +337,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Debug APK built locally (2026-12-15), not published; no download asserted."
       },
       "pwa": {
         "status": "not-verified",
@@ -370,7 +370,7 @@
         "preview": false
       },
       "android": {
-        "packageId": null,
+        "packageId": "com.platinumsoundz.fivesleeves3d",
         "releaseStatus": "not-published",
         "version": null,
         "versionCode": null,
@@ -380,7 +380,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Legacy prototype. Debug APK built locally (2026-12-15), not published; no download asserted."
       },
       "pwa": {
         "status": "not-verified",
@@ -413,7 +413,7 @@
         "preview": false
       },
       "android": {
-        "packageId": null,
+        "packageId": "com.platinumsoundz.fivesleevesfighting",
         "releaseStatus": "not-published",
         "version": null,
         "versionCode": null,
@@ -423,7 +423,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Debug APK built locally (2026-12-15), not published; no download asserted."
       },
       "pwa": {
         "status": "not-verified",
@@ -466,7 +466,7 @@
         "distributionChannel": null,
         "debugSigned": null,
         "sourceCommit": null,
-        "notes": null
+        "notes": "Ashley-gated developer prep (checklist 0/23). No APK built and no package ID committed; no download asserted."
       },
       "pwa": {
         "status": "not-verified",

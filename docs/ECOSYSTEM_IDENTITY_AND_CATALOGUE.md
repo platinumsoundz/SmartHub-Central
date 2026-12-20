@@ -64,3 +64,7 @@ legacy tester binaries (`downloads/`, `v1/downloads/`, and the hard-coded
   ported adapted to the manifest-driven catalogue (C3 checks/tests updated,
   synthetic tester fixture retained for validator coverage) because its base
   predated the C3 manifest work.
+
+## Addendum (2026-12-16)
+
+The table and rules above are the 2026-12-12 record. Since then: The Guild's canonical origin is `https://guild-world.vercel.app` (verified, no preview label), and the owner approved one narrow exception — the debug-signed The Guild tester APK (1.1.5/code 7 as of 2026-12-20) (`com.theguild.app`) listed in `assets/distribution-manifest.json` with recorded approval, tester/debug-signed label, SHA-256, size and 2026-12-23 expiry, never presented as a stable/production/release-signed/Play build. The catalogue and release-manifest approved-release surfaces still advertise no tester/debug-signed APK; Sanctuary binaries still need Ashley's approval.

@@ -2,24 +2,10 @@
   "schema": "central-distribution/v1",
   "role": "public-distribution-only",
   "systemOfRecord": "SmartHub",
-  "generatedAt": "2026-12-16T11:01:05.770Z",
-  "reviewBy": "2026-12-23T03:07:00.000Z",
-  "honesty": "Pending items carry no download URL, version or checksum. Published items require HTTPS URL, SHA-256, size, version and expiry/review date. A debug-signed tester item additionally requires recorded explicit owner approval and a tester/debug-signed label, and is never a stable, production, release-signed or Play build.",
+  "generatedAt": "2026-12-20T13:14:19.000Z",
+  "reviewBy": "2026-12-23T20:58:27.715Z",
+  "honesty": "Every ecosystem APK is listed. Pending items carry no download URL, version or checksum and are labelled coming-soon, gated or in-development. Published items require HTTPS URL, SHA-256, size, version and expiry/review date. A debug-signed tester item additionally requires recorded explicit owner approval and a tester/debug-signed label, and is never a stable, production, release-signed or Play build. Internal proof APKs are not public products and are not listed.",
   "items": [
-    {
-      "id": "apk-smarthub",
-      "kind": "apk",
-      "name": "SmartHub",
-      "packageId": "com.smarthub.app",
-      "status": "pending",
-      "version": null,
-      "versionCode": null,
-      "downloadUrl": null,
-      "sha256": null,
-      "sizeBytes": null,
-      "expiresAt": null,
-      "notes": "No public APK published yet; link appears only after signed build + checksum verification."
-    },
     {
       "id": "apk-guild",
       "kind": "apk",
@@ -32,16 +18,50 @@
       "sha256": "205851656dec8aa550c68cb70302f4a97f86e9eef8dc8581ae35e2e28dfd349b",
       "sizeBytes": 48440415,
       "expiresAt": "2026-12-23T20:58:27.715Z",
-      "notes": "Debug-signed tester APK (not Play/release-signed), owner-approved 2026-12-16. Bundles current Guild main locally with public Supabase Auth configuration baked in for email/password sign-in; no remote shell. Verify SHA-256 before installing.",
+      "notes": "Debug-signed tester APK (not Play/release-signed), owner-approved 2026-12-16. Bundles current Guild main locally with public Supabase Auth configuration baked in for email/password sign-in; no remote shell. Verify SHA-256 before installing. CPU architecture is not stated in this listing and has not been verified against 32-bit-only (armeabi-v7a) devices.",
       "channel": "tester",
       "signing": "debug-signed",
       "debugSigned": true,
-      "label": "Tester build — debug-signed, not a Play/release build",
+      "label": "Tester build \u2014 debug-signed, not a Play/release build",
       "ownerApproval": {
         "approvedBy": "platinum (owner)",
         "approvedAt": "2026-12-16",
         "scope": "Publish this debug-signed The Guild 1.1.5 (com.theguild.app) tester APK on Central until expiresAt. Tester only; not a stable, production, release-signed or Play build."
-      }
+      },
+      "availability": "tester-download",
+      "statusLabel": "Tester download \u2014 debug-signed, expires 2026-12-23"
+    },
+    {
+      "id": "apk-smarthub",
+      "kind": "apk",
+      "name": "SmartHub",
+      "packageId": "com.smarthub.app",
+      "status": "pending",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "Android shell built as a debug APK on the laptop (2026-12-15) but not published; device retest/merge still owed (SmartHub PR #90). Link appears only after a signed, checksum-verified build is published here.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 no public download yet"
+    },
+    {
+      "id": "apk-central",
+      "kind": "apk",
+      "name": "SmartHub Central",
+      "packageId": null,
+      "status": "pending",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "No Central Android shell/APK built yet and no package ID committed; use this web catalogue meanwhile. The planned shell still needs its native installed-app bridge before update checks can work. Link appears only after a signed, checksum-verified build is published here.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon — no public download yet"
     },
     {
       "id": "apk-sanctuary",
@@ -55,7 +75,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "No public APK published yet; link appears only after signed build + checksum verification."
+      "notes": "Ashley-gated (lead developer/co-owner). Existing debug-signed tester APKs are preserved pending Ashley and are not listed as downloadable here. A public link appears only after Ashley approval plus a signed, checksum-verified build.",
+      "availability": "gated",
+      "statusLabel": "Gated \u2014 no public download"
     },
     {
       "id": "apk-studio",
@@ -69,7 +91,137 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "No public APK published yet; link appears only after signed build + checksum verification."
+      "notes": "Debug APK built on the laptop (2026-12-15) but not published. Link appears only after a signed, checksum-verified build is published here.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 no public download yet"
+    },
+    {
+      "id": "apk-multiverse",
+      "kind": "apk",
+      "name": "The 5 Sleeves Multiverse",
+      "packageId": "com.platinumsoundz.fivesleevesmultiverse",
+      "status": "pending",
+      "availability": "in-development",
+      "statusLabel": "In development \u2014 no APK yet",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "No APK built yet; play the web version meanwhile. Package ID shown is proposed and unconfirmed by platinum, so it may change before any build."
+    },
+    {
+      "id": "apk-fighting",
+      "kind": "apk",
+      "name": "The 5 Sleeves Fighting Game",
+      "packageId": "com.platinumsoundz.fivesleevesfighting",
+      "status": "pending",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 no public download yet",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "Debug APK built on the laptop (2026-12-15) but not published; play the web version meanwhile. Link appears only after a signed, checksum-verified build is published here."
+    },
+    {
+      "id": "apk-sleeves-2d",
+      "kind": "apk",
+      "name": "The 5 Sleeves 2D",
+      "packageId": "com.platinumsoundz.fivesleeves2d",
+      "status": "pending",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 no public download yet",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "Debug APK built on the laptop (2026-12-15) but not published; play the web version meanwhile. Link appears only after a signed, checksum-verified build is published here."
+    },
+    {
+      "id": "apk-sleeves-3d",
+      "kind": "apk",
+      "name": "The 5 Sleeves 3D (legacy)",
+      "packageId": "com.platinumsoundz.fivesleeves3d",
+      "status": "pending",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 no public download yet",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "Legacy prototype superseded by Three.js/Multiverse. Debug APK built on the laptop (2026-12-15) but not published; play the web version meanwhile. Link appears only after a signed, checksum-verified build is published here."
+    },
+    {
+      "id": "apk-threejs",
+      "kind": "apk",
+      "name": "The 5 Sleeves Three.js",
+      "packageId": "com.platinumsoundz.fivesleevesthreejs",
+      "status": "pending",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 no public download yet",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "Debug APK built on the laptop (2026-12-15) but not published; play the web version meanwhile. Link appears only after a signed, checksum-verified build is published here."
+    },
+    {
+      "id": "apk-cipher",
+      "kind": "apk",
+      "name": "The 5 Sleeves: Cipher Scanner",
+      "packageId": null,
+      "status": "pending",
+      "availability": "gated",
+      "statusLabel": "Gated \u2014 no public download",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "Ashley-gated developer prep (checklist 0/23), not a finished playable game. No APK built and no package ID committed yet; no download until Ashley's gate clears."
+    },
+    {
+      "id": "apk-playfield",
+      "kind": "apk",
+      "name": "Playfield",
+      "packageId": "com.platinumsoundz.playfield",
+      "status": "pending",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 no public download yet",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "Debug APK built on the laptop (2026-12-15) with a debug-only local package ID (not committed in the repo) and not published; play the web version meanwhile. Link appears only after a signed, checksum-verified build is published here."
+    },
+    {
+      "id": "apk-unity",
+      "kind": "apk",
+      "name": "The 5 Sleeves Unity",
+      "packageId": "com.the5sleeves.game",
+      "status": "pending",
+      "availability": "gated",
+      "statusLabel": "Gated \u2014 no public download",
+      "version": null,
+      "versionCode": null,
+      "downloadUrl": null,
+      "sha256": null,
+      "sizeBytes": null,
+      "expiresAt": null,
+      "notes": "Ashley-gated. No public APK yet (debug/test signing only, no keystore); the Samsung test APK is built by the other agent once Ashley approves."
     },
     {
       "id": "game-fighting",
@@ -81,7 +233,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile."
+      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 pack not published yet"
     },
     {
       "id": "game-sleeves-2d",
@@ -93,7 +247,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile."
+      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 pack not published yet"
     },
     {
       "id": "game-threejs",
@@ -105,7 +261,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile."
+      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 pack not published yet"
     },
     {
       "id": "game-sleeves-3d",
@@ -117,7 +275,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile."
+      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 pack not published yet"
     },
     {
       "id": "game-playfield",
@@ -129,7 +289,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile."
+      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 pack not published yet"
     },
     {
       "id": "game-unity",
@@ -141,7 +303,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile."
+      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 pack not published yet"
     },
     {
       "id": "game-cipher",
@@ -153,7 +317,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile."
+      "notes": "Guild in-app download pack not published yet; stream/launch from Guild meanwhile.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 pack not published yet"
     },
     {
       "id": "music-catalogue",
@@ -165,7 +331,9 @@
       "sha256": null,
       "sizeBytes": null,
       "expiresAt": null,
-      "notes": "Catalogue metadata lives in Guild; track delivery packs publish here when ready. Gated tracks still require Guild/SmartHub entitlement."
+      "notes": "Catalogue metadata lives in Guild; track delivery packs publish here when ready. Gated tracks still require Guild/SmartHub entitlement.",
+      "availability": "coming-soon",
+      "statusLabel": "Coming soon \u2014 pack not published yet"
     }
   ],
   "publicPages": {
