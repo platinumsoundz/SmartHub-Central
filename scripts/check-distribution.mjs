@@ -136,10 +136,13 @@ assert.ok(idx.includes('id="distribution-list"'), "index.html must host the dist
 const appJs = readFileSync("assets/app.js", "utf8");
 assert.ok(appJs.includes("item.label") && appJs.includes("Download tester APK (debug-signed)"),
   "app.js must render the tester/debug-signed label");
+assert.ok(appJs.includes("tester build expired") && appJs.includes("download no longer available"),
+  "app.js must render expired tester builds as expired, not as downloads");
 assert.ok(appJs.includes("item.statusLabel"), "app.js must render each item's honest statusLabel");
 const v1Js = readFileSync("v1/releases.js", "utf8");
 assert.ok(v1Js.includes("i.label") && v1Js.includes("Download tester APK (debug-signed)"),
   "v1/releases.js must render the tester/debug-signed label");
+assert.ok(v1Js.includes("tester build expired"), "v1/releases.js must render expired tester builds as expired");
 assert.ok(v1Js.includes("i.statusLabel"), "v1/releases.js must render each item's honest statusLabel");
 assert.ok(!v1Js.includes("Download verified APK"), "v1 must not call a tester APK verified/release");
 // Unity/Three.js equality guard on catalogue copy: Three.js supersedes the
