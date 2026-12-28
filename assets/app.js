@@ -389,7 +389,8 @@ fetch("assets/distribution-manifest.json",{credentials:"omit"}).then(r=>r.ok?r.j
     const tester=item.debugSigned===true||item.signing==="debug-signed"||item.channel==="tester";
     const downloadable=isDownloadableDistributionItem(item);
     const kindLabel=item.kind==="apk"?"APK":item.kind==="game-pack"?"Game pack":"Music pack";
-    p.textContent=downloadable?`${kindLabel}: ${item.name} ${item.version}${item.packageId?` (${item.packageId})`:""}${item.label?` — ${item.label}`:""} — ${(item.sizeBytes/1048576).toFixed(1)} MiB — SHA-256 ${item.sha256}${item.expiresAt?` — expires ${item.expiresAt.slice(0,10)}`:""}${item.notes?` — ${item.notes}`:""}`:`${kindLabel}: ${item.name}${item.packageId?` (${item.packageId})`:""} — ${item.statusLabel||"download pending"}${item.notes?` — ${item.notes}`:""}`;
+    const expired=item.expiresAt&&!(Date.parse(item.expiresAt)>Date.now());
+    p.textContent=downloadable?`${kindLabel}: ${item.name} ${item.version}${item.packageId?` (${item.packageId})`:""}${item.label?` — ${item.label}`:""} — ${(item.sizeBytes/1048576).toFixed(1)} MiB — SHA-256 ${item.sha256}${item.expiresAt?` — expires ${item.expiresAt.slice(0,10)}`:""}${item.notes?` — ${item.notes}`:""}`:expired?`${kindLabel}: ${item.name}${item.version?` ${item.version}`:""}${item.packageId?` (${item.packageId})`:""} — tester build expired ${item.expiresAt.slice(0,10)}; download no longer available`:`${kindLabel}: ${item.name}${item.packageId?` (${item.packageId})`:""} — ${item.statusLabel||"download pending"}${item.notes?` — ${item.notes}`:""}`;
     if(downloadable){const a=document.createElement("a");a.href=item.downloadUrl;a.textContent=tester?" Download tester APK (debug-signed)":" Download";a.rel="noopener noreferrer";p.append(a);}
     host.append(p);}
 }).catch(()=>{});

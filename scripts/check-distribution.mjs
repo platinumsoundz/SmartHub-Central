@@ -136,10 +136,13 @@ assert.ok(idx.includes('id="distribution-list"'), "index.html must host the dist
 const appJs = readFileSync("assets/app.js", "utf8");
 assert.ok(appJs.includes("item.label") && appJs.includes("Download tester APK (debug-signed)"),
   "app.js must render the tester/debug-signed label");
+assert.ok(appJs.includes("tester build expired") && appJs.includes("download no longer available"),
+  "app.js must render expired tester builds as expired, not as downloads");
 assert.ok(appJs.includes("item.statusLabel"), "app.js must render each item's honest statusLabel");
 const v1Js = readFileSync("v1/releases.js", "utf8");
 assert.ok(v1Js.includes("i.label") && v1Js.includes("Download tester APK (debug-signed)"),
   "v1/releases.js must render the tester/debug-signed label");
+assert.ok(v1Js.includes("tester build expired"), "v1/releases.js must render expired tester builds as expired");
 assert.ok(v1Js.includes("i.statusLabel"), "v1/releases.js must render each item's honest statusLabel");
 assert.ok(!v1Js.includes("Download verified APK"), "v1 must not call a tester APK verified/release");
 // Unity/Three.js equality guard on catalogue copy: Three.js supersedes the
@@ -149,4 +152,24 @@ assert.ok(!/three\.js[^"]*\b(sole|only|final)\b/i.test(catalogue), "catalogue mu
 assert.ok(!/unity[^"]*\b(cancelled|canceled|retired|dropped)\b/i.test(catalogue), "catalogue must not call Unity cancelled");
 assert.match(catalogue, /equal with (the )?Unity|Unity[^"]*equal/i,
   "catalogue Three.js copy must state Unity/Three.js equality");
+
+// Dated expiry fixture: a fully-labelled, owner-approved tester item
+// is downloadable before expiry and refused at/after expiry.
+{
+  const { isDownloadableDistributionItem } = await import("../assets/distribution-gate.mjs");
+  const item = {
+    status: "published", kind: "apk", channel: "tester", signing: "debug-signed",
+    debugSigned: true, label: "Tester APK (debug-signed)", version: "1.1.5",
+    sizeBytes: 12345, sha256: "a".repeat(64),
+    downloadUrl: "https://smarthub-central.vercel.app/downloads/tester.apk",
+    expiresAt: "2026-12-23T20:58:27.715Z",
+    ownerApproval: { approvedBy: "owner", approvedAt: "2026-12-16T00:00:00Z", scope: "tester" },
+  };
+  assert.equal(isDownloadableDistributionItem(item, Date.parse("2026-12-23T20:58:27.714Z")), true,
+    "tester item must be downloadable before expiry");
+  assert.equal(isDownloadableDistributionItem(item, Date.parse("2026-12-23T20:58:27.715Z")), false,
+    "tester item must be refused at expiry");
+  assert.equal(isDownloadableDistributionItem(item, Date.parse("2026-12-27T00:00:00Z")), false,
+    "expired tester item must stay refused");
+}
 console.log(`distribution PASS (${m.items.length} items, ${m.items.filter((i) => i.status === "published").length} published, ${negativeFixtures} negative fixtures rejected)`);
